@@ -1,0 +1,53 @@
+.recipes {
+  padding-block: 64px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  transition: opacity var(--transition);
+}
+
+.back:hover {
+  opacity: 0.6;
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+.text {
+  max-width: 540px;
+  margin-bottom: 32px;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .recipes {
+    padding-block: 80px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+  }
+
+  .text {
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .recipes {
+    padding-block: 100px;
+  }
+}

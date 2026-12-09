@@ -1,0 +1,233 @@
+# Foodies — Frontend
+
+> 🇬🇧 English version: [README.md](README.md)
+
+React + TypeScript + Vite boilerplate для фінального проєкту Foodies.
+
+## Технологічний стек
+
+- **React 19** + **TypeScript**
+- **Vite** (з увімкненим React Compiler)
+- **react-router-dom** — маршрутизація з **лінивим завантаженням** сторінок
+- **zustand** (з `persist`) — керування станом (`src/store`)
+- **axios** — HTTP-клієнт (`src/services`)
+- **formik** + **yup** — форми та валідація
+- **react-hot-toast** — сповіщення
+- **modern-normalize** — скидання CSS
+- **Mulish** — вебшрифт (підключений в `index.html`)
+
+## Початок роботи
+
+```bash
+# 1. Встановити залежності
+npm install
+
+# 2. Створити локальний файл оточення
+cp .env.template .env   # далі заповнити значення
+
+# 3. Запустити дев-сервер
+npm run dev
+```
+
+## Скрипти
+
+| Команда           | Опис                          |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Запустити дев-сервер Vite     |
+| `npm run build`   | Перевірка типів і прод-збірка |
+| `npm run preview` | Перегляд продакшн-збірки      |
+| `npm run lint`    | Запустити ESLint              |
+
+## Структура проєкту
+
+```
+src/
+├─ assets/            # статичні зображення (оптимізуються бандлером)
+├─ components/        # перевикористовувані UI-компоненти (кожен у своїй теці)
+│  ├─ App/            # маршрути (ліниве завантаження)
+│  ├─ Layout/         # спільний layout з <Outlet />
+│  ├─ Modal/          # модалка через портал (див. нижче)
+│  ├─ Loader/
+│  └─ ...             # Header, Footer, RecipeCard, ... (заготовки)
+├─ pages/             # сторінки маршрутів (HomePage, RecipePage, ... — заготовки)
+├─ store/             # стори zustand
+├─ services/          # axios-клієнт і виклики API
+├─ constants/         # загальні константи (breakpoints, ...)
+├─ styles/            # глобальний CSS: дизайн-токени (variables.css)
+├─ types/             # спільні типи TypeScript
+├─ index.css          # глобальні стилі + імпорт токенів
+└─ main.tsx           # точка входу
+```
+
+Кожен компонент і сторінка живуть у власній теці як `Name/Name.tsx` +
+`Name/Name.module.css`. Перелічені компоненти та сторінки, окрім `App`,
+`Layout`, `Loader` і `Modal`, — це **заготовки**, готові до заповнення.
+
+### Modal (портал)
+
+`components/Modal` рендерить своїх дітей у вузол `#modal-root`, оголошений в
+`index.html`, через `createPortal`. Закривається на `Escape` і клік по бекдропу,
+блокує прокрутку body поки відкрита й має кнопку закриття. Використання:
+
+```tsx
+import Modal from '../Modal/Modal';
+
+{
+  isOpen && (
+    <Modal onClose={() => setIsOpen(false)}>
+      <SignInModal />
+    </Modal>
+  );
+}
+```
+
+## Стилі та дизайн-токени
+
+Усі дизайн-токени походять із Figma-дизайну Foodies й живуть як CSS-змінні
+в [`src/styles/variables.css`](src/styles/variables.css), що імпортуються один
+раз на початку [`src/index.css`](src/index.css). Використовуйте токени — ніколи
+не хардкодьте кольори, розміри шрифтів чи відступи.
+
+### Кольори
+
+| Токен           | Значення  | Призначення                        |
+| --------------- | --------- | ---------------------------------- |
+| `--color-black` | `#050505` | основний текст, кнопки             |
+| `--color-dark`  | `#1a1a1a` | текст інпутів, вторинний текст     |
+| `--color-gray`  | `#bfbebe` | рамки, приглушений текст, disabled |
+| `--color-white` | `#ffffff` | фон                                |
+
+Семантичні аліаси: `--color-text`, `--color-text-secondary`,
+`--color-text-muted`, `--color-border`, `--color-bg`.
+
+```css
+.card {
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+```
+
+### Типографіка
+
+Сімейство шрифтів: **Mulish** (підключений в `index.html`), через
+`--font-family`. Насиченості: `--fw-regular` (400), `--fw-medium` (500),
+`--fw-bold` (700), `--fw-extrabold` (800). Дизайн використовує 500 / 700 / 800
+всюди, окрім номерів сторінок пагінації, де 400. Міжлітерний інтервал `-0.02em`
+на всьому тексті (`--letter-spacing`).
+
+Шкала розмірів **адаптивна** — той самий токен змінює значення на tablet-брейкпоінті:
+
+| Стиль | Пара токенів               | Mobile (<768px) | Tablet / Desktop (≥768px) | Вага |
+| ----- | -------------------------- | --------------- | ------------------------- | ---- |
+| H1    | `--fs-h1` / `--lh-h1`      | 40 / 40         | 90 / 90                   | 800  |
+| H2    | `--fs-h2` / `--lh-h2`      | 28 / 32         | 40 / 44                   | 800  |
+| H3    | `--fs-h3` / `--lh-h3`      | 24 / 28         | 24 / 28                   | 800  |
+| H4    | `--fs-h4` / `--lh-h4`      | 20 / 24         | 20 / 24                   | 800  |
+| body  | `--fs-body` / `--lh-body`  | 14 / 20         | 16 / 24                   | 500  |
+| small | `--fs-small`/ `--lh-small` | 14 / 18         | 14 / 18                   | 500  |
+
+Готові утилітарні класи (визначені в `index.css`):
+`text-h1`, `text-h2`, `text-h3`, `text-h4`, `text-body`, `text-small`.
+
+```tsx
+<h1 className='text-h1'>Foodies</h1>
+<p className='text-body'>Опис…</p>
+```
+
+Або використовуйте сирі токени в CSS-модулі:
+
+```css
+.title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+}
+```
+
+### Брейкпоінти та контейнер
+
+Дизайн-брейкпоінти (ширини фреймів): **mobile 375 / tablet 768 / desktop 1440**.
+Стилізація mobile-first; збільшуйте на цих min-width:
+
+| Брейкпоінт | Min-width | Відступ контейнера |
+| ---------- | --------- | ------------------ |
+| mobile     | —         | 16px               |
+| tablet     | 768px     | 32px               |
+| desktop    | 1440px    | 80px               |
+
+Контейнер контенту має `max-width: 1280px`, центрований. Клас-хелпер
+`.container` (в `index.css`) застосовує max-width і адаптивний відступ
+(`--container-padding`):
+
+```tsx
+<div className='container'>…</div>
+```
+
+> CSS media queries мають використовувати літеральні піксельні значення —
+> змінні `--breakpoint-*` лише інформативні.
+
+Для брейкпоінтів у **JavaScript/TypeScript** використовуйте
+[`src/constants/breakpoints.ts`](src/constants/breakpoints.ts):
+
+```ts
+import { BREAKPOINTS, MEDIA } from '../constants/breakpoints';
+
+const isTablet = window.matchMedia(MEDIA.TABLET_UP).matches;
+BREAKPOINTS.DESKTOP; // 1440
+```
+
+## Змінні оточення
+
+Усі секрети й конфігурація живуть у `.env` (ігнорується git).
+`.env.template` перелічує кожну змінну, потрібну для запуску проєкту.
+Змінні мають мати префікс `VITE_`, щоб бути доступними на клієнті.
+
+## Робота з репозиторієм
+
+`master` — захищена гілка за замовчуванням, **пушити в неї напряму не можна**.
+Усі зміни йдуть через pull request.
+
+### Процес роботи
+
+1. **Створи гілку від `master`** для кожної задачі:
+
+   ```bash
+   git checkout master
+   git pull
+   git checkout -b feat/short-description   # або fix/..., chore/...
+   ```
+
+2. **Закоміть роботу.** Husky-хук `pre-commit` запускає `lint-staged`
+   (ESLint `--fix` + Prettier) на застейджених файлах, а потім `type-check`,
+   тож коміт проходить лише коли код лінтиться, форматується й проходить
+   перевірку типів.
+
+3. **Запуш гілку** і відкрий pull request у `master`:
+
+   ```bash
+   git push -u origin feat/short-description
+   ```
+
+4. **Пройди перевірки.** Перш ніж PR можна буде змерджити, він має:
+   - мати **зелений прогін CI** — перевірка `Lint, type-check & build` має
+     пройти (див. [`.github/workflows/ci.yml`](.github/workflows/ci.yml));
+   - отримати **щонайменше одне схвальне рев'ю** від колеги (свій PR
+     апрувити не можна);
+   - бути **синхронізованим з `master`** (підтягни свіжий `master` через
+     merge або rebase, якщо GitHub цього вимагає).
+
+5. **Змердж**, коли CI зелений і PR схвалений, після чого видали гілку.
+
+### Перед пушем — прожени ті самі перевірки, що й CI
+
+```bash
+npm run format:check   # Prettier
+npm run lint           # ESLint
+npm run type-check     # tsc
+npm run build          # продакшн-збірка
+```
+
+Ці правила забезпечуються branch protection на GitHub, а не домовленістю —
+прямі пуші та неперевірені або провалені мерджі відхиляються сервером.

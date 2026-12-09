@@ -1,0 +1,72 @@
+/*
+  Design tokens extracted from the Foodies Figma design.
+  Breakpoints: mobile 375 / tablet 768 / desktop 1440.
+  Font: Mulish. Letter-spacing: -0.02em across all text styles.
+*/
+
+:root {
+  /* ===== Colors ===== */
+  --color-black: #050505;
+  --color-dark: #1a1a1a;
+  --color-gray: #bfbebe;
+  --color-white: #ffffff;
+
+  /* Semantic aliases */
+  --color-text: var(--color-black);
+  --color-text-secondary: var(--color-dark);
+  --color-text-muted: var(--color-gray);
+  --color-border: var(--color-gray);
+  --color-bg: var(--color-white);
+
+  /* ===== Typography ===== */
+  --font-family: 'Mulish', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --letter-spacing: -0.02em;
+
+  /* Type scale — mobile first (< 768px) */
+  --fs-h1: 40px;
+  --lh-h1: 40px;
+  --fs-h2: 28px;
+  --lh-h2: 32px;
+  --fs-h3: 24px;
+  --lh-h3: 28px;
+  --fs-h4: 20px;
+  --lh-h4: 24px;
+  --fs-body: 14px;
+  --lh-body: 20px;
+  --fs-small: 14px;
+  --lh-small: 18px;
+
+  /* ===== Layout ===== */
+  --container-max: 1280px;
+  --container-padding: 16px;
+
+  /* Breakpoints (informational — CSS media queries must use literals) */
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1440px;
+}
+
+/* Tablet and up — matches the "Desktop _tablet" text styles */
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 90px;
+    --lh-h1: 90px;
+    --fs-h2: 40px;
+    --lh-h2: 44px;
+    --fs-body: 16px;
+    --lh-body: 24px;
+    --container-padding: 32px;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1440px) {
+  :root {
+    --container-padding: 80px;
+  }
+}

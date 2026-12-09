@@ -1,0 +1,184 @@
+# Foodies — Frontend
+
+React + TypeScript + Vite boilerplate for the Foodies final project.
+
+## Tech stack
+
+- **React 19** + **TypeScript**
+- **Vite** (with the React Compiler enabled)
+- **react-router-dom** — routing with **lazy-loaded** pages
+- **zustand** (with `persist`) — state management (`src/store`)
+- **axios** — HTTP client (`src/services`)
+- **formik** + **yup** — forms and validation
+- **react-hot-toast** — notifications
+- **modern-normalize** — CSS reset
+- **Mulish** — web font (loaded in `index.html`)
+
+## Getting started
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Create your local environment file
+cp .env.template .env   # then fill in the values
+
+# 3. Start the dev server
+npm run dev
+```
+
+## Scripts
+
+| Command           | Description                   |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Start the Vite dev server     |
+| `npm run build`   | Type-check and build for prod |
+| `npm run preview` | Preview the production build  |
+| `npm run lint`    | Run ESLint                    |
+
+## Project structure
+
+```
+src/
+├─ assets/            # static images (optimized by the bundler)
+├─ components/        # reusable UI components (one folder each)
+│  ├─ App/            # routes (lazy loaded)
+│  ├─ Layout/         # shared layout with <Outlet />
+│  ├─ Modal/          # portal-based modal (see below)
+│  ├─ Loader/
+│  └─ ...             # Header, Footer, RecipeCard, ... (stubs)
+├─ pages/             # route pages (HomePage, RecipePage, ... — stubs)
+├─ store/             # zustand stores
+├─ services/          # axios client and API calls
+├─ constants/         # app-wide constants (breakpoints, ...)
+├─ styles/            # global CSS: design tokens (variables.css)
+├─ types/             # shared TypeScript types
+├─ index.css          # global styles + token imports
+└─ main.tsx           # entry point
+```
+
+Every component and page lives in its own folder as `Name/Name.tsx` +
+`Name/Name.module.css`. The listed components and pages beyond `App`,
+`Layout`, `Loader` and `Modal` are **stubs** — ready to fill in.
+
+### Modal (portal)
+
+`components/Modal` renders its children into the `#modal-root` node declared in
+`index.html` via `createPortal`. It closes on `Escape` and on a backdrop click,
+locks body scroll while open, and exposes a close button. Usage:
+
+```tsx
+import Modal from '../Modal/Modal';
+
+{
+  isOpen && (
+    <Modal onClose={() => setIsOpen(false)}>
+      <SignInModal />
+    </Modal>
+  );
+}
+```
+
+## Styles & design tokens
+
+All design tokens come from the Foodies Figma design and live as CSS custom
+properties in [`src/styles/variables.css`](src/styles/variables.css), imported
+once at the top of [`src/index.css`](src/index.css). Use the tokens — never
+hard-code colors, font sizes, or spacing.
+
+### Colors
+
+| Token           | Value     | Use                           |
+| --------------- | --------- | ----------------------------- |
+| `--color-black` | `#050505` | primary text, buttons         |
+| `--color-dark`  | `#1a1a1a` | input text, secondary text    |
+| `--color-gray`  | `#bfbebe` | borders, muted text, disabled |
+| `--color-white` | `#ffffff` | background                    |
+
+Semantic aliases: `--color-text`, `--color-text-secondary`,
+`--color-text-muted`, `--color-border`, `--color-bg`.
+
+```css
+.card {
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+```
+
+### Typography
+
+Font family: **Mulish** (loaded in `index.html`), via `--font-family`.
+Weights: `--fw-regular` (400), `--fw-medium` (500), `--fw-bold` (700),
+`--fw-extrabold` (800). The design uses 500 / 700 / 800 everywhere except the
+pagination page numbers, which use 400. Letter-spacing is `-0.02em` on all text
+(`--letter-spacing`).
+
+The type scale is **responsive** — the same token changes value at the tablet
+breakpoint:
+
+| Style | Token pair                 | Mobile (<768px) | Tablet / Desktop (≥768px) | Weight |
+| ----- | -------------------------- | --------------- | ------------------------- | ------ |
+| H1    | `--fs-h1` / `--lh-h1`      | 40 / 40         | 90 / 90                   | 800    |
+| H2    | `--fs-h2` / `--lh-h2`      | 28 / 32         | 40 / 44                   | 800    |
+| H3    | `--fs-h3` / `--lh-h3`      | 24 / 28         | 24 / 28                   | 800    |
+| H4    | `--fs-h4` / `--lh-h4`      | 20 / 24         | 20 / 24                   | 800    |
+| body  | `--fs-body` / `--lh-body`  | 14 / 20         | 16 / 24                   | 500    |
+| small | `--fs-small`/ `--lh-small` | 14 / 18         | 14 / 18                   | 500    |
+
+Ready-made utility classes (defined in `index.css`):
+`text-h1`, `text-h2`, `text-h3`, `text-h4`, `text-body`, `text-small`.
+
+```tsx
+<h1 className='text-h1'>Foodies</h1>
+<p className='text-body'>Description…</p>
+```
+
+Or use the raw tokens in a CSS module:
+
+```css
+.title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+}
+```
+
+### Breakpoints & container
+
+Design breakpoints (frame widths): **mobile 375 / tablet 768 / desktop 1440**.
+Styling is mobile-first; bump up at these min-widths:
+
+| Breakpoint | Min-width | Container padding |
+| ---------- | --------- | ----------------- |
+| mobile     | —         | 16px              |
+| tablet     | 768px     | 32px              |
+| desktop    | 1440px    | 80px              |
+
+The content container is `max-width: 1280px`, centered. A `.container` helper
+class (in `index.css`) applies the max-width and the responsive padding
+(`--container-padding`):
+
+```tsx
+<div className='container'>…</div>
+```
+
+> CSS media queries must use literal pixel values — the `--breakpoint-*`
+> variables are informational only.
+
+For breakpoints in **JavaScript/TypeScript**, use
+[`src/constants/breakpoints.ts`](src/constants/breakpoints.ts):
+
+```ts
+import { BREAKPOINTS, MEDIA } from '../constants/breakpoints';
+
+const isTablet = window.matchMedia(MEDIA.TABLET_UP).matches;
+BREAKPOINTS.DESKTOP; // 1440
+```
+
+## Environment variables
+
+All secrets and configuration live in `.env` (git-ignored).
+`.env.template` lists every variable required to run the project.
+Variables must be prefixed with `VITE_` to be available in the client.

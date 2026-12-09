@@ -10,6 +10,8 @@
   letter-spacing: var(--letter-spacing);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 *,
@@ -19,7 +21,10 @@
 }
 
 body {
+  min-width: 320px;
   margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 #root {
@@ -28,14 +33,29 @@ body {
   flex-direction: column;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-img {
+img,
+svg,
+picture {
   display: block;
   max-width: 100%;
+}
+
+img {
   height: auto;
 }
 
@@ -46,15 +66,61 @@ ol {
   padding: 0;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
 button {
-  font-family: inherit;
   cursor: pointer;
 }
 
-/* ===== Layout container ===== */
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ===== Accessibility ===== */
+
+/* Visible focus for keyboard users only (mouse clicks do not show the ring) */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Layout container =====
+   320–374 rubber, then fixed 375 / 768 / 1440 with padding 16 / 32 / 80 */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--container-width);
   margin: 0 auto;
   padding-inline: var(--container-padding);
 }
@@ -67,6 +133,7 @@ button {
   margin: 0;
   font-weight: var(--fw-extrabold);
   letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
 }
 
 .text-h1 {
@@ -103,4 +170,14 @@ button {
   line-height: var(--lh-small);
   font-weight: var(--fw-medium);
   letter-spacing: var(--letter-spacing);
+}
+
+/* Breadcrumbs, navigation, small buttons */
+.text-caption {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
 }

@@ -6,10 +6,14 @@
 
 :root {
   /* ===== Colors ===== */
-  --color-black: #050505;
+  --color-black: #050505; /* Figma "Main" */
   --color-dark: #1a1a1a;
-  --color-gray: #bfbebe;
-  --color-white: #ffffff;
+  --color-gray: #bfbebe; /* Figma "Gray" */
+  --color-gray-light: #e8e8e8; /* UI Kit select border, dividers */
+  --color-white: #ffffff; /* Figma "White" */
+  --color-error: #ae0000; /* UI Kit "Error" state */
+  --color-white-20: rgba(255, 255, 255, 0.2); /* buttons on photos */
+  --color-backdrop: rgba(5, 5, 5, 0.5); /* modal backdrop */
 
   /* Semantic aliases */
   --color-text: var(--color-black);
@@ -17,11 +21,12 @@
   --color-text-muted: var(--color-gray);
   --color-border: var(--color-gray);
   --color-bg: var(--color-white);
+  --color-focus: var(--color-black);
 
   /* ===== Typography ===== */
   --font-family: 'Mulish', system-ui, 'Segoe UI', Roboto, sans-serif;
 
-  --fw-regular: 400;
+  --fw-regular: 400; /* pagination numbers only */
   --fw-medium: 500;
   --fw-bold: 700;
   --fw-extrabold: 800;
@@ -33,33 +38,69 @@
   --lh-h1: 40px;
   --fs-h2: 28px;
   --lh-h2: 32px;
-  --fs-h3: 24px;
-  --lh-h3: 28px;
-  --fs-h4: 20px;
+  --fs-h3: 18px;
+  --lh-h3: 24px;
+  --fs-h4: 16px;
   --lh-h4: 24px;
   --fs-body: 14px;
   --lh-body: 20px;
   --fs-small: 14px;
   --lh-small: 18px;
+  --fs-caption: 12px; /* breadcrumbs, nav, small buttons (bold, uppercase) */
+  --lh-caption: 18px;
+
+  /* ===== Shape ===== */
+  --radius-pill: 30px; /* buttons, inputs, selects, modal */
+  --radius-card: 15px; /* cards, dropdown, ingredient tiles */
+  --radius-round: 50%;
+
+  /* ===== Motion ===== */
+  --transition-duration: 250ms;
+  --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: var(--transition-duration) var(--transition-easing);
+
+  /* ===== Focus ring (keyboard only, see :focus-visible in index.css) ===== */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 
   /* ===== Layout ===== */
   --container-max: 1280px;
+  --container-width: 100%;
   --container-padding: 16px;
 
+  /* ===== Layers ===== */
+  --z-dropdown: 20;
+  --z-header: 100;
+  --z-modal: 1000;
+
   /* Breakpoints (informational — CSS media queries must use literals) */
+  --breakpoint-mobile: 375px;
   --breakpoint-tablet: 768px;
   --breakpoint-desktop: 1440px;
 }
 
-/* Tablet and up — matches the "Desktop _tablet" text styles */
+/* Mobile and up */
+@media (min-width: 375px) {
+  :root {
+    --container-width: 375px;
+  }
+}
+
+/* Tablet and up — Figma "Desktop _tablet" text styles */
 @media (min-width: 768px) {
   :root {
-    --fs-h1: 90px;
-    --lh-h1: 90px;
+    --fs-h1: 70px; /* H1_tablet */
+    --lh-h1: 70px;
     --fs-h2: 40px;
     --lh-h2: 44px;
+    --fs-h3: 24px;
+    --lh-h3: 28px;
+    --fs-h4: 20px;
+    --lh-h4: 24px;
     --fs-body: 16px;
     --lh-body: 24px;
+
+    --container-width: 768px;
     --container-padding: 32px;
   }
 }
@@ -67,6 +108,10 @@
 /* Desktop and up */
 @media (min-width: 1440px) {
   :root {
+    --fs-h1: 90px; /* H1 */
+    --lh-h1: 90px;
+
+    --container-width: 1440px;
     --container-padding: 80px;
   }
 }

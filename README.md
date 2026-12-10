@@ -1,5 +1,7 @@
 # Foodies — Frontend
 
+> 🇺🇦 Українська версія: [README.uk.md](README.uk.md)
+
 React + TypeScript + Vite boilerplate for the Foodies final project.
 
 ## Tech stack
@@ -182,3 +184,50 @@ BREAKPOINTS.DESKTOP; // 1440
 All secrets and configuration live in `.env` (git-ignored).
 `.env.template` lists every variable required to run the project.
 Variables must be prefixed with `VITE_` to be available in the client.
+
+## Working with the repository
+
+`master` is the protected default branch — **you cannot push to it
+directly**. All changes go through a pull request.
+
+### Workflow
+
+1. **Branch off `master`** for every task:
+
+   ```bash
+   git checkout master
+   git pull
+   git checkout -b feat/short-description   # or fix/..., chore/...
+   ```
+
+2. **Commit your work.** A Husky `pre-commit` hook runs `lint-staged`
+   (ESLint `--fix` + Prettier) on staged files and then `type-check`, so a
+   commit only lands when the code lints, formats, and type-checks.
+
+3. **Push the branch** and open a pull request into `master`:
+
+   ```bash
+   git push -u origin feat/short-description
+   ```
+
+4. **Pass the gates.** Before a PR can be merged it must:
+   - have a **green CI run** — the `Lint, type-check & build` check must pass
+     (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml));
+   - get **at least one approving review** from a teammate (you cannot
+     approve your own PR);
+   - be **up to date with `master`** (merge or rebase the latest `master` in
+     if GitHub asks).
+
+5. **Merge** once CI is green and the PR is approved, then delete the branch.
+
+### Before you push — run the same checks CI runs
+
+```bash
+npm run format:check   # Prettier
+npm run lint           # ESLint
+npm run type-check     # tsc
+npm run build          # production build
+```
+
+These rules are enforced by GitHub branch protection, not by convention —
+direct pushes and unreviewed or failing merges are rejected by the server.

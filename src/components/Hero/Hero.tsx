@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
+import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
+import ResponsiveImage from '../ResponsiveImage/ResponsiveImage';
 import SignInModal from '../SignInModal/SignInModal';
 import dishLarge from '../../assets/hero/hero-dish-large.png';
 import dishLarge2x from '../../assets/hero/hero-dish-large@2x.png';
@@ -36,31 +38,31 @@ export default function Hero({ header }: HeroProps) {
 
       {/* Decorative vertical lines */}
       <img
-        className={`${css.line} ${css.lineMobile}`}
+        className={clsx(css.line, css.lineMobile)}
         src={lineMobile}
         alt=''
         aria-hidden='true'
       />
       <img
-        className={`${css.line} ${css.line1}`}
+        className={clsx(css.line, css.line1)}
         src={line}
         alt=''
         aria-hidden='true'
       />
       <img
-        className={`${css.line} ${css.line2}`}
+        className={clsx(css.line, css.line2)}
         src={line}
         alt=''
         aria-hidden='true'
       />
       <img
-        className={`${css.line} ${css.line3}`}
+        className={clsx(css.line, css.line3)}
         src={line}
         alt=''
         aria-hidden='true'
       />
       <img
-        className={`${css.line} ${css.line4}`}
+        className={clsx(css.line, css.line4)}
         src={lineEdge}
         alt=''
         aria-hidden='true'
@@ -77,17 +79,22 @@ export default function Hero({ header }: HeroProps) {
         </button>
       </div>
 
-      <img
+      {/* Above the fold, so both images load with high priority */}
+      <ResponsiveImage
         className={css.dishLarge}
-        src={dishLarge}
-        srcSet={`${dishLarge} 1x, ${dishLarge2x} 2x`}
+        sources={{ src: dishLarge, src2x: dishLarge2x }}
+        width={352}
+        height={330}
         alt='Beef Wellington on a wooden board'
+        priority
       />
-      <img
+      <ResponsiveImage
         className={css.dishSmall}
-        src={dishSmall}
-        srcSet={`${dishSmall} 1x, ${dishSmall2x} 2x`}
+        sources={{ src: dishSmall, src2x: dishSmall2x }}
+        width={148}
+        height={138}
         alt='Plated dessert'
+        priority
       />
 
       {isSignInOpen && <SignInModal onClose={() => setIsSignInOpen(false)} />}

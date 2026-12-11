@@ -1,0 +1,7 @@
+.error {
+  margin-top: 4px;
+  color: var(--color-error);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+}

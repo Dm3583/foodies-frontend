@@ -22,6 +22,27 @@ interface HeaderProps {
 
 export default function Header({ theme = 'light' }: HeaderProps) {
   const { isLoggedIn, user, clearAuth } = useAuthStore();
+
+  /* ─── Preview helper: see the logged-in header without signing in ─────────
+     To use it, comment out the useAuthStore line above, add
+     `import type { User } from '../../types/user';` at the top, and uncomment
+     the block below. Flip MOCK_LOGGED_IN to false for the guest
+     (Sign in / Sign up) variant; uncomment `avatar` for a photo avatar.
+     Keep it commented out on commit.
+
+  const { isLoggedIn: authIsLoggedIn, user: authUser, clearAuth } =
+    useAuthStore();
+  const MOCK_LOGGED_IN = true as boolean;
+  const mockUser: User = {
+    id: 'mock-user',
+    name: 'Victoria',
+    email: 'victoria@example.com',
+    // avatar: 'https://i.pravatar.cc/100',
+  };
+  const isLoggedIn = MOCK_LOGGED_IN ? true : authIsLoggedIn;
+  const user = MOCK_LOGGED_IN ? mockUser : authUser;
+  ──────────────────────────────────────────────────────────────────────── */
+
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 

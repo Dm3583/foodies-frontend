@@ -4,3 +4,6 @@ dist-ssr
 coverage
 package-lock.json
 .husky/_
+
+# Local tooling artifacts (git-ignored, not part of the project)
+.github/modernize

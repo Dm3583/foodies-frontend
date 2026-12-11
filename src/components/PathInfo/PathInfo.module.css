@@ -1,2 +1,30 @@
 .pathInfo {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.item {
+  display: inline;
+}
+
+.link {
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.separator {
+  margin-inline: 8px;
+  color: var(--color-text-muted);
+}
+
+.current {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
 }

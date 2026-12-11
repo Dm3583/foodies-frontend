@@ -1,10 +1,8 @@
-import { useState } from 'react';
-import { Formik, Form, Field, ErrorMessage } from 'formik';
+import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
-import clsx from 'clsx';
 import Modal from '../Modal/Modal';
 import Button from '../Button/Button';
-import Icon from '../Icon/Icon';
+import Input from '../Input/Input';
 import { useAuthStore } from '../../store/authStore';
 import form from '../../styles/authForm.module.css';
 
@@ -37,7 +35,6 @@ export default function SignInModal({
   onSwitchToSignUp,
   onSubmit,
 }: SignInModalProps) {
-  const [showPassword, setShowPassword] = useState(false);
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const handleSubmit = async (values: SignInValues) => {
@@ -60,62 +57,25 @@ export default function SignInModal({
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        {({ isSubmitting, errors, touched }) => (
+        {({ isSubmitting, errors, touched, getFieldProps }) => (
           <Form className={form.form} noValidate>
             <h2 className={form.title}>Sign in</h2>
 
             <div className={form.fields}>
-              <div className={form.field}>
-                <div className={form.control}>
-                  <Field
-                    type='email'
-                    name='email'
-                    aria-label='Email'
-                    placeholder='Email*'
-                    className={clsx(
-                      form.input,
-                      errors.email && touched.email && form.invalid,
-                    )}
-                  />
-                </div>
-                <ErrorMessage
-                  name='email'
-                  component='span'
-                  className={form.error}
-                />
-              </div>
-
-              <div className={form.field}>
-                <div className={form.control}>
-                  <Field
-                    type={showPassword ? 'text' : 'password'}
-                    name='password'
-                    aria-label='Password'
-                    placeholder='Password'
-                    className={clsx(
-                      form.input,
-                      form.hasToggle,
-                      errors.password && touched.password && form.invalid,
-                    )}
-                  />
-                  <button
-                    type='button'
-                    className={form.toggle}
-                    aria-label={
-                      showPassword ? 'Hide password' : 'Show password'
-                    }
-                    aria-pressed={showPassword}
-                    onClick={() => setShowPassword((prev) => !prev)}
-                  >
-                    <Icon name={showPassword ? 'eye' : 'eye-off'} size={20} />
-                  </button>
-                </div>
-                <ErrorMessage
-                  name='password'
-                  component='span'
-                  className={form.error}
-                />
-              </div>
+              <Input
+                type='email'
+                label='Email'
+                placeholder='Email*'
+                {...getFieldProps('email')}
+                error={touched.email ? errors.email : undefined}
+              />
+              <Input
+                type='password'
+                label='Password'
+                placeholder='Password'
+                {...getFieldProps('password')}
+                error={touched.password ? errors.password : undefined}
+              />
             </div>
 
             <div className={form.actions}>

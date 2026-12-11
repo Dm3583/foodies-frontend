@@ -1,4 +1,5 @@
-/* Shared styles for the Sign in / Sign up modal forms. */
+/* Shared layout for the Sign in / Sign up modal forms.
+   Field visuals (input, password toggle, error) live in the Input component. */
 
 .form {
   display: flex;
@@ -19,71 +20,6 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-}
-
-.control {
-  position: relative;
-}
-
-.input {
-  width: 100%;
-  height: 48px;
-  padding: 0 14px;
-  color: var(--color-text);
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  transition:
-    border-color var(--transition),
-    color var(--transition);
-}
-
-.input::placeholder {
-  color: var(--color-text);
-  opacity: 1;
-}
-
-.input:focus-visible {
-  outline: none;
-  border-color: var(--color-black);
-}
-
-/* Reserve room for the password visibility toggle. */
-.hasToggle {
-  padding-right: 44px;
-}
-
-.invalid {
-  border-color: var(--color-error);
-}
-
-.toggle {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: var(--color-dark);
-  background: transparent;
-  border: none;
-}
-
-.error {
-  margin-top: 6px;
-  padding-left: 14px;
-  color: var(--color-error);
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
 }
 
 .actions {
@@ -114,24 +50,6 @@
 @media (min-width: 768px) {
   .form {
     gap: 40px;
-  }
-
-  .input {
-    height: 56px;
-    padding: 0 18px;
-  }
-
-  .hasToggle {
-    padding-right: 48px;
-  }
-
-  .toggle {
-    right: 18px;
-  }
-
-  .error,
-  .input {
-    padding-left: 18px;
   }
 
   .actions {

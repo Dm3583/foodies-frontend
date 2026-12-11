@@ -1,2 +1,180 @@
 .header {
+  position: relative;
+  width: 100%;
+  max-width: 343px;
+  margin-inline: auto;
+  background: transparent;
+}
+
+@media (min-width: 768px) {
+  .header {
+    max-width: 704px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .header {
+    max-width: 1280px;
+  }
+}
+
+/* ===== Themes ===== */
+.light {
+  color: var(--color-text);
+  --header-active-border: rgba(5, 5, 5, 0.2);
+}
+
+.dark {
+  color: var(--color-white);
+  --header-active-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Layout ===== */
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* 8px gutter so the header never touches the screen edges on narrow phones.
+     No width:100% here: with auto width the margins just shrink the content,
+     whereas width:100% + side margins would overflow by 16px. */
+  margin-inline: 8px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    /* From tablet up the header's own max-width already leaves outer space. */
+    margin-inline: 0;
+  }
+}
+
+.logoCell {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 0;
+}
+
+.navCell {
+  display: none;
+}
+
+.actions {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Inline navigation: desktop-only for guests, tablet+ once logged in. */
+@media (min-width: 768px) {
+  .navCell {
+    display: flex;
+  }
+}
+
+/* ===== Auth buttons (logged out) =====
+   Precisely styled native buttons (not the shared <Button>) so they can hit the
+   exact UI Kit sizes. "Sign in" is a borderless ghost, "Sign up" a dark pill.
+   Base height = 14 + 18 + 14 = 46px. */
+.auth {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+}
+
+/* Mobile base (< 768). Fixed sizes, so no inner padding. */
+.signIn,
+.signUp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0;
+  color: inherit;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.signIn {
+  width: 76px;
+  background: transparent;
+}
+
+.signUp {
+  width: 80px;
+  color: var(--color-white);
+  background: var(--color-dark);
+  border: 1px solid var(--color-gray);
+}
+
+.signIn:hover,
+.signUp:hover {
+  opacity: 0.7;
+}
+
+/* Tablet & desktop: guest auth group is 208×46 — two equal 104×46 pills,
+   no gap (UI Kit guest Header, node 92:1448). */
+@media (min-width: 768px) {
+  .signIn,
+  .signUp {
+    width: 104px;
+    height: 46px;
+  }
+}
+
+/* ===== Burger (logged in, mobile only) ===== */
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+/* ===== Mobile menu panel (logged in) ===== */
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  padding: 16px var(--container-padding) 24px;
+}
+
+.light .mobileMenu {
+  background: var(--color-white);
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.dark .mobileMenu {
+  background: var(--color-black);
+}
+
+.dark .auth {
+  background-color: var(--color-white);
+  border-radius: var(--radius-pill);
+}
+
+.dark .signIn {
+  color: var(--color-black);
+}
+
+@media (min-width: 768px) {
+  .burger,
+  .mobileMenu {
+    display: none;
+  }
 }

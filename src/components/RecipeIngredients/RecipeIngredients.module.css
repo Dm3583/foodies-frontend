@@ -1,2 +1,95 @@
+/* Mobile first: 375, then tablet/desktop 768+. Sizes from Figma, colors and type from tokens. */
 .recipeIngredients {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 152px;
+}
+
+.imageWrapper {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.image {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--letter-spacing);
+}
+
+.name {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.measure {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+
+  .list {
+    gap: 20px;
+  }
+
+  .item {
+    gap: 14px;
+    width: 178px;
+  }
+
+  .imageWrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .info {
+    gap: 4px;
+  }
 }

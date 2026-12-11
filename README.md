@@ -66,16 +66,27 @@ Every component and page lives in its own folder as `Name/Name.tsx` +
 ### Modal (portal)
 
 `components/Modal` renders its children into the `#modal-root` node declared in
-`index.html` via `createPortal`. It closes on `Escape` and on a backdrop click,
-locks body scroll while open, and exposes a close button. Usage:
+`index.html` via `createPortal`. It closes on the close button, `Escape` and a
+backdrop click, locks body scroll while open (without a layout shift), keeps
+keyboard focus inside the dialog and returns it to the trigger on close. Sizes
+follow Figma: 343px / padding 60×30 on mobile, 560px / padding 80 from 768px.
+
+| Prop             | Type         | Description                                   |
+| ---------------- | ------------ | --------------------------------------------- |
+| `children`       | `ReactNode`  | modal content                                 |
+| `onClose`        | `() => void` | called on close button, `Escape` and backdrop |
+| `ariaLabelledBy` | `string`     | id of the content heading (preferred)         |
+| `ariaLabel`      | `string`     | accessible name when there is no heading      |
+| `className`      | `string`     | extra class for the dialog box                |
 
 ```tsx
 import Modal from '../Modal/Modal';
 
 {
   isOpen && (
-    <Modal onClose={() => setIsOpen(false)}>
-      <SignInModal />
+    <Modal onClose={() => setIsOpen(false)} ariaLabelledBy='sign-in-title'>
+      <h2 id='sign-in-title'>Sign in</h2>
+      <SignInForm />
     </Modal>
   );
 }

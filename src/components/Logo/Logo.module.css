@@ -1,2 +1,17 @@
 .logo {
+  flex-shrink: 0;
+  color: inherit;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .logo {
+    font-size: 24px;
+    line-height: 28px;
+  }
 }

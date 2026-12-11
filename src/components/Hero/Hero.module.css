@@ -10,11 +10,14 @@
   color: var(--color-white);
 }
 
+/* Dark header slot, inset over the hero. The inset sets the header width:
+   mobile 327 (359 − 16 − 16), tablet 672 (736 − 32 − 32), desktop 1280
+   (1400 − 60 − 60). The Header fills the slot; its own max-width never caps. */
 .header {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 16px;
+  left: 16px;
+  right: 16px;
   z-index: 2;
 }
 
@@ -117,6 +120,12 @@
     border-radius: 30px;
   }
 
+  .header {
+    top: 20px;
+    left: 32px;
+    right: 32px;
+  }
+
   .content {
     padding-top: 217px;
   }
@@ -182,6 +191,11 @@
     max-width: 1400px;
     height: 970px;
     margin: 0 auto;
+  }
+
+  .header {
+    left: 60px;
+    right: 60px;
   }
 
   .content {

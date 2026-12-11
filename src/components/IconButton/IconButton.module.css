@@ -3,8 +3,6 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
   padding: 0;
   border: none;
   border-radius: var(--radius-round);
@@ -22,9 +20,36 @@
   opacity: 0.4;
 }
 
+/* ===== Sizes (Figma): button / icon, mobile → 768+ =====
+   Icon rules use :where() (zero specificity), so iconClassName can override them */
+
+/* Recipe cards — Favorites, Arrow, Delete: 36 → 42, icon 16 → 18 */
+.sm {
+  width: 36px;
+  height: 36px;
+}
+
+:where(.sm) :where(.icon) {
+  width: 16px;
+  height: 16px;
+}
+
+/* Add recipe form — Delete: 48 → 56, icon 20 */
+.md {
+  width: 48px;
+  height: 48px;
+}
+
+:where(.md) :where(.icon) {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== Colors ===== */
+
 .default {
   color: var(--color-black);
-  background-color: transparent;
+  background-color: var(--color-white);
   box-shadow: inset 0 0 0 1px var(--color-gray);
 }
 
@@ -49,7 +74,17 @@
 }
 
 @media (min-width: 768px) {
-  .iconButton {
+  .sm {
+    width: 42px;
+    height: 42px;
+  }
+
+  :where(.sm) :where(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .md {
     width: 56px;
     height: 56px;
   }

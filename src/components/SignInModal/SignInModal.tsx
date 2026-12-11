@@ -1,9 +1,11 @@
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikHelpers } from 'formik';
+import toast from 'react-hot-toast';
 import * as Yup from 'yup';
 import Modal from '../Modal/Modal';
 import Button from '../Button/Button';
 import Input from '../Input/Input';
 import { useAuthStore } from '../../store/authStore';
+import { getErrorMessage } from '../../services/getErrorMessage';
 import form from '../../styles/authForm.module.css';
 
 export interface SignInValues {
@@ -35,19 +37,24 @@ export default function SignInModal({
   onSwitchToSignUp,
   onSubmit,
 }: SignInModalProps) {
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const login = useAuthStore((state) => state.login);
 
-  const handleSubmit = async (values: SignInValues) => {
+  const handleSubmit = async (
+    values: SignInValues,
+    { setFieldValue, setFieldTouched }: FormikHelpers<SignInValues>,
+  ) => {
     if (onSubmit) {
       await onSubmit(values);
       return;
     }
-    // Demo wiring — replace with the real sign-in API call.
-    setAuth(
-      { id: 'me', name: values.email.split('@')[0], email: values.email },
-      'demo-token',
-    );
-    onClose();
+    try {
+      await login(values);
+      onClose();
+    } catch (error) {
+      toast.error(getErrorMessage(error, 'Failed to sign in'));
+      await setFieldValue('password', '', false);
+      await setFieldTouched('password', false, false);
+    }
   };
 
   return (

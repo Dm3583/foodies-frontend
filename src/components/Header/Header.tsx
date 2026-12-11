@@ -21,17 +21,20 @@ interface HeaderProps {
 }
 
 export default function Header({ theme = 'light' }: HeaderProps) {
-  const { isLoggedIn, user, clearAuth } = useAuthStore();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const user = useAuthStore((state) => state.user);
+  const isAuthChecking = useAuthStore((state) => state.isAuthChecking);
+  const logout = useAuthStore((state) => state.logout);
 
   /* ─── Preview helper: see the logged-in header without signing in ─────────
-     To use it, comment out the useAuthStore line above, add
+     To use it, comment out the isLoggedIn / user lines above, add
      `import type { User } from '../../types/user';` at the top, and uncomment
      the block below. Flip MOCK_LOGGED_IN to false for the guest
      (Sign in / Sign up) variant; uncomment `avatar` for a photo avatar.
      Keep it commented out on commit.
 
-  const { isLoggedIn: authIsLoggedIn, user: authUser, clearAuth } =
-    useAuthStore();
+  const authIsLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const authUser = useAuthStore((state) => state.user);
   const MOCK_LOGGED_IN = true as boolean;
   const mockUser: User = {
     id: 'mock-user',
@@ -49,10 +52,10 @@ export default function Header({ theme = 'light' }: HeaderProps) {
   const closeModal = () => setActiveModal(null);
   const closeMenu = () => setMenuOpen(false);
 
-  const handleLogOut = () => {
-    clearAuth();
+  const handleLogOut = async () => {
     closeMenu();
     closeModal();
+    await logout();
   };
 
   return (
@@ -77,7 +80,7 @@ export default function Header({ theme = 'light' }: HeaderProps) {
         <div className={css.actions}>
           {isLoggedIn && user ? (
             <UserBar user={user} onLogOut={() => setActiveModal('logout')} />
-          ) : (
+          ) : isAuthChecking ? null : (
             <div className={css.auth}>
               <button
                 type='button'

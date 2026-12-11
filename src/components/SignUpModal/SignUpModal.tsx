@@ -1,9 +1,14 @@
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikHelpers } from 'formik';
+import toast from 'react-hot-toast';
 import * as Yup from 'yup';
 import Modal from '../Modal/Modal';
 import Button from '../Button/Button';
 import Input from '../Input/Input';
 import { useAuthStore } from '../../store/authStore';
+import {
+  getErrorMessage,
+  getErrorStatus,
+} from '../../services/getErrorMessage';
 import form from '../../styles/authForm.module.css';
 
 export interface SignUpValues {
@@ -24,7 +29,9 @@ const initialValues: SignUpValues = { name: '', email: '', password: '' };
 
 const validationSchema = Yup.object({
   name: Yup.string()
+    .trim()
     .min(2, 'At least 2 characters')
+    .max(100, 'At most 100 characters')
     .required('Name is required'),
   email: Yup.string()
     .email('Enter a valid email')
@@ -39,16 +46,28 @@ export default function SignUpModal({
   onSwitchToSignIn,
   onSubmit,
 }: SignUpModalProps) {
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const register = useAuthStore((state) => state.register);
 
-  const handleSubmit = async (values: SignUpValues) => {
+  const handleSubmit = async (
+    values: SignUpValues,
+    { setFieldError }: FormikHelpers<SignUpValues>,
+  ) => {
     if (onSubmit) {
       await onSubmit(values);
       return;
     }
-    // Demo wiring — replace with the real sign-up API call.
-    setAuth({ id: 'me', name: values.name, email: values.email }, 'demo-token');
-    onClose();
+    try {
+      await register({ ...values, name: values.name.trim() });
+      onClose();
+    } catch (error) {
+      const message = getErrorMessage(error, 'Failed to create an account');
+      // 409 — the email is already registered: show it under the field.
+      if (getErrorStatus(error) === 409) {
+        setFieldError('email', message);
+      } else {
+        toast.error(message);
+      }
+    }
   };
 
   return (

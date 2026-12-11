@@ -57,6 +57,16 @@
   box-shadow: inset 0 0 0 1px var(--color-black);
 }
 
+.sm.default {
+  box-shadow: inset 0 0 0 1px var(--color-gray-light);
+}
+
+.sm.default:hover:not(:disabled) {
+  color: var(--color-white);
+  background-color: var(--color-black);
+  box-shadow: inset 0 0 0 1px var(--color-black);
+}
+
 .glass {
   color: var(--color-white);
   background-color: var(--color-white-20);

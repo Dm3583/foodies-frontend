@@ -92,6 +92,53 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### Loader, Notification, EmptyState
+
+Shared UI states: loading, operation result and "no data".
+
+| Component      | Props                                                                                                       | Use                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Loader`       | `variant` (`block` \| `inline` \| `overlay`), `size` (`small` \| `medium` \| `large`), `label`, `className` | `block` — centered in a section, `inline` — inside a button (takes the text color), `overlay` — covers the whole page |
+| `Notification` | `type` (`success` \| `error` \| `info`), `message`, `isVisible`, `onClose`, `className`                     | notification card; shown as a toast through `notify`                                                                  |
+| `EmptyState`   | `children`, `className`                                                                                     | centered text when a list has no data                                                                                 |
+
+Show a notification from anywhere (the `Toaster` is already mounted in `App`).
+The same message is not stacked twice:
+
+```tsx
+import { notify } from '../Notification/notify';
+
+notify.success('Recipe added to favorites');
+notify.error('Failed to load categories. Please try again.');
+notify.info('You are already following this user');
+```
+
+```tsx
+import Loader from '../Loader/Loader';
+import EmptyState from '../EmptyState/EmptyState';
+
+{
+  isLoading && <Loader />;
+}
+
+<Button type='submit' disabled={isSubmitting}>
+  {isSubmitting ? (
+    <Loader variant='inline' size='small' label='Publishing' />
+  ) : (
+    'Publish'
+  )}
+</Button>;
+
+{
+  !isLoading && recipes.length === 0 && (
+    <EmptyState>
+      Nothing has been added to your recipes list yet. Please browse our recipes
+      and add your favorites for easy access in the future.
+    </EmptyState>
+  );
+}
+```
+
 ## Styles & design tokens
 
 All design tokens come from the Foodies Figma design and live as CSS custom

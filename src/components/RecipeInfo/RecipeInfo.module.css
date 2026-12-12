@@ -1,0 +1,29 @@
+/* Gaps from Figma: 32px on mobile, 40px on tablet/desktop, 80px between the columns on desktop */
+.recipeInfo {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .recipeInfo {
+    gap: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .recipeInfo {
+    grid-template-columns: 551px 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 80px;
+    align-items: start;
+  }
+
+  /* The photo spans all rows of the left column, the rest goes to the right column */
+  .recipeInfo > :first-child {
+    grid-row: 1 / 4;
+  }
+
+  .recipeInfo > :not(:first-child) {
+    grid-column: 2;
+  }
+}

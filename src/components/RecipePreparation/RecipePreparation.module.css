@@ -30,3 +30,14 @@
     line-height: var(--lh-h4);
   }
 }
+
+/* Favorites button slot: 32px from the text on mobile, 40px on tablet/desktop */
+.action {
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .action {
+    margin-top: 20px;
+  }
+}

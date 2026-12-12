@@ -1,0 +1,32 @@
+/* Mobile first: 375, then tablet/desktop 768+. Colors and type from tokens. */
+.recipePreparation {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--letter-spacing);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+}

@@ -1,0 +1,39 @@
+/* Sizes from Figma, colors, weight, radius and motion from design tokens */
+.pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.button,
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  color: var(--color-text);
+  font-weight: var(--fw-regular);
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: 0.17px;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+  transition: border-color var(--transition);
+}
+
+.button:hover,
+.active {
+  border-color: var(--color-border);
+}

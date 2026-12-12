@@ -66,16 +66,28 @@ src/
 ### Modal (портал)
 
 `components/Modal` рендерить своїх дітей у вузол `#modal-root`, оголошений в
-`index.html`, через `createPortal`. Закривається на `Escape` і клік по бекдропу,
-блокує прокрутку body поки відкрита й має кнопку закриття. Використання:
+`index.html`, через `createPortal`. Закривається кнопкою закриття, на `Escape` і
+клік по бекдропу, блокує прокрутку body поки відкрита (без зсуву сторінки),
+утримує фокус клавіатури всередині вікна й повертає його на елемент, що відкрив
+модалку. Розміри за Figma: 343px / padding 60×30 на mobile, 560px / padding 80
+від 768px.
+
+| Проп             | Тип          | Опис                                       |
+| ---------------- | ------------ | ------------------------------------------ |
+| `children`       | `ReactNode`  | вміст модалки                              |
+| `onClose`        | `() => void` | викликається кнопкою, `Escape` і бекдропом |
+| `ariaLabelledBy` | `string`     | id заголовка всередині вмісту (бажано)     |
+| `ariaLabel`      | `string`     | доступна назва, якщо заголовка немає       |
+| `className`      | `string`     | додатковий клас для вікна                  |
 
 ```tsx
 import Modal from '../Modal/Modal';
 
 {
   isOpen && (
-    <Modal onClose={() => setIsOpen(false)}>
-      <SignInModal />
+    <Modal onClose={() => setIsOpen(false)} ariaLabelledBy='sign-in-title'>
+      <h2 id='sign-in-title'>Sign in</h2>
+      <SignInForm />
     </Modal>
   );
 }

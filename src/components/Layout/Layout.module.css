@@ -2,6 +2,26 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+  /* Top offset so the global header clears the top edge. Lives here, not on
+     the header, so it can't margin-collapse. */
+  padding-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    padding-top: 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .layout {
+    padding-top: 40px;
+  }
+}
+
+/* Home page: no global header — the Hero owns the top offset (below) instead. */
+.home {
+  padding-top: 0;
 }
 
 .container {
@@ -11,20 +31,27 @@
   padding-inline: var(--container-padding);
 }
 
-.header {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--color-gray);
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
 .main {
   flex: 1 1 auto;
   padding: 32px 0;
+}
+
+/* Home: Hero sits at the very top, offset per breakpoint (Figma: 8 / 16 / 20).
+   Uses main's padding (not a hero margin) so nothing margin-collapses. */
+.home .main {
+  padding-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .home .main {
+    padding-top: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .home .main {
+    padding-top: 20px;
+  }
 }
 
 .footer {

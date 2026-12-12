@@ -1,0 +1,58 @@
+/* Shared layout for the Sign in / Sign up modal forms.
+   Field visuals (input, password toggle, error) live in the Input component. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.switch {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--color-text);
+}
+
+.switchButton {
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .form {
+    gap: 40px;
+  }
+
+  .actions {
+    gap: 20px;
+  }
+}

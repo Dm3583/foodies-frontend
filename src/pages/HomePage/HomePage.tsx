@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import Categories from '../../components/Categories/Categories';
+import Header from '../../components/Header/Header';
 import Hero from '../../components/Hero/Hero';
 import Recipes from '../../components/Recipes/Recipes';
 
@@ -22,7 +23,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero header={<Header theme='dark' />} />
       {categoryParam ? (
         <Recipes
           categoryId={categoryParam === ALL_CATEGORIES ? null : categoryParam}

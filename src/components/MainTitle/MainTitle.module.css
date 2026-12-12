@@ -1,2 +1,10 @@
 .mainTitle {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text);
+  overflow-wrap: break-word;
 }

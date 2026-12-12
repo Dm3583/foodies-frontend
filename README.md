@@ -92,6 +92,32 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### IngredientCard, IngredientsList
+
+Shared ingredient display for `RecipePage` (view) and `AddRecipeForm` (with
+removal). Data comes through props, the cards make no API calls. When `img` is
+empty or fails to load, a placeholder image is shown. Sizes follow Figma:
+75px image box / 14px text on mobile, 90px / 16px from 768px.
+
+| Component         | Props                                                         | Purpose                                                         |
+| ----------------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
+| `IngredientCard`  | `name`, `img`, `measure`, `onRemove`, `className`             | one ingredient; `onRemove` adds the remove button in the corner |
+| `IngredientsList` | `ingredients` (`RecipeIngredient[]`), `onRemove`, `className` | list of cards; renders nothing for an empty array               |
+
+`RecipeIngredient` (`types/ingredient.ts`) matches an item of
+`GET /api/recipes/:id` → `ingredients`: `{ id, name, img, measure }`.
+
+```tsx
+import IngredientsList from '../IngredientsList/IngredientsList';
+
+<IngredientsList ingredients={recipe.ingredients} />
+
+<IngredientsList
+  ingredients={ingredients}
+  onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
+/>
+```
+
 ## Styles & design tokens
 
 All design tokens come from the Foodies Figma design and live as CSS custom

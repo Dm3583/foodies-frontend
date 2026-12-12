@@ -93,6 +93,32 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### IngredientCard, IngredientsList
+
+Спільне відображення інгредієнтів для `RecipePage` (перегляд) і `AddRecipeForm`
+(з видаленням). Дані приходять через пропси, запитів до API в картках немає.
+Якщо `img` порожній або не завантажився, показується зображення-заглушка.
+Розміри за Figma: рамка 75px і текст 14px на mobile, 90px і 16px від 768px.
+
+| Компонент         | Пропси                                                        | Призначення                                                |
+| ----------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| `IngredientCard`  | `name`, `img`, `measure`, `onRemove`, `className`             | один інгредієнт; `onRemove` додає кнопку видалення в кутку |
+| `IngredientsList` | `ingredients` (`RecipeIngredient[]`), `onRemove`, `className` | список карток; для порожнього масиву нічого не рендерить   |
+
+`RecipeIngredient` (`types/ingredient.ts`) відповідає елементу
+`GET /api/recipes/:id` → `ingredients`: `{ id, name, img, measure }`.
+
+```tsx
+import IngredientsList from '../IngredientsList/IngredientsList';
+
+<IngredientsList ingredients={recipe.ingredients} />
+
+<IngredientsList
+  ingredients={ingredients}
+  onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
+/>
+```
+
 ## Стилі та дизайн-токени
 
 Усі дизайн-токени походять із Figma-дизайну Foodies й живуть як CSS-змінні

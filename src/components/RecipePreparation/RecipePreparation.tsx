@@ -1,13 +1,17 @@
+import type { ReactNode } from 'react';
 import css from './RecipePreparation.module.css';
 
 interface RecipePreparationProps {
   instructions: string;
+  // Add / Remove favorites button from FE-27, shown under the text (see the spec)
+  favoriteButton?: ReactNode;
 }
 
 // Presentational: the recipe data comes from RecipePage, no API calls here.
 // The API sends one string with line breaks, each block becomes a paragraph.
 export default function RecipePreparation({
   instructions,
+  favoriteButton,
 }: RecipePreparationProps) {
   const paragraphs = instructions
     .split(/\r?\n/)
@@ -24,6 +28,7 @@ export default function RecipePreparation({
           <p key={index}>{paragraph}</p>
         ))}
       </div>
+      {favoriteButton && <div className={css.action}>{favoriteButton}</div>}
     </section>
   );
 }

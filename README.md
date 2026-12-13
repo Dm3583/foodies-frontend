@@ -117,6 +117,30 @@ import IngredientsList from '../IngredientsList/IngredientsList';
   onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
 />
 ```
+
+### MainTitle, Subtitle, PathInfo
+
+Shared page and section headings plus the breadcrumbs shown above them. The
+components carry no outer margins — spacing comes from the parent (Figma: 16px
+between title and subtitle on mobile, 20px from 768px; 32 / 40px below the
+breadcrumbs).
+
+| Component   | Props                                                                    | Renders                                               |
+| ----------- | ------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `MainTitle` | `children`, `as` (`h1` \| `h2` \| `h3`, default `h2`), `id`, `className` | heading 28/32 → 40/44, uppercase                      |
+| `Subtitle`  | `children`, `id`, `className`                                            | `<p>` 14/20 → 16/24, `--color-text-secondary`         |
+| `PathInfo`  | `current`, `className`                                                   | `<nav aria-label="Breadcrumbs">`: Home link / current |
+
+```tsx
+import MainTitle from '../../components/MainTitle/MainTitle';
+import Subtitle from '../../components/Subtitle/Subtitle';
+import PathInfo from '../../components/PathInfo/PathInfo';
+
+<PathInfo current='Add recipe' />
+<MainTitle as='h1'>Add recipe</MainTitle>
+<Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
 ### AuthorInfo
 
 Recipe author: avatar and name, for `RecipeCard` and `RecipeMainInfo`. A
@@ -130,11 +154,12 @@ no avatar (or a broken link) the first letter of the name is shown.
 | `variant`   | `'card' \| 'details'`                                  | `card` (default): 32/40px avatar and the name; `details`: 32/50px avatar and "Created by:" |
 | `className` | `string`                                               | extra class for the root element                                                           |
 
-````tsx
+```tsx
 import AuthorInfo from '../AuthorInfo/AuthorInfo';
 
 <AuthorInfo author={recipe.owner} />
 <AuthorInfo author={recipe.owner} variant='details' />
+```
 
 ### Loader, Notification, EmptyState
 
@@ -155,7 +180,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-````
+```
 
 ```tsx
 import Loader from '../Loader/Loader';

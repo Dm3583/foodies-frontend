@@ -118,6 +118,30 @@ import IngredientsList from '../IngredientsList/IngredientsList';
   onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
 />
 ```
+
+### MainTitle, Subtitle, PathInfo
+
+Спільні заголовки сторінок і секцій та хлібні крихти над ними. Компоненти не
+мають зовнішніх відступів — їх задає батьківський елемент (Figma: 16px між
+заголовком і підзаголовком на mobile, 20px від 768px; 32 / 40px під хлібними
+крихтами).
+
+| Компонент   | Пропси                                                                            | Що рендерить                                                        |
+| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `MainTitle` | `children`, `as` (`h1` \| `h2` \| `h3`, за замовчуванням `h2`), `id`, `className` | заголовок 28/32 → 40/44, uppercase                                  |
+| `Subtitle`  | `children`, `id`, `className`                                                     | `<p>` 14/20 → 16/24, `--color-text-secondary`                       |
+| `PathInfo`  | `current`, `className`                                                            | `<nav aria-label="Breadcrumbs">`: посилання Home / поточна сторінка |
+
+```tsx
+import MainTitle from '../../components/MainTitle/MainTitle';
+import Subtitle from '../../components/Subtitle/Subtitle';
+import PathInfo from '../../components/PathInfo/PathInfo';
+
+<PathInfo current='Add recipe' />
+<MainTitle as='h1'>Add recipe</MainTitle>
+<Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
 ### AuthorInfo
 
 Автор рецепта: аватар та імʼя, для `RecipeCard` і `RecipeMainInfo`.
@@ -131,11 +155,12 @@ import IngredientsList from '../IngredientsList/IngredientsList';
 | `variant`   | `'card' \| 'details'`                                  | `card` (за замовчуванням): аватар 32/40px та імʼя; `details`: аватар 32/50px і «Created by:» |
 | `className` | `string`                                               | додатковий клас для кореневого елемента                                                      |
 
-````tsx
+```tsx
 import AuthorInfo from '../AuthorInfo/AuthorInfo';
 
 <AuthorInfo author={recipe.owner} />
 <AuthorInfo author={recipe.owner} variant='details' />
+```
 
 ### Loader, Notification, EmptyState
 
@@ -156,7 +181,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-````
+```
 
 ```tsx
 import Loader from '../Loader/Loader';

@@ -3,12 +3,13 @@ import css from './PathInfo.module.css';
 
 interface PathInfoProps {
   currentPage: string;
+  className?: string;
 }
 
 // Universal breadcrumbs: "Home / <current page>"
-export default function PathInfo({ currentPage }: PathInfoProps) {
+export default function PathInfo({ currentPage, className }: PathInfoProps) {
   return (
-    <nav className={css.pathInfo} aria-label='Breadcrumbs'>
+    <nav className={className} aria-label='Breadcrumbs'>
       <ol className={css.list}>
         <li>
           <Link to='/' className={css.link}>

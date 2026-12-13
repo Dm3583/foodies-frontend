@@ -1,4 +1,6 @@
-/* Breadcrumbs from Figma: 12/18 bold uppercase, gray link, dark current page */
+/* Breadcrumbs (Figma 108:5341 / 127:2128 / 117:6553): 12/18 bold uppercase,
+   #bfbebe links, #050505 current, gap 8.
+   Home and "/" stay on one line; a long current page (recipe title) may wrap. */
 .list {
   display: flex;
   flex-wrap: wrap;
@@ -8,6 +10,7 @@
   line-height: var(--lh-caption);
   letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .link,
@@ -26,4 +29,6 @@
 
 .current {
   color: var(--color-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

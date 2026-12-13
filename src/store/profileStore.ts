@@ -4,8 +4,10 @@ import {
   fetchUserProfile,
   followUser,
   unfollowUser,
+  updateAvatar,
 } from '../services/usersApi';
 import { getErrorStatus } from '../services/getErrorMessage';
+import { useAuthStore } from './authStore';
 import type { ProfileStatKey, UserProfile } from '../types/profile';
 
 interface ProfileStore {
@@ -13,9 +15,11 @@ interface ProfileStore {
   isLoading: boolean;
   error: string | null;
   isFollowPending: boolean;
+  isAvatarPending: boolean;
   pendingIds: string[];
   fetchProfile: (userId: string, isOwn: boolean) => Promise<void>;
   toggleFollow: (authUserId: string) => Promise<boolean>;
+  uploadAvatar: (userId: string, file: File) => Promise<boolean>;
   setFollow: (
     authUserId: string,
     targetId: string,
@@ -31,6 +35,7 @@ const initialState = {
   isLoading: false,
   error: null,
   isFollowPending: false,
+  isAvatarPending: false,
   pendingIds: [] as string[],
 };
 
@@ -93,6 +98,36 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
     const { profile, setFollow } = get();
     if (!profile) return false;
     return setFollow(authUserId, profile.id, !profile.isFollowing);
+  },
+
+  uploadAvatar: async (userId, file) => {
+    if (get().isAvatarPending) return false;
+
+    const authUser = useAuthStore.getState().user;
+    if (!authUser || authUser.id !== userId) {
+      throw new Error('Not authorized to update this avatar');
+    }
+
+    const requestId = lastRequestId;
+    set({ isAvatarPending: true });
+
+    try {
+      const { avatar } = await updateAvatar(userId, file);
+      // Do not apply an upload from a session that has ended or changed.
+      if (useAuthStore.getState().user !== authUser) return false;
+      useAuthStore.getState().setUser({ ...authUser, avatar });
+
+      if (requestId === lastRequestId) {
+        set((state) =>
+          state.profile?.id === userId
+            ? { profile: { ...state.profile, avatar } }
+            : {},
+        );
+      }
+      return true;
+    } finally {
+      set({ isAvatarPending: false });
+    }
   },
 
   setFollow: async (authUserId, targetId, follow) => {
@@ -160,6 +195,6 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
 
   reset: () => {
     lastRequestId++;
-    set({ ...initialState });
+    set({ ...initialState, isAvatarPending: get().isAvatarPending });
   },
 }));

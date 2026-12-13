@@ -50,3 +50,19 @@ export async function fetchUserList(
   );
   return data;
 }
+
+// PATCH /api/users/:userId/avatar (BE-17)
+export async function updateAvatar(
+  userId: string,
+  avatarFile: File,
+): Promise<{ avatar: string }> {
+  // Do not set the multipart `Content-Type` manually: the browser supplies its boundary.
+  const body = new FormData();
+  body.append('avatar', avatarFile);
+
+  const { data } = await apiClient.patch<{ avatar: string }>(
+    `${userPath(userId)}/avatar`,
+    body,
+  );
+  return data;
+}

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { useProfileStore } from '../../store/profileStore';
 import { getErrorMessage } from '../../services/getErrorMessage';
+import { getImageValidationError } from '../../services/fileUpload';
 import PathInfo from '../../components/PathInfo/PathInfo';
 import MainTitle from '../../components/MainTitle/MainTitle';
 import Subtitle from '../../components/Subtitle/Subtitle';
@@ -30,8 +31,10 @@ export default function UserPage() {
   const isLoading = useProfileStore((state) => state.isLoading);
   const error = useProfileStore((state) => state.error);
   const isFollowPending = useProfileStore((state) => state.isFollowPending);
+  const isAvatarPending = useProfileStore((state) => state.isAvatarPending);
   const fetchProfile = useProfileStore((state) => state.fetchProfile);
   const toggleFollow = useProfileStore((state) => state.toggleFollow);
+  const uploadAvatar = useProfileStore((state) => state.uploadAvatar);
   const changeStat = useProfileStore((state) => state.changeStat);
   const reset = useProfileStore((state) => state.reset);
 
@@ -69,6 +72,25 @@ export default function UserPage() {
     }
   };
 
+  const handleAvatarChange = async (file: File) => {
+    if (!isOwn || isAvatarPending) return;
+
+    const validationError = getImageValidationError(file);
+    if (validationError) {
+      notify.error(validationError);
+      return;
+    }
+
+    try {
+      const isDone = await uploadAvatar(userId, file);
+      if (isDone) notify.success('Avatar updated successfully.');
+    } catch (error) {
+      notify.error(
+        getErrorMessage(error, 'Failed to update avatar. Please try again.'),
+      );
+    }
+  };
+
   const handleLogOut = async () => {
     setIsLogOutOpen(false);
     // PrivateRoute sends the guest to the home page.
@@ -99,7 +121,12 @@ export default function UserPage() {
 
           {profile && (
             <>
-              <UserInfo profile={profile} isOwn={isOwn} />
+              <UserInfo
+                profile={profile}
+                isOwn={isOwn}
+                onAvatarChange={handleAvatarChange}
+                isAvatarPending={isAvatarPending}
+              />
 
               {isOwn ? (
                 <Button fullWidth onClick={() => setIsLogOutOpen(true)}>

@@ -7,7 +7,7 @@ import css from './AddRecipePage.module.css';
 export default function AddRecipePage() {
   return (
     <section className={css.addRecipePage}>
-      <PathInfo current='Add recipe' />
+      <PathInfo currentPage='Add recipe' />
       <div className={css.heading}>
         <MainTitle>Add recipe</MainTitle>
         <Subtitle>

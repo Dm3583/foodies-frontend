@@ -1,2 +1,62 @@
 .tabsList {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-gray-light);
+  scrollbar-width: none;
+}
+
+.tabsList::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  position: relative;
+  padding: 0 0 14px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+
+  font-family: var(--font-family);
+  font-weight: var(--fw-extrabold);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-gray);
+
+  transition: color var(--transition);
+}
+
+.tab:hover,
+.active {
+  color: var(--color-black);
+}
+
+.active::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-black);
+  content: '';
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  .tabsList {
+    gap: 40px;
+  }
+
+  .tab {
+    font-size: 20px;
+  }
 }

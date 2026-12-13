@@ -1,0 +1,11 @@
+.profileTabs {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .profileTabs {
+    margin-bottom: 40px;
+  }
+}

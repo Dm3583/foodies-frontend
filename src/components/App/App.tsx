@@ -20,18 +20,20 @@ const NotFoundPage = lazy(
 
 export default function App() {
   return (
-    <Suspense fallback={<Loader />}>
-      <Routes>
-        <Route path='/' element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path='category/:categoryName' element={<CategoryPage />} />
-          <Route path='recipe/:recipeId' element={<RecipePage />} />
-          <Route path='recipe/add' element={<AddRecipePage />} />
-          <Route path='user/:userId' element={<UserPage />} />
-          <Route path='*' element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+    <>
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path='/' element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path='category/:categoryName' element={<CategoryPage />} />
+            <Route path='recipe/:recipeId' element={<RecipePage />} />
+            <Route path='recipe/add' element={<AddRecipePage />} />
+            <Route path='user/:userId' element={<UserPage />} />
+            <Route path='*' element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
       <Toaster position='top-center' />
-    </Suspense>
+    </>
   );
 }

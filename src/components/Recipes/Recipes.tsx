@@ -1,6 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { isCancel } from 'axios';
 import { useCategoriesStore } from '../../store/categoriesStore';
+import { fetchRecipes } from '../../services/recipesApi';
+import type { RecipeFiltersValue, RecipesResponse } from '../../types/recipe';
+import EmptyState from '../EmptyState/EmptyState';
 import Icon from '../Icon/Icon';
+import Loader from '../Loader/Loader';
+import { notify } from '../Notification/notify';
+import Pagination from '../Pagination/Pagination';
 import RecipeList from '../RecipeList/RecipeList';
 import css from './Recipes.module.css';
 
@@ -10,11 +17,50 @@ interface RecipesProps {
   onBack: () => void;
 }
 
+interface RecipesState {
+  categoryId: string | null;
+  page: number;
+  filters: RecipeFiltersValue;
+}
+
+type LoadResult =
+  | { key: string; status: 'success'; data: RecipesResponse }
+  | { key: string; status: 'error' };
+
+const EMPTY_FILTERS: RecipeFiltersValue = { ingredient: null, area: null };
+const LOAD_ERROR = 'Failed to load recipes. Please try again later.';
+
+// Cards per page as in the design: 12 from tablet, 8 on mobile.
+// Taken once when the list opens.
+const getPageLimit = () =>
+  window.matchMedia('(min-width: 768px)').matches ? 12 : 8;
+
 export default function Recipes({ categoryId, onBack }: RecipesProps) {
   const categoryName = useCategoriesStore(
     (state) => state.categories.find(({ id }) => id === categoryId)?.name,
   );
   const loadCategories = useCategoriesStore((state) => state.loadCategories);
+
+  const [limit] = useState(getPageLimit);
+  const [query, setQuery] = useState<RecipesState>({
+    categoryId,
+    page: 1,
+    filters: EMPTY_FILTERS,
+  });
+  const [result, setResult] = useState<LoadResult | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Page and filters belong to the category: another category (also a
+  // changed ?category= without remounting) starts from page 1 without filters
+  if (query.categoryId !== categoryId) {
+    setQuery({ categoryId, page: 1, filters: EMPTY_FILTERS });
+  }
+  const { page, filters } =
+    query.categoryId === categoryId
+      ? query
+      : { page: 1, filters: EMPTY_FILTERS };
+  const { ingredient, area } = filters;
+  const key = JSON.stringify([categoryId, ingredient, area, page, limit]);
 
   // The page can be opened by a direct link (?category=<id>), so the
   // categories may not be loaded yet — the title needs the category name.
@@ -22,7 +68,58 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
     loadCategories();
   }, [loadCategories]);
 
+  useEffect(() => {
+    // Cancels the request if the query changes or the user leaves
+    const controller = new AbortController();
+
+    fetchRecipes(
+      { category: categoryId, ingredient, area, page, limit },
+      controller.signal,
+    )
+      .then((data) => setResult({ key, status: 'success', data }))
+      .catch((error: unknown) => {
+        if (isCancel(error)) return;
+        notify.error(LOAD_ERROR);
+        setResult({ key, status: 'error' });
+      });
+
+    return () => controller.abort();
+  }, [key, categoryId, ingredient, area, page, limit]);
+
+  const handlePageChange = (nextPage: number) => {
+    setQuery({ categoryId, page: nextPage, filters });
+    // Instant: the list is replaced by the loader, a smooth scroll would miss
+    listRef.current?.scrollIntoView({ block: 'start' });
+  };
+
   const title = categoryId === null ? 'All categories' : (categoryName ?? '');
+
+  // No result yet, or a result for the previous query: still loading
+  const isLoading = !result || result.key !== key;
+
+  let content;
+  if (isLoading) {
+    content = <Loader className={css.loader} />;
+  } else if (result.status === 'error') {
+    content = <p className={css.error}>{LOAD_ERROR}</p>;
+  } else if (result.data.data.length === 0) {
+    content = (
+      <EmptyState>No recipes found. Try changing the filters.</EmptyState>
+    );
+  } else {
+    content = (
+      <>
+        <RecipeList recipes={result.data.data} />
+        <div className={css.pagination}>
+          <Pagination
+            page={page}
+            totalPages={result.data.totalPages}
+            onPageChange={handlePageChange}
+          />
+        </div>
+      </>
+    );
+  }
 
   return (
     <section className={css.recipes} aria-labelledby='recipes-title'>
@@ -41,8 +138,16 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
           gastronomic desires.
         </p>
 
-        {/* Filters (FE-12) and the recipe list itself (FE-11) */}
-        <RecipeList categoryId={categoryId} />
+        <div className={css.layout}>
+          <div className={css.filters}>
+            {/* FE-12: <RecipeFilters value={filters} onChange={(next) =>
+                setQuery({ categoryId, page: 1, filters: next })} /> */}
+          </div>
+
+          <div className={css.results} ref={listRef}>
+            {content}
+          </div>
+        </div>
       </div>
     </section>
   );

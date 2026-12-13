@@ -16,7 +16,7 @@ interface FavoritesStore {
   revision: number;
 
   loadStatuses: (recipeIds: string[]) => Promise<void>;
-  toggleFavorite: (recipeId: string) => Promise<void>;
+  toggleFavorite: (recipeId: string) => Promise<boolean>;
   reset: () => void;
 }
 
@@ -73,16 +73,15 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
       }
     }
   },
-
   toggleFavorite: async (recipeId) => {
     const { user, isLoggedIn } = useAuthStore.getState();
     const { statuses, pending } = get();
 
-    if (!user || !isLoggedIn || pending[recipeId]) return;
+    if (!user || !isLoggedIn || pending[recipeId]) return false;
 
     const isFavorite = statuses[recipeId];
 
-    if (isFavorite === undefined) return;
+    if (isFavorite === undefined) return false;
 
     const version = sessionVersion;
 
@@ -101,7 +100,7 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
         nextStatus = data.isFavorite;
       }
 
-      if (version !== sessionVersion) return;
+      if (version !== sessionVersion) return false;
 
       set((state) => ({
         statuses: {
@@ -110,10 +109,14 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
         },
         revision: state.revision + 1,
       }));
+
+      return true;
     } catch {
-      if (version !== sessionVersion) return;
+      if (version !== sessionVersion) return false;
 
       set({ error: 'Failed to update favorites.' });
+
+      return false;
     } finally {
       if (version === sessionVersion) {
         set((state) => ({

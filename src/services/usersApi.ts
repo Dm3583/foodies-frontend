@@ -1,5 +1,9 @@
 import apiClient from './httpClient';
-import type { UserProfile } from '../types/profile';
+import type {
+  UserListResponse,
+  UserListType,
+  UserProfile,
+} from '../types/profile';
 
 const userPath = (userId: string) => `/users/${encodeURIComponent(userId)}`;
 
@@ -31,4 +35,18 @@ export async function unfollowUser(
   await apiClient.delete(`${userPath(authUserId)}/unfollow`, {
     data: { followedUserId },
   });
+}
+
+// GET /api/users/:userId/followers and /api/users/:userId/following (BE-20, BE-27)
+export async function fetchUserList(
+  userId: string,
+  type: UserListType,
+  page: number,
+  limit: number,
+): Promise<UserListResponse> {
+  const { data } = await apiClient.get<UserListResponse>(
+    `${userPath(userId)}/${type}`,
+    { params: { page, limit } },
+  );
+  return data;
 }

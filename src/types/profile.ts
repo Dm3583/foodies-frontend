@@ -13,6 +13,16 @@ export interface UserListItem {
   isFollowing: boolean;
 }
 
+export type UserListType = 'followers' | 'following';
+
+export interface UserListResponse {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: UserListItem[];
+}
+
 // Profile shown in UserInfo (GET /users/current, GET /users/:userId).
 export interface UserProfile {
   id: string;

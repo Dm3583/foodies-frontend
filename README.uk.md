@@ -132,7 +132,7 @@ import IngredientsList from '../IngredientsList/IngredientsList';
 | `Subtitle`  | `children`, `id`, `className`                                                     | `<p>` 14/20 → 16/24, `--color-text-secondary`                       |
 | `PathInfo`  | `current`, `className`                                                            | `<nav aria-label="Breadcrumbs">`: посилання Home / поточна сторінка |
 
-`````tsx
+```tsx
 import MainTitle from '../../components/MainTitle/MainTitle';
 import Subtitle from '../../components/Subtitle/Subtitle';
 import PathInfo from '../../components/PathInfo/PathInfo';
@@ -140,6 +140,8 @@ import PathInfo from '../../components/PathInfo/PathInfo';
 <PathInfo current='Add recipe' />
 <MainTitle as='h1'>Add recipe</MainTitle>
 <Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
 ### AuthorInfo
 
 Автор рецепта: аватар та імʼя, для `RecipeCard` і `RecipeMainInfo`.
@@ -153,11 +155,12 @@ import PathInfo from '../../components/PathInfo/PathInfo';
 | `variant`   | `'card' \| 'details'`                                  | `card` (за замовчуванням): аватар 32/40px та імʼя; `details`: аватар 32/50px і «Created by:» |
 | `className` | `string`                                               | додатковий клас для кореневого елемента                                                      |
 
-````tsx
+```tsx
 import AuthorInfo from '../AuthorInfo/AuthorInfo';
 
 <AuthorInfo author={recipe.owner} />
 <AuthorInfo author={recipe.owner} variant='details' />
+```
 
 ### Loader, Notification, EmptyState
 
@@ -178,7 +181,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-`````
+```
 
 ```tsx
 import Loader from '../Loader/Loader';

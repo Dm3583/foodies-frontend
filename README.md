@@ -105,11 +105,57 @@ no avatar (or a broken link) the first letter of the name is shown.
 | `variant`   | `'card' \| 'details'`                                  | `card` (default): 32/40px avatar and the name; `details`: 32/50px avatar and "Created by:" |
 | `className` | `string`                                               | extra class for the root element                                                           |
 
-```tsx
+````tsx
 import AuthorInfo from '../AuthorInfo/AuthorInfo';
 
 <AuthorInfo author={recipe.owner} />
 <AuthorInfo author={recipe.owner} variant='details' />
+
+### Loader, Notification, EmptyState
+
+Shared UI states: loading, operation result and "no data".
+
+| Component      | Props                                                                                                       | Use                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Loader`       | `variant` (`block` \| `inline` \| `overlay`), `size` (`small` \| `medium` \| `large`), `label`, `className` | `block` — centered in a section, `inline` — inside a button (takes the text color), `overlay` — covers the whole page |
+| `Notification` | `type` (`success` \| `error` \| `info`), `message`, `isVisible`, `onClose`, `className`                     | notification card; shown as a toast through `notify`                                                                  |
+| `EmptyState`   | `children`, `className`                                                                                     | centered text when a list has no data                                                                                 |
+
+Show a notification from anywhere (the `Toaster` is already mounted in `App`).
+The same message is not stacked twice:
+
+```tsx
+import { notify } from '../Notification/notify';
+
+notify.success('Recipe added to favorites');
+notify.error('Failed to load categories. Please try again.');
+notify.info('You are already following this user');
+````
+
+```tsx
+import Loader from '../Loader/Loader';
+import EmptyState from '../EmptyState/EmptyState';
+
+{
+  isLoading && <Loader />;
+}
+
+<Button type='submit' disabled={isSubmitting}>
+  {isSubmitting ? (
+    <Loader variant='inline' size='small' label='Publishing' />
+  ) : (
+    'Publish'
+  )}
+</Button>;
+
+{
+  !isLoading && recipes.length === 0 && (
+    <EmptyState>
+      Nothing has been added to your recipes list yet. Please browse our recipes
+      and add your favorites for easy access in the future.
+    </EmptyState>
+  );
+}
 ```
 
 ## Styles & design tokens

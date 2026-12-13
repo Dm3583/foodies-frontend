@@ -3,6 +3,7 @@ import Categories from '../../components/Categories/Categories';
 import Header from '../../components/Header/Header';
 import Hero from '../../components/Hero/Hero';
 import Recipes from '../../components/Recipes/Recipes';
+import Testimonials from '../../components/Testimonials/Testimonials';
 
 // ?category=<id> shows recipes of that category, ?category=all shows all
 // recipes, no param shows the categories block. Hero always stays.
@@ -32,6 +33,7 @@ export default function HomePage() {
       ) : (
         <Categories onSelect={handleSelectCategory} />
       )}
+      <Testimonials />
     </>
   );
 }

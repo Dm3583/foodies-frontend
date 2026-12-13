@@ -119,6 +119,53 @@ import IngredientsList from '../IngredientsList/IngredientsList';
 />
 ```
 
+### Loader, Notification, EmptyState
+
+Спільні стани інтерфейсу: завантаження, результат операції та «немає даних».
+
+| Компонент      | Пропси                                                                                                      | Призначення                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `Loader`       | `variant` (`block` \| `inline` \| `overlay`), `size` (`small` \| `medium` \| `large`), `label`, `className` | `block` — по центру секції, `inline` — у кнопці (бере колір тексту), `overlay` — поверх усієї сторінки |
+| `Notification` | `type` (`success` \| `error` \| `info`), `message`, `isVisible`, `onClose`, `className`                     | картка сповіщення; показується як toast через `notify`                                                 |
+| `EmptyState`   | `children`, `className`                                                                                     | текст по центру, коли у списку немає даних                                                             |
+
+Показати сповіщення можна з будь-якого місця (`Toaster` уже підключений в
+`App`). Однакове повідомлення не дублюється:
+
+```tsx
+import { notify } from '../Notification/notify';
+
+notify.success('Recipe added to favorites');
+notify.error('Failed to load categories. Please try again.');
+notify.info('You are already following this user');
+```
+
+```tsx
+import Loader from '../Loader/Loader';
+import EmptyState from '../EmptyState/EmptyState';
+
+{
+  isLoading && <Loader />;
+}
+
+<Button type='submit' disabled={isSubmitting}>
+  {isSubmitting ? (
+    <Loader variant='inline' size='small' label='Publishing' />
+  ) : (
+    'Publish'
+  )}
+</Button>;
+
+{
+  !isLoading && recipes.length === 0 && (
+    <EmptyState>
+      Nothing has been added to your recipes list yet. Please browse our recipes
+      and add your favorites for easy access in the future.
+    </EmptyState>
+  );
+}
+```
+
 ## Стилі та дизайн-токени
 
 Усі дизайн-токени походять із Figma-дизайну Foodies й живуть як CSS-змінні

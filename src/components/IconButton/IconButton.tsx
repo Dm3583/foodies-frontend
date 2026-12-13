@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import Icon, { type IconName } from '../Icon/Icon';
 import css from './IconButton.module.css';
@@ -8,18 +9,21 @@ interface IconButtonProps extends Omit<
 > {
   'icon': IconName;
   'aria-label': string;
-  'iconSize'?: number;
+  'size'?: 'sm' | 'md';
   'variant'?: 'default' | 'glass';
+  'iconClassName'?: string;
 }
 
 /**
- * Round icon button 48 → 56 px: trash, − / + in the time counter, heart, arrow.
- * <IconButton icon='trash' aria-label='Clear form' />
+ * Round icon button. Sizes from Figma, mobile → 768+.
+ * <IconButton icon='heart' size='sm' aria-label='Add to favorites' />
+ * <IconButton icon='trash' aria-label='Clear the form' />
  */
 export default function IconButton({
   icon,
-  iconSize = 20,
+  size = 'md',
   variant = 'default',
+  iconClassName,
   type = 'button',
   className,
   ...rest
@@ -27,12 +31,10 @@ export default function IconButton({
   return (
     <button
       type={type}
-      className={[css.iconButton, css[variant], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(css.iconButton, css[size], css[variant], className)}
       {...rest}
     >
-      <Icon name={icon} size={iconSize} />
+      <Icon name={icon} className={clsx(css.icon, iconClassName)} />
     </button>
   );
 }

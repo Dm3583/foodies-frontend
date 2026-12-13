@@ -7,6 +7,10 @@
   padding-top: 24px;
 }
 
+.container {
+  padding-inline: var(--container-padding);
+}
+
 @media (min-width: 768px) {
   .layout {
     padding-top: 36px;

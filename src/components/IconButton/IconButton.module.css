@@ -57,9 +57,11 @@
   box-shadow: inset 0 0 0 1px var(--color-black);
 }
 
-/* .sm.default {
-  box-shadow: inset 0 0 0 1px var(--color-gray-light);
-} */
+.button:disabled {
+  cursor: not-allowed;
+  border-color: var(--color-gray-light);
+  color: var(--color-gray);
+}
 
 /* .sm.default:hover:not(:disabled) {
   color: var(--color-white);

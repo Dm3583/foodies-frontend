@@ -1,2 +1,86 @@
-.userInfo {
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 54px;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-pill);
+}
+
+.avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-gray);
+  object-fit: cover;
+}
+
+.name {
+  max-width: 100%;
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--fw-extrabold);
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--color-black);
+}
+
+.stats {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  letter-spacing: var(--letter-spacing);
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-caption);
+  color: var(--color-gray);
+}
+
+.value {
+  min-width: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+  color: var(--color-dark);
+}
+
+@media (min-width: 768px) {
+  .card {
+    gap: 20px;
+    padding: 40px 80px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .label {
+    font-size: 14px;
+    line-height: 20px;
+  }
 }

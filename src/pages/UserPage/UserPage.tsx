@@ -12,6 +12,8 @@ import Loader from '../../components/Loader/Loader';
 import LogOutModal from '../../components/LogOutModal/LogOutModal';
 import ProfileTabs from '../../components/ProfileTabs/ProfileTabs';
 import UserRecipes from '../../components/UserRecipes/UserRecipes';
+import FollowersList from '../../components/FollowersList/FollowersList';
+import FollowingList from '../../components/FollowingList/FollowingList';
 import { notify } from '../../components/Notification/notify';
 import css from './UserPage.module.css';
 
@@ -34,6 +36,7 @@ export default function UserPage() {
   const reset = useProfileStore((state) => state.reset);
 
   const [isLogOutOpen, setIsLogOutOpen] = useState(false);
+  const [followersReloadKey, setFollowersReloadKey] = useState(0);
   // The tab goes back to Recipes when another profile is opened.
   const [tabState, setTabState] = useState({ userId, tab: DEFAULT_TAB });
   const activeTab = tabState.userId === userId ? tabState.tab : DEFAULT_TAB;
@@ -54,7 +57,8 @@ export default function UserPage() {
     if (!authUserId) return;
 
     try {
-      await toggleFollow(authUserId);
+      const isDone = await toggleFollow(authUserId);
+      if (isDone) setFollowersReloadKey((previous) => previous + 1);
     } catch (err) {
       notify.error(
         getErrorMessage(
@@ -128,6 +132,20 @@ export default function UserPage() {
                 isOwnProfile={isOwn}
                 onRecipeDeleted={() => changeStat('recipesCount', -1)}
               />
+            )}
+
+            {activeTab === 'followers' && authUserId && (
+              <FollowersList
+                userId={profile.id}
+                userName={profile.name}
+                authUserId={authUserId}
+                isOwnProfile={isOwn}
+                reloadKey={followersReloadKey}
+              />
+            )}
+
+            {activeTab === 'following' && isOwn && (
+              <FollowingList userId={profile.id} />
             )}
           </div>
         )}

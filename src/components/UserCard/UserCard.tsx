@@ -7,6 +7,7 @@ import css from './UserCard.module.css';
 interface UserCardProps {
   user: UserListItem;
   isPending?: boolean;
+  followAriaLabel?: string;
   onFollowToggle: (userId: string) => void;
 }
 
@@ -17,6 +18,7 @@ interface UserCardProps {
 export default function UserCard({
   user,
   isPending = false,
+  followAriaLabel,
   onFollowToggle,
 }: UserCardProps) {
   const { id, name, avatar, recipesCount, recipes, isFollowing } = user;
@@ -49,7 +51,7 @@ export default function UserCard({
             variant='outlineLight'
             className={css.followBtn}
             disabled={isPending}
-            aria-label={`${followLabel} ${name}`}
+            aria-label={followAriaLabel ?? `${followLabel} ${name}`}
             onClick={() => onFollowToggle(id)}
           >
             {followLabel}

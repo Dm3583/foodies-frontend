@@ -1,2 +1,34 @@
-.pathInfo {
+/* Breadcrumbs (Figma 108:5341 / 127:2128 / 117:6553): 12/18 bold uppercase,
+   #bfbebe links, #050505 current, gap 8.
+   Home and "/" stay on one line; a long current page (recipe title) may wrap. */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.link,
+.separator {
+  color: var(--color-text-muted);
+}
+
+.link {
+  transition: color var(--transition);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-text);
+}
+
+.current {
+  color: var(--color-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

@@ -1,0 +1,51 @@
+.userRecipes {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  max-width: 610px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.messageWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.error {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: center;
+  color: var(--color-error);
+}
+
+@media (min-width: 768px) {
+  .userRecipes {
+    gap: 40px;
+  }
+
+  .list {
+    gap: 40px;
+  }
+
+  .empty {
+    padding: 64px 0;
+  }
+}

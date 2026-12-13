@@ -93,6 +93,122 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### IngredientCard, IngredientsList
+
+Спільне відображення інгредієнтів для `RecipePage` (перегляд) і `AddRecipeForm`
+(з видаленням). Дані приходять через пропси, запитів до API в картках немає.
+Якщо `img` порожній або не завантажився, показується зображення-заглушка.
+Розміри за Figma: рамка 75px і текст 14px на mobile, 90px і 16px від 768px.
+
+| Компонент         | Пропси                                                        | Призначення                                                |
+| ----------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| `IngredientCard`  | `name`, `img`, `measure`, `onRemove`, `className`             | один інгредієнт; `onRemove` додає кнопку видалення в кутку |
+| `IngredientsList` | `ingredients` (`RecipeIngredient[]`), `onRemove`, `className` | список карток; для порожнього масиву нічого не рендерить   |
+
+`RecipeIngredient` (`types/ingredient.ts`) відповідає елементу
+`GET /api/recipes/:id` → `ingredients`: `{ id, name, img, measure }`.
+
+```tsx
+import IngredientsList from '../IngredientsList/IngredientsList';
+
+<IngredientsList ingredients={recipe.ingredients} />
+
+<IngredientsList
+  ingredients={ingredients}
+  onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
+/>
+```
+
+### MainTitle, Subtitle, PathInfo
+
+Спільні заголовки сторінок і секцій та хлібні крихти над ними. Компоненти не
+мають зовнішніх відступів — їх задає батьківський елемент (Figma: 16px між
+заголовком і підзаголовком на mobile, 20px від 768px; 32 / 40px під хлібними
+крихтами).
+
+| Компонент   | Пропси                                                                            | Що рендерить                                                        |
+| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `MainTitle` | `children`, `as` (`h1` \| `h2` \| `h3`, за замовчуванням `h2`), `id`, `className` | заголовок 28/32 → 40/44, uppercase                                  |
+| `Subtitle`  | `children`, `id`, `className`                                                     | `<p>` 14/20 → 16/24, `--color-text-secondary`                       |
+| `PathInfo`  | `current`, `className`                                                            | `<nav aria-label="Breadcrumbs">`: посилання Home / поточна сторінка |
+
+```tsx
+import MainTitle from '../../components/MainTitle/MainTitle';
+import Subtitle from '../../components/Subtitle/Subtitle';
+import PathInfo from '../../components/PathInfo/PathInfo';
+
+<PathInfo current='Add recipe' />
+<MainTitle as='h1'>Add recipe</MainTitle>
+<Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
+### AuthorInfo
+
+Автор рецепта: аватар та імʼя, для `RecipeCard` і `RecipeMainInfo`.
+Авторизований користувач отримує посилання на `/user/:id`; гість — кнопку, яка
+відкриває `SignInModal`, а після успішного входу відкривається профіль автора.
+Якщо аватара немає (або посилання бите), показується перша літера імені.
+
+| Проп        | Тип                                                    | Опис                                                                                         |
+| ----------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `author`    | `{ id: string; name: string; avatar: string \| null }` | `owner` з API рецептів можна передати як є                                                   |
+| `variant`   | `'card' \| 'details'`                                  | `card` (за замовчуванням): аватар 32/40px та імʼя; `details`: аватар 32/50px і «Created by:» |
+| `className` | `string`                                               | додатковий клас для кореневого елемента                                                      |
+
+```tsx
+import AuthorInfo from '../AuthorInfo/AuthorInfo';
+
+<AuthorInfo author={recipe.owner} />
+<AuthorInfo author={recipe.owner} variant='details' />
+```
+
+### Loader, Notification, EmptyState
+
+Спільні стани інтерфейсу: завантаження, результат операції та «немає даних».
+
+| Компонент      | Пропси                                                                                                      | Призначення                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `Loader`       | `variant` (`block` \| `inline` \| `overlay`), `size` (`small` \| `medium` \| `large`), `label`, `className` | `block` — по центру секції, `inline` — у кнопці (бере колір тексту), `overlay` — поверх усієї сторінки |
+| `Notification` | `type` (`success` \| `error` \| `info`), `message`, `isVisible`, `onClose`, `className`                     | картка сповіщення; показується як toast через `notify`                                                 |
+| `EmptyState`   | `children`, `className`                                                                                     | текст по центру, коли у списку немає даних                                                             |
+
+Показати сповіщення можна з будь-якого місця (`Toaster` уже підключений в
+`App`). Однакове повідомлення не дублюється:
+
+```tsx
+import { notify } from '../Notification/notify';
+
+notify.success('Recipe added to favorites');
+notify.error('Failed to load categories. Please try again.');
+notify.info('You are already following this user');
+```
+
+```tsx
+import Loader from '../Loader/Loader';
+import EmptyState from '../EmptyState/EmptyState';
+
+{
+  isLoading && <Loader />;
+}
+
+<Button type='submit' disabled={isSubmitting}>
+  {isSubmitting ? (
+    <Loader variant='inline' size='small' label='Publishing' />
+  ) : (
+    'Publish'
+  )}
+</Button>;
+
+{
+  !isLoading && recipes.length === 0 && (
+    <EmptyState>
+      Nothing has been added to your recipes list yet. Please browse our recipes
+      and add your favorites for easy access in the future.
+    </EmptyState>
+  );
+}
+```
+
 ## Стилі та дизайн-токени
 
 Усі дизайн-токени походять із Figma-дизайну Foodies й живуть як CSS-змінні

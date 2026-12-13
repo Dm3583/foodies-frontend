@@ -92,6 +92,32 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### IngredientCard, IngredientsList
+
+Shared ingredient display for `RecipePage` (view) and `AddRecipeForm` (with
+removal). Data comes through props, the cards make no API calls. When `img` is
+empty or fails to load, a placeholder image is shown. Sizes follow Figma:
+75px image box / 14px text on mobile, 90px / 16px from 768px.
+
+| Component         | Props                                                         | Purpose                                                         |
+| ----------------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
+| `IngredientCard`  | `name`, `img`, `measure`, `onRemove`, `className`             | one ingredient; `onRemove` adds the remove button in the corner |
+| `IngredientsList` | `ingredients` (`RecipeIngredient[]`), `onRemove`, `className` | list of cards; renders nothing for an empty array               |
+
+`RecipeIngredient` (`types/ingredient.ts`) matches an item of
+`GET /api/recipes/:id` → `ingredients`: `{ id, name, img, measure }`.
+
+```tsx
+import IngredientsList from '../IngredientsList/IngredientsList';
+
+<IngredientsList ingredients={recipe.ingredients} />
+
+<IngredientsList
+  ingredients={ingredients}
+  onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
+/>
+```
+
 ### MainTitle, Subtitle, PathInfo
 
 Shared page and section headings plus the breadcrumbs shown above them. The
@@ -105,7 +131,7 @@ breadcrumbs).
 | `Subtitle`  | `children`, `id`, `className`                                            | `<p>` 14/20 → 16/24, `--color-text-secondary`         |
 | `PathInfo`  | `current`, `className`                                                   | `<nav aria-label="Breadcrumbs">`: Home link / current |
 
-`````tsx
+```tsx
 import MainTitle from '../../components/MainTitle/MainTitle';
 import Subtitle from '../../components/Subtitle/Subtitle';
 import PathInfo from '../../components/PathInfo/PathInfo';
@@ -113,6 +139,8 @@ import PathInfo from '../../components/PathInfo/PathInfo';
 <PathInfo current='Add recipe' />
 <MainTitle as='h1'>Add recipe</MainTitle>
 <Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
 ### AuthorInfo
 
 Recipe author: avatar and name, for `RecipeCard` and `RecipeMainInfo`. A
@@ -126,11 +154,12 @@ no avatar (or a broken link) the first letter of the name is shown.
 | `variant`   | `'card' \| 'details'`                                  | `card` (default): 32/40px avatar and the name; `details`: 32/50px avatar and "Created by:" |
 | `className` | `string`                                               | extra class for the root element                                                           |
 
-````tsx
+```tsx
 import AuthorInfo from '../AuthorInfo/AuthorInfo';
 
 <AuthorInfo author={recipe.owner} />
 <AuthorInfo author={recipe.owner} variant='details' />
+```
 
 ### Loader, Notification, EmptyState
 
@@ -151,7 +180,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-`````
+```
 
 ```tsx
 import Loader from '../Loader/Loader';

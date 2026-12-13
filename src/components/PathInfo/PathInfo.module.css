@@ -1,2 +1,29 @@
-.pathInfo {
+/* Breadcrumbs from Figma: 12/18 bold uppercase, gray link, dark current page */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.link,
+.separator {
+  color: var(--color-text-muted);
+}
+
+.link {
+  transition: color var(--transition);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-text);
+}
+
+.current {
+  color: var(--color-text);
 }

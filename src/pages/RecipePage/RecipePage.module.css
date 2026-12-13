@@ -1,2 +1,34 @@
+/* Gaps from Figma: breadcrumbs -> content 32 / 40 px, content -> popular recipes 64 / 100 / 120 px */
 .recipePage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.recipePage > :last-child {
+  margin-top: 32px;
+}
+
+.error {
+  padding: 40px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .recipePage {
+    gap: 40px;
+  }
+
+  .recipePage > :last-child {
+    margin-top: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .recipePage > :last-child {
+    margin-top: 80px;
+  }
 }

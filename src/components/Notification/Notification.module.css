@@ -1,0 +1,83 @@
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 14px 16px;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 24px rgba(5, 5, 5, 0.12);
+  animation: slideIn var(--transition) both;
+}
+
+.hidden {
+  animation: slideOut var(--transition) both;
+}
+
+.marker {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: var(--radius-round);
+}
+
+.success .marker {
+  background-color: var(--color-black);
+}
+
+.error {
+  border-color: var(--color-error);
+}
+
+.error .marker {
+  background-color: var(--color-error);
+}
+
+.info .marker {
+  background-color: var(--color-gray);
+}
+
+.message {
+  flex-grow: 1;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--color-text);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-round);
+  transition: opacity var(--transition);
+}
+
+.closeButton:hover {
+  opacity: 0.6;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

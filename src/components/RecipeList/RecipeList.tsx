@@ -1,15 +1,27 @@
+import RecipeCard from '../RecipeCard/RecipeCard';
+import type { RecipeCardData } from '../../types/recipe';
 import css from './RecipeList.module.css';
 
 interface RecipeListProps {
-  // Selected category id, null = all categories. Goes to
-  // GET /api/recipes?category=<id> (BE-09).
-  categoryId?: string | null;
+  recipes: RecipeCardData[];
 }
 
-export default function RecipeList({ categoryId = null }: RecipeListProps) {
+// TODO(FE-27): connect favorites store after #20 is merged
+// (loadStatuses for the ids of the page, toggleFavorite on click)
+const handleFavoriteClick = () => {};
+
+export default function RecipeList({ recipes }: RecipeListProps) {
   return (
-    <div className={css.recipeList} data-category-id={categoryId ?? 'all'}>
-      {/* TODO (FE-11): fetch and render recipes for categoryId */}
-    </div>
+    <ul className={css.recipeList}>
+      {recipes.map((recipe) => (
+        <li key={recipe.id}>
+          <RecipeCard
+            recipe={recipe}
+            isFavorite={false}
+            onFavoriteClick={handleFavoriteClick}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

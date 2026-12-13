@@ -92,6 +92,32 @@ import Modal from '../Modal/Modal';
 }
 ```
 
+### IngredientCard, IngredientsList
+
+Shared ingredient display for `RecipePage` (view) and `AddRecipeForm` (with
+removal). Data comes through props, the cards make no API calls. When `img` is
+empty or fails to load, a placeholder image is shown. Sizes follow Figma:
+75px image box / 14px text on mobile, 90px / 16px from 768px.
+
+| Component         | Props                                                         | Purpose                                                         |
+| ----------------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
+| `IngredientCard`  | `name`, `img`, `measure`, `onRemove`, `className`             | one ingredient; `onRemove` adds the remove button in the corner |
+| `IngredientsList` | `ingredients` (`RecipeIngredient[]`), `onRemove`, `className` | list of cards; renders nothing for an empty array               |
+
+`RecipeIngredient` (`types/ingredient.ts`) matches an item of
+`GET /api/recipes/:id` → `ingredients`: `{ id, name, img, measure }`.
+
+```tsx
+import IngredientsList from '../IngredientsList/IngredientsList';
+
+<IngredientsList ingredients={recipe.ingredients} />
+
+<IngredientsList
+  ingredients={ingredients}
+  onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
+/>
+```
+
 ### MainTitle, Subtitle, PathInfo
 
 Shared page and section headings plus the breadcrumbs shown above them. The
@@ -113,6 +139,73 @@ import PathInfo from '../../components/PathInfo/PathInfo';
 <PathInfo current='Add recipe' />
 <MainTitle as='h1'>Add recipe</MainTitle>
 <Subtitle>Reveal your culinary art, share your favorite recipe…</Subtitle>
+```
+
+### AuthorInfo
+
+Recipe author: avatar and name, for `RecipeCard` and `RecipeMainInfo`. A
+signed-in user gets a link to `/user/:id`; a guest gets a button that opens
+`SignInModal`, and after a successful sign-in the author's profile opens. With
+no avatar (or a broken link) the first letter of the name is shown.
+
+| Prop        | Type                                                   | Description                                                                                |
+| ----------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `author`    | `{ id: string; name: string; avatar: string \| null }` | `owner` from the recipe API can be passed as is                                            |
+| `variant`   | `'card' \| 'details'`                                  | `card` (default): 32/40px avatar and the name; `details`: 32/50px avatar and "Created by:" |
+| `className` | `string`                                               | extra class for the root element                                                           |
+
+```tsx
+import AuthorInfo from '../AuthorInfo/AuthorInfo';
+
+<AuthorInfo author={recipe.owner} />
+<AuthorInfo author={recipe.owner} variant='details' />
+```
+
+### Loader, Notification, EmptyState
+
+Shared UI states: loading, operation result and "no data".
+
+| Component      | Props                                                                                                       | Use                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Loader`       | `variant` (`block` \| `inline` \| `overlay`), `size` (`small` \| `medium` \| `large`), `label`, `className` | `block` — centered in a section, `inline` — inside a button (takes the text color), `overlay` — covers the whole page |
+| `Notification` | `type` (`success` \| `error` \| `info`), `message`, `isVisible`, `onClose`, `className`                     | notification card; shown as a toast through `notify`                                                                  |
+| `EmptyState`   | `children`, `className`                                                                                     | centered text when a list has no data                                                                                 |
+
+Show a notification from anywhere (the `Toaster` is already mounted in `App`).
+The same message is not stacked twice:
+
+```tsx
+import { notify } from '../Notification/notify';
+
+notify.success('Recipe added to favorites');
+notify.error('Failed to load categories. Please try again.');
+notify.info('You are already following this user');
+```
+
+```tsx
+import Loader from '../Loader/Loader';
+import EmptyState from '../EmptyState/EmptyState';
+
+{
+  isLoading && <Loader />;
+}
+
+<Button type='submit' disabled={isSubmitting}>
+  {isSubmitting ? (
+    <Loader variant='inline' size='small' label='Publishing' />
+  ) : (
+    'Publish'
+  )}
+</Button>;
+
+{
+  !isLoading && recipes.length === 0 && (
+    <EmptyState>
+      Nothing has been added to your recipes list yet. Please browse our recipes
+      and add your favorites for easy access in the future.
+    </EmptyState>
+  );
+}
 ```
 
 ## Styles & design tokens

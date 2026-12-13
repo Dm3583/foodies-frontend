@@ -118,6 +118,24 @@ import IngredientsList from '../IngredientsList/IngredientsList';
   onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
 />
 ```
+### AuthorInfo
+
+Автор рецепта: аватар та імʼя, для `RecipeCard` і `RecipeMainInfo`.
+Авторизований користувач отримує посилання на `/user/:id`; гість — кнопку, яка
+відкриває `SignInModal`, а після успішного входу відкривається профіль автора.
+Якщо аватара немає (або посилання бите), показується перша літера імені.
+
+| Проп        | Тип                                                    | Опис                                                                                         |
+| ----------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `author`    | `{ id: string; name: string; avatar: string \| null }` | `owner` з API рецептів можна передати як є                                                   |
+| `variant`   | `'card' \| 'details'`                                  | `card` (за замовчуванням): аватар 32/40px та імʼя; `details`: аватар 32/50px і «Created by:» |
+| `className` | `string`                                               | додатковий клас для кореневого елемента                                                      |
+
+````tsx
+import AuthorInfo from '../AuthorInfo/AuthorInfo';
+
+<AuthorInfo author={recipe.owner} />
+<AuthorInfo author={recipe.owner} variant='details' />
 
 ### Loader, Notification, EmptyState
 
@@ -138,7 +156,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-```
+````
 
 ```tsx
 import Loader from '../Loader/Loader';

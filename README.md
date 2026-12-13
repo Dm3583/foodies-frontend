@@ -117,6 +117,24 @@ import IngredientsList from '../IngredientsList/IngredientsList';
   onRemove={(id) => setIngredients((prev) => prev.filter((item) => item.id !== id))}
 />
 ```
+### AuthorInfo
+
+Recipe author: avatar and name, for `RecipeCard` and `RecipeMainInfo`. A
+signed-in user gets a link to `/user/:id`; a guest gets a button that opens
+`SignInModal`, and after a successful sign-in the author's profile opens. With
+no avatar (or a broken link) the first letter of the name is shown.
+
+| Prop        | Type                                                   | Description                                                                                |
+| ----------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `author`    | `{ id: string; name: string; avatar: string \| null }` | `owner` from the recipe API can be passed as is                                            |
+| `variant`   | `'card' \| 'details'`                                  | `card` (default): 32/40px avatar and the name; `details`: 32/50px avatar and "Created by:" |
+| `className` | `string`                                               | extra class for the root element                                                           |
+
+````tsx
+import AuthorInfo from '../AuthorInfo/AuthorInfo';
+
+<AuthorInfo author={recipe.owner} />
+<AuthorInfo author={recipe.owner} variant='details' />
 
 ### Loader, Notification, EmptyState
 
@@ -137,7 +155,7 @@ import { notify } from '../Notification/notify';
 notify.success('Recipe added to favorites');
 notify.error('Failed to load categories. Please try again.');
 notify.info('You are already following this user');
-```
+````
 
 ```tsx
 import Loader from '../Loader/Loader';

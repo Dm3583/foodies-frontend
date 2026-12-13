@@ -1,28 +1,26 @@
 import { Link } from 'react-router-dom';
-import clsx from 'clsx';
 import css from './PathInfo.module.css';
 
 interface PathInfoProps {
-  current: string;
+  currentPage: string;
   className?: string;
 }
 
-export default function PathInfo({ current, className }: PathInfoProps) {
+// Universal breadcrumbs: "Home / <current page>"
+export default function PathInfo({ currentPage, className }: PathInfoProps) {
   return (
-    <nav className={clsx(css.pathInfo, className)} aria-label='Breadcrumbs'>
-      <ol>
-        <li className={css.item}>
+    <nav className={className} aria-label='Breadcrumbs'>
+      <ol className={css.list}>
+        <li>
           <Link to='/' className={css.link}>
             Home
           </Link>
         </li>
-        <li className={css.item}>
-          <span className={css.separator} aria-hidden='true'>
-            /
-          </span>
-          <span className={css.current} aria-current='page'>
-            {current}
-          </span>
+        <li className={css.separator} aria-hidden='true'>
+          /
+        </li>
+        <li className={css.current} aria-current='page'>
+          {currentPage}
         </li>
       </ol>
     </nav>

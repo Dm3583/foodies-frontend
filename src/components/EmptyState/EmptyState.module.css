@@ -1,0 +1,10 @@
+.emptyState {
+  max-width: 610px;
+  margin: 0 auto;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--letter-spacing);
+  text-align: center;
+  color: var(--color-text-secondary);
+}

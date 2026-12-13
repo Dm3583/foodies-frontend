@@ -13,9 +13,14 @@ interface ProfileStore {
   isLoading: boolean;
   error: string | null;
   isFollowPending: boolean;
+  pendingIds: string[];
   fetchProfile: (userId: string, isOwn: boolean) => Promise<void>;
-  /** Follows / unfollows the open profile. Throws if the request fails. */
-  toggleFollow: (authUserId: string) => Promise<void>;
+  toggleFollow: (authUserId: string) => Promise<boolean>;
+  setFollow: (
+    authUserId: string,
+    targetId: string,
+    follow: boolean,
+  ) => Promise<boolean>;
   /** Updates a counter in UserInfo after an action on another tab. */
   changeStat: (key: ProfileStatKey, delta: number) => void;
   reset: () => void;
@@ -26,6 +31,23 @@ const initialState = {
   isLoading: false,
   error: null,
   isFollowPending: false,
+  pendingIds: [] as string[],
+};
+
+const withPending = (
+  state: ProfileStore,
+  userId: string,
+  isPending: boolean,
+): Partial<ProfileStore> => {
+  const pendingIds = isPending
+    ? [...state.pendingIds, userId]
+    : state.pendingIds.filter((id) => id !== userId);
+  return {
+    pendingIds,
+    isFollowPending: Boolean(
+      state.profile && pendingIds.includes(state.profile.id),
+    ),
+  };
 };
 
 // Only the latest request may write to the store (fast navigation between
@@ -49,7 +71,11 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
         ? await fetchCurrentProfile()
         : await fetchUserProfile(userId);
       if (requestId !== lastRequestId) return;
-      set({ profile, isLoading: false });
+      set((state) => ({
+        profile,
+        isLoading: false,
+        isFollowPending: state.pendingIds.includes(profile.id),
+      }));
     } catch (error) {
       if (requestId !== lastRequestId) return;
       const status = getErrorStatus(error);
@@ -64,31 +90,63 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
   },
 
   toggleFollow: async (authUserId) => {
-    const { profile, isFollowPending } = get();
-    if (!profile || isFollowPending) return;
+    const { profile, setFollow } = get();
+    if (!profile) return false;
+    return setFollow(authUserId, profile.id, !profile.isFollowing);
+  },
 
-    const wasFollowing = Boolean(profile.isFollowing);
+  setFollow: async (authUserId, targetId, follow) => {
+    if (get().pendingIds.includes(targetId)) return false;
+
     // The profile may be reloaded or changed while the request is running.
     const requestId = lastRequestId;
-    set({ isFollowPending: true });
+    let isChanged = true;
+    set((state) => withPending(state, targetId, true));
 
     try {
-      await (wasFollowing ? unfollowUser : followUser)(authUserId, profile.id);
-      set((state) =>
-        requestId === lastRequestId && state.profile?.id === profile.id
-          ? {
-              profile: {
-                ...state.profile,
-                isFollowing: !wasFollowing,
-                followersCount:
-                  state.profile.followersCount + (wasFollowing ? -1 : 1),
-              },
-            }
-          : {},
-      );
+      await (follow ? followUser : unfollowUser)(authUserId, targetId);
+    } catch (error) {
+      const status = getErrorStatus(error);
+      // Already followed / unfollowed in another tab: nothing to count.
+      if ((follow && status === 409) || (!follow && status === 404)) {
+        isChanged = false;
+      } else {
+        throw error;
+      }
     } finally {
-      if (requestId === lastRequestId) set({ isFollowPending: false });
+      set((state) => withPending(state, targetId, false));
     }
+
+    if (requestId !== lastRequestId) return true;
+
+    const delta = isChanged ? (follow ? 1 : -1) : 0;
+    set((state) => {
+      const { profile } = state;
+      if (!profile) return {};
+
+      if (profile.id === targetId) {
+        return {
+          profile: {
+            ...profile,
+            isFollowing: follow,
+            followersCount: Math.max(0, profile.followersCount + delta),
+          },
+        };
+      }
+
+      if (profile.id === authUserId && profile.followingCount !== undefined) {
+        return {
+          profile: {
+            ...profile,
+            followingCount: Math.max(0, profile.followingCount + delta),
+          },
+        };
+      }
+
+      return {};
+    });
+
+    return true;
   },
 
   changeStat: (key, delta) =>

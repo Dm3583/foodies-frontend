@@ -1,4 +1,5 @@
 import type { UserProfile } from '../../types/profile';
+import Icon from '../Icon/Icon';
 import css from './UserInfo.module.css';
 
 interface UserInfoProps {
@@ -23,17 +24,29 @@ export default function UserInfo({ profile, isOwn }: UserInfoProps) {
 
   return (
     <div className={css.card}>
-      {avatar ? (
-        <img
-          className={css.avatar}
-          src={avatar}
-          alt=''
-          width={120}
-          height={120}
-        />
-      ) : (
-        <span className={css.avatar} aria-hidden='true' />
-      )}
+      <div className={css.avatarWrapper}>
+        {avatar ? (
+          <img
+            className={css.avatar}
+            src={avatar}
+            alt=''
+            width={120}
+            height={120}
+          />
+        ) : (
+          <span className={css.avatar} aria-hidden='true' />
+        )}
+        {isOwn ? (
+          <button
+            type='button'
+            className={css.addAvatarButton}
+            aria-label='Add avatar'
+            onClick={() => console.log('Add avatar button clicked')}
+          >
+            <Icon name='plus' size={18} className={css.addAvatarIcon} />
+          </button>
+        ) : null}
+      </div>
 
       <h3 className={css.name}>{name}</h3>
 

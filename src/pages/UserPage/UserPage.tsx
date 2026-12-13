@@ -1,7 +1,144 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useAuthStore } from '../../store/authStore';
+import { useProfileStore } from '../../store/profileStore';
+import { getErrorMessage } from '../../services/getErrorMessage';
+import PathInfo from '../../components/PathInfo/PathInfo';
+import MainTitle from '../../components/MainTitle/MainTitle';
+import Subtitle from '../../components/Subtitle/Subtitle';
+import UserInfo from '../../components/UserInfo/UserInfo';
+import Button from '../../components/Button/Button';
+import Loader from '../../components/Loader/Loader';
+import LogOutModal from '../../components/LogOutModal/LogOutModal';
+import ProfileTabs from '../../components/ProfileTabs/ProfileTabs';
+import UserRecipes from '../../components/UserRecipes/UserRecipes';
+import { notify } from '../../components/Notification/notify';
 import css from './UserPage.module.css';
 
+const DEFAULT_TAB = 'recipes';
+
 export default function UserPage() {
+  const { userId = '' } = useParams();
+
+  const authUserId = useAuthStore((state) => state.user?.id);
+  const logout = useAuthStore((state) => state.logout);
+  const isOwn = authUserId === userId;
+
+  const storedProfile = useProfileStore((state) => state.profile);
+  const isLoading = useProfileStore((state) => state.isLoading);
+  const error = useProfileStore((state) => state.error);
+  const isFollowPending = useProfileStore((state) => state.isFollowPending);
+  const fetchProfile = useProfileStore((state) => state.fetchProfile);
+  const toggleFollow = useProfileStore((state) => state.toggleFollow);
+  const changeStat = useProfileStore((state) => state.changeStat);
+  const reset = useProfileStore((state) => state.reset);
+
+  const [isLogOutOpen, setIsLogOutOpen] = useState(false);
+  // The tab goes back to Recipes when another profile is opened.
+  const [tabState, setTabState] = useState({ userId, tab: DEFAULT_TAB });
+  const activeTab = tabState.userId === userId ? tabState.tab : DEFAULT_TAB;
+  // Do not show the previous profile while the new one is loading.
+  const profile = storedProfile?.id === userId ? storedProfile : null;
+
+  useEffect(() => {
+    void fetchProfile(userId, isOwn);
+  }, [userId, isOwn, fetchProfile]);
+
+  useEffect(() => reset, [reset]);
+
+  const handleTabChange = (tab: string) => {
+    setTabState({ userId, tab });
+  };
+
+  const handleFollowToggle = async () => {
+    if (!authUserId) return;
+
+    try {
+      await toggleFollow(authUserId);
+    } catch (err) {
+      notify.error(
+        getErrorMessage(
+          err,
+          'Failed to update subscription. Please try again.',
+        ),
+      );
+    }
+  };
+
+  const handleLogOut = async () => {
+    setIsLogOutOpen(false);
+    // PrivateRoute sends the guest to the home page.
+    await logout();
+  };
+
   return (
-    <section className={css.userPage}>{/* TODO: implement UserPage */}</section>
+    <section>
+      <div className={css.heading}>
+        <PathInfo currentPage='Profile' />
+        <div className={css.titles}>
+          <MainTitle as='h1'>Profile</MainTitle>
+          <Subtitle>
+            Reveal your culinary art, share your favorite recipe and create
+            gastronomic masterpieces with us.
+          </Subtitle>
+        </div>
+      </div>
+
+      <div className={css.content}>
+        <div className={css.sidebar}>
+          {(isLoading || (!profile && !error)) && <Loader />}
+          {error && (
+            <p className={css.error} role='alert'>
+              {error}
+            </p>
+          )}
+
+          {profile && (
+            <>
+              <UserInfo profile={profile} isOwn={isOwn} />
+
+              {isOwn ? (
+                <Button fullWidth onClick={() => setIsLogOutOpen(true)}>
+                  Log out
+                </Button>
+              ) : (
+                <Button
+                  fullWidth
+                  disabled={isFollowPending}
+                  onClick={handleFollowToggle}
+                >
+                  {profile.isFollowing ? 'Unfollow' : 'Follow'}
+                </Button>
+              )}
+            </>
+          )}
+        </div>
+
+        {profile && (
+          <div className={css.tabs}>
+            <ProfileTabs
+              isOwnProfile={isOwn}
+              activeTab={activeTab}
+              onTabChange={handleTabChange}
+            />
+
+            {activeTab === 'recipes' && (
+              <UserRecipes
+                userId={profile.id}
+                isOwnProfile={isOwn}
+                onRecipeDeleted={() => changeStat('recipesCount', -1)}
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      {isLogOutOpen && (
+        <LogOutModal
+          onClose={() => setIsLogOutOpen(false)}
+          onConfirm={handleLogOut}
+        />
+      )}
+    </section>
   );
 }

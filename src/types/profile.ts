@@ -12,3 +12,21 @@ export interface UserListItem {
   recipes: UserRecipeThumb[];
   isFollowing: boolean;
 }
+
+// Profile shown in UserInfo (GET /users/current, GET /users/:userId).
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  avatar: string | null;
+  recipesCount: number;
+  followersCount: number;
+  // Own profile only.
+  favoritesCount?: number;
+  followingCount?: number;
+  // Another user's profile only.
+  isFollowing?: boolean;
+}
+
+export type ProfileStatKey =
+  'recipesCount' | 'favoritesCount' | 'followersCount' | 'followingCount';

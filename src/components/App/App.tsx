@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Layout from '../Layout/Layout';
 import Loader from '../Loader/Loader';
+import PrivateRoute from '../PrivateRoute/PrivateRoute';
 
 // Routes are connected through lazy loading.
 const HomePage = lazy(() => import('../../pages/HomePage/HomePage'));
@@ -28,7 +29,14 @@ export default function App() {
             <Route path='category/:categoryName' element={<CategoryPage />} />
             <Route path='recipe/:recipeId' element={<RecipePage />} />
             <Route path='recipe/add' element={<AddRecipePage />} />
-            <Route path='user/:userId' element={<UserPage />} />
+            <Route
+              path='user/:userId'
+              element={
+                <PrivateRoute>
+                  <UserPage />
+                </PrivateRoute>
+              }
+            />
             <Route path='*' element={<NotFoundPage />} />
           </Route>
         </Routes>

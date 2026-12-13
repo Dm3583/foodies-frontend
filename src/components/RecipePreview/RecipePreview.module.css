@@ -1,2 +1,95 @@
 .recipePreview {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--color-gray-light);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-black);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.description {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-gray);
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  margin-left: 2px;
+}
+
+.actions .actionButton {
+  width: 36px;
+  height: 36px;
+}
+
+@media (min-width: 768px) {
+  .recipePreview {
+    gap: 16px;
+  }
+
+  .imageWrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .title {
+    margin-bottom: 10px;
+  }
+
+  .description {
+    color: var(--color-dark);
+  }
+
+  .actions {
+    margin-left: 16px;
+  }
+
+  .actions .actionButton {
+    width: 42px;
+    height: 42px;
+  }
 }

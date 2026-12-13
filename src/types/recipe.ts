@@ -29,3 +29,20 @@ export interface RecipeDetails {
   owner: RecipeOwner;
   ingredients: RecipeDetailsIngredient[];
 }
+
+// FE-20: Recipe preview for profile recipes and favorites
+export interface RecipePreviewData {
+  id: string;
+  title: string;
+  description: string;
+  thumb: string | null;
+}
+
+// GET /api/users/:userId/recipes (BE-14)
+export interface UserRecipesResponse {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: RecipePreviewData[];
+}

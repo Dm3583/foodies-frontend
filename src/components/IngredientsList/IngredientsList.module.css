@@ -1,0 +1,32 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.item {
+  width: 152px;
+}
+
+.editable .item {
+  width: auto;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .list {
+    gap: 20px;
+  }
+
+  .editable {
+    gap: 20px 28px;
+  }
+
+  .item {
+    width: 178px;
+  }
+
+  .editable .item {
+    width: auto;
+  }
+}

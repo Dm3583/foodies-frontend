@@ -1,2 +1,8 @@
 .subtitle {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text-secondary);
 }

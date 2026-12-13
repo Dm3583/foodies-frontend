@@ -46,7 +46,7 @@ export default function FavoriteButton({
       {variant === 'icon' ? (
         <IconButton
           icon='heart'
-          iconSize={18}
+          size='sm'
           type='button'
           className={css.favoriteButton}
           aria-label='Favorite recipe'

@@ -1,0 +1,68 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.measureInput {
+  height: calc(var(--lh-body) + 28px);
+}
+
+.addButton {
+  align-self: flex-start;
+  margin-top: 24px;
+}
+
+.field .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    margin-bottom: 16px;
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .select,
+  .measure {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .measureInput {
+    height: calc(var(--lh-body) + 32px);
+  }
+
+  .addButton,
+  .field .list {
+    margin-top: 32px;
+  }
+
+  .field .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+  }
+}

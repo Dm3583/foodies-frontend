@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import Header from '../Header/Header';
 import Loader from '../Loader/Loader';
+import Footer from '../Footer/Footer';
 import css from './Layout.module.css';
 
 export default function Layout() {
@@ -28,11 +29,7 @@ export default function Layout() {
         )}
       </main>
 
-      <footer className={css.footer}>
-        <div className={css.container}>
-          <p>&copy; {new Date().getFullYear()} Foodies</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

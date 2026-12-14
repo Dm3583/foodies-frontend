@@ -4,6 +4,8 @@ import { fetchPopularRecipes } from '../../services/recipesApi';
 import { getErrorMessage } from '../../services/getErrorMessage';
 import type { RecipeCardData } from '../../types/recipe';
 import { useAuthStore } from '../../store/authStore';
+import { useFavoritesStore } from '../../store/favoritesStore';
+import { notify } from '../Notification/notify';
 import MainTitle from '../MainTitle/MainTitle';
 import RecipeCard from '../RecipeCard/RecipeCard';
 import Loader from '../Loader/Loader';
@@ -20,6 +22,12 @@ export default function PopularRecipes() {
   const [revision, setRevision] = useState(0);
 
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const userId = useAuthStore((state) => state.user?.id);
+
+  const statuses = useFavoritesStore((state) => state.statuses);
+  const pending = useFavoritesStore((state) => state.pending);
+  const loadStatuses = useFavoritesStore((state) => state.loadStatuses);
+  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,6 +64,30 @@ export default function PopularRecipes() {
     return () => controller.abort();
   }, [revision]);
 
+  useEffect(() => {
+    if (!isLoggedIn || !userId || recipes.length === 0) return;
+
+    void loadStatuses(recipes.map((recipe) => recipe.id));
+  }, [isLoggedIn, userId, recipes, loadStatuses]);
+
+  const handleFavoriteClick = async (recipeId: string) => {
+    if (!isLoggedIn || !userId) return;
+
+    const success = await toggleFavorite(recipeId);
+
+    const auth = useAuthStore.getState();
+
+    if (auth.user?.id !== userId || !auth.isLoggedIn) return;
+
+    if (!success) {
+      const favoriteError = useFavoritesStore.getState().error;
+
+      if (favoriteError) {
+        notify.error(favoriteError);
+      }
+    }
+  };
+
   const reload = () => {
     setIsLoading(true);
     setError(null);
@@ -91,10 +123,9 @@ export default function PopularRecipes() {
             <li key={recipe.id}>
               <RecipeCard
                 recipe={recipe}
-                isFavorite={false}
-                isFavoritePending={isLoggedIn}
-                // TODO: connect favorites logic after FE-27 merge.
-                onFavoriteClick={() => {}}
+                isFavorite={isLoggedIn && (statuses[recipe.id] ?? false)}
+                isFavoritePending={isLoggedIn && (pending[recipe.id] ?? false)}
+                onFavoriteClick={handleFavoriteClick}
               />
             </li>
           ))}

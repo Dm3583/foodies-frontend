@@ -50,18 +50,23 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
     try {
       for (let i = 0; i < ids.length; i += 100) {
         const batch = ids.slice(i, i + 100);
-        const data = await fetchFavoritesStatus(batch);
 
         if (version !== sessionVersion) return;
 
-        set((state) => ({
-          statuses: { ...state.statuses, ...data },
-        }));
-      }
-    } catch {
-      if (version !== sessionVersion) return;
+        try {
+          const data = await fetchFavoritesStatus(batch);
 
-      set({ error: 'Failed to load favorite statuses.' });
+          if (version !== sessionVersion) return;
+
+          set((state) => ({
+            statuses: { ...state.statuses, ...data },
+          }));
+        } catch {
+          if (version !== sessionVersion) return;
+
+          set({ error: 'Failed to load favorite statuses.' });
+        }
+      }
     } finally {
       if (version === sessionVersion) {
         set((state) => ({
@@ -73,15 +78,12 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
       }
     }
   },
+
   toggleFavorite: async (recipeId) => {
     const { user, isLoggedIn } = useAuthStore.getState();
     const { statuses, pending } = get();
 
     if (!user || !isLoggedIn || pending[recipeId]) return false;
-
-    const isFavorite = statuses[recipeId];
-
-    if (isFavorite === undefined) return false;
 
     const version = sessionVersion;
 
@@ -91,6 +93,35 @@ export const useFavoritesStore = create<FavoritesStore>()((set, get) => ({
     }));
 
     try {
+      let isFavorite = statuses[recipeId];
+
+      if (isFavorite === undefined) {
+        try {
+          const data = await fetchFavoritesStatus([recipeId]);
+
+          if (version !== sessionVersion) return false;
+
+          isFavorite = data[recipeId];
+
+          if (typeof isFavorite !== 'boolean') {
+            throw new Error('Favorite status is missing.');
+          }
+
+          set((state) => ({
+            statuses: {
+              ...state.statuses,
+              [recipeId]: isFavorite,
+            },
+          }));
+        } catch {
+          if (version !== sessionVersion) return false;
+
+          set({ error: 'Failed to load favorite status.' });
+
+          return false;
+        }
+      }
+
       let nextStatus = false;
 
       if (isFavorite) {

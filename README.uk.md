@@ -162,6 +162,53 @@ import AuthorInfo from '../AuthorInfo/AuthorInfo';
 <AuthorInfo author={recipe.owner} variant='details' />
 ```
 
+### Avatar, ImageUpload
+
+`Avatar` — кругле фото користувача. Якщо фото немає (або посилання бите),
+показується зображення за замовчуванням. Розміри за макетом: `small` 32/40px
+(автор у картці), `medium` 32/50px (хедер, сторінка рецепта), `large` 80/120px
+(профіль).
+
+| Проп        | Тип                              | Опис                                      |
+| ----------- | -------------------------------- | ----------------------------------------- |
+| `src`       | `string \| null`                 | URL фото; порожнє → зображення за замовч. |
+| `size`      | `'small' \| 'medium' \| 'large'` | за замовчуванням `medium`                 |
+| `alt`       | `string`                         | за замовчуванням порожній (декоративне)   |
+| `className` | `string`                         | додатковий клас                           |
+
+`ImageUpload` — вибір зображення з пристрою. Перевіряє тип (JPEG, PNG, WebP) і
+розмір (до 5 MB, ліміти з `src/constants/recipe.ts`, як на бекенді), показує
+превʼю вибраного файлу і звільняє тимчасовий URL після заміни або
+розмонтування. Сам запитів до API не робить: файл передається в `onSelect`.
+
+| Проп              | Тип                                         | Опис                                       |
+| ----------------- | ------------------------------------------- | ------------------------------------------ |
+| `onSelect`        | `(file: File) => void`                      | вибрано коректний файл                     |
+| `onError`         | `(message: string) => void`                 | файл відхилено, з причиною                 |
+| `buttonLabel`     | `string`                                    | доступна назва кнопки вибору               |
+| `buttonContent`   | `ReactNode`                                 | вміст кнопки вибору                        |
+| `buttonClassName` | `string`                                    | клас кнопки вибору                         |
+| `disabled`        | `boolean`                                   | блокує вибір                               |
+| `busy`            | `boolean`                                   | `aria-busy` на кнопці під час завантаження |
+| `inputLabel`      | `string`                                    | доступна назва input файлу                 |
+| `children`        | `(previewUrl: string \| null) => ReactNode` | рендерить превʼю вибраного файлу           |
+
+```tsx
+import Avatar from '../Avatar/Avatar';
+import ImageUpload from '../ImageUpload/ImageUpload';
+
+<Avatar src={user.avatar} size='large' />
+
+<ImageUpload
+  onSelect={uploadAvatar}
+  onError={notify.error}
+  buttonLabel='Change avatar'
+  buttonContent={<Icon name='plus' size={18} />}
+>
+  {(previewUrl) => <Avatar src={previewUrl ?? user.avatar} size='large' />}
+</ImageUpload>
+```
+
 ### Loader, Notification, EmptyState
 
 Спільні стани інтерфейсу: завантаження, результат операції та «немає даних».

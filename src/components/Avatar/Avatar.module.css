@@ -1,0 +1,39 @@
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  background-color: var(--color-gray-light);
+  object-fit: cover;
+}
+
+.small {
+  width: 32px;
+  height: 32px;
+}
+
+.medium {
+  width: 32px;
+  height: 32px;
+}
+
+.large {
+  width: 80px;
+  height: 80px;
+}
+
+@media (min-width: 768px) {
+  .small {
+    width: 40px;
+    height: 40px;
+  }
+
+  .medium {
+    width: 50px;
+    height: 50px;
+  }
+
+  .large {
+    width: 120px;
+    height: 120px;
+  }
+}

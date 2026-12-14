@@ -1,16 +1,29 @@
 import type { UserProfile } from '../../types/profile';
+import Avatar from '../Avatar/Avatar';
+import Icon from '../Icon/Icon';
+import ImageUpload from '../ImageUpload/ImageUpload';
+import Loader from '../Loader/Loader';
 import css from './UserInfo.module.css';
 
 interface UserInfoProps {
   profile: UserProfile;
   isOwn: boolean;
+  onAvatarChange?: (avatarFile: File) => void;
+  onAvatarError?: (message: string) => void;
+  isAvatarPending?: boolean;
 }
 
 /**
  * Profile card with statistics. Own profile: 5 rows, another user: 3 rows.
  * <UserInfo profile={profile} isOwn={isOwn} />
  */
-export default function UserInfo({ profile, isOwn }: UserInfoProps) {
+export default function UserInfo({
+  profile,
+  isOwn,
+  onAvatarChange,
+  onAvatarError,
+  isAvatarPending = false,
+}: UserInfoProps) {
   const { name, email, avatar, recipesCount, followersCount } = profile;
 
   const stats = [
@@ -23,16 +36,43 @@ export default function UserInfo({ profile, isOwn }: UserInfoProps) {
 
   return (
     <div className={css.card}>
-      {avatar ? (
-        <img
-          className={css.avatar}
-          src={avatar}
-          alt=''
-          width={120}
-          height={120}
-        />
-      ) : (
-        <span className={css.avatar} aria-hidden='true' />
+      <div className={css.avatarWrapper}>
+        {isOwn && onAvatarChange ? (
+          <ImageUpload
+            inputLabel='Select avatar image'
+            disabled={isAvatarPending}
+            busy={isAvatarPending}
+            onSelect={onAvatarChange}
+            onError={onAvatarError}
+            buttonClassName={css.addAvatarButton}
+            buttonLabel={
+              isAvatarPending
+                ? 'Uploading avatar'
+                : avatar
+                  ? 'Change avatar'
+                  : 'Add avatar'
+            }
+            buttonContent={
+              <Icon name='plus' size={18} className={css.addAvatarIcon} />
+            }
+          >
+            {(previewUrl) => (
+              <Avatar
+                src={(isAvatarPending && previewUrl) || avatar}
+                size='large'
+              />
+            )}
+          </ImageUpload>
+        ) : (
+          <Avatar src={avatar} size='large' />
+        )}
+      </div>
+
+      {isOwn && isAvatarPending && (
+        <div className={css.uploadStatus}>
+          <Loader size='small' variant='inline' label='Uploading avatar' />
+          <span aria-hidden='true'>Uploading avatar...</span>
+        </div>
       )}
 
       <h3 className={css.name}>{name}</h3>

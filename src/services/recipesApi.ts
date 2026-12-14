@@ -1,6 +1,7 @@
 import apiClient from './httpClient';
 import type {
   RecipeDetails,
+  RecipeCardData,
   RecipesResponse,
   UserRecipesResponse,
 } from '../types/recipe';
@@ -69,4 +70,20 @@ export async function createRecipe(formData: FormData): Promise<RecipeDetails> {
 // DELETE /api/recipes/:recipeId (BE-26)
 export async function deleteRecipe(recipeId: string): Promise<void> {
   await apiClient.delete(`/recipes/${recipeId}`);
+}
+
+// GET /api/recipes/popular (BE-12)
+export async function fetchPopularRecipes(
+  limit = 4,
+  signal?: AbortSignal,
+): Promise<RecipeCardData[]> {
+  const { data } = await apiClient.get<{ data: RecipeCardData[] }>(
+    '/recipes/popular',
+    {
+      params: { limit },
+      signal,
+    },
+  );
+
+  return data.data;
 }

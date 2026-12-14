@@ -12,6 +12,7 @@ import Loader from '../../components/Loader/Loader';
 import LogOutModal from '../../components/LogOutModal/LogOutModal';
 import ProfileTabs from '../../components/ProfileTabs/ProfileTabs';
 import UserRecipes from '../../components/UserRecipes/UserRecipes';
+import FavoritesList from '../../components/FavoritesList/FavoritesList';
 import FollowersList from '../../components/FollowersList/FollowersList';
 import FollowingList from '../../components/FollowingList/FollowingList';
 import { notify } from '../../components/Notification/notify';
@@ -30,8 +31,10 @@ export default function UserPage() {
   const isLoading = useProfileStore((state) => state.isLoading);
   const error = useProfileStore((state) => state.error);
   const isFollowPending = useProfileStore((state) => state.isFollowPending);
+  const isAvatarPending = useProfileStore((state) => state.isAvatarPending);
   const fetchProfile = useProfileStore((state) => state.fetchProfile);
   const toggleFollow = useProfileStore((state) => state.toggleFollow);
+  const uploadAvatar = useProfileStore((state) => state.uploadAvatar);
   const changeStat = useProfileStore((state) => state.changeStat);
   const reset = useProfileStore((state) => state.reset);
 
@@ -69,6 +72,19 @@ export default function UserPage() {
     }
   };
 
+  const handleAvatarChange = async (file: File) => {
+    if (!isOwn || isAvatarPending) return;
+
+    try {
+      const isDone = await uploadAvatar(userId, file);
+      if (isDone) notify.success('Avatar updated successfully.');
+    } catch (error) {
+      notify.error(
+        getErrorMessage(error, 'Failed to update avatar. Please try again.'),
+      );
+    }
+  };
+
   const handleLogOut = async () => {
     setIsLogOutOpen(false);
     // PrivateRoute sends the guest to the home page.
@@ -99,7 +115,13 @@ export default function UserPage() {
 
           {profile && (
             <>
-              <UserInfo profile={profile} isOwn={isOwn} />
+              <UserInfo
+                profile={profile}
+                isOwn={isOwn}
+                onAvatarChange={handleAvatarChange}
+                onAvatarError={notify.error}
+                isAvatarPending={isAvatarPending}
+              />
 
               {isOwn ? (
                 <Button fullWidth onClick={() => setIsLogOutOpen(true)}>
@@ -131,6 +153,16 @@ export default function UserPage() {
                 userId={profile.id}
                 isOwnProfile={isOwn}
                 onRecipeDeleted={() => changeStat('recipesCount', -1)}
+              />
+            )}
+
+            {activeTab === 'favorites' && isOwn && (
+              <FavoritesList
+                onFavoriteRemoved={() => {
+                  if (useProfileStore.getState().profile?.id === profile.id) {
+                    changeStat('favoritesCount', -1);
+                  }
+                }}
               />
             )}
 

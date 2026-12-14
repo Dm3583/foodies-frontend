@@ -12,6 +12,7 @@ import Loader from '../../components/Loader/Loader';
 import LogOutModal from '../../components/LogOutModal/LogOutModal';
 import ProfileTabs from '../../components/ProfileTabs/ProfileTabs';
 import UserRecipes from '../../components/UserRecipes/UserRecipes';
+import FavoritesList from '../../components/FavoritesList/FavoritesList';
 import FollowersList from '../../components/FollowersList/FollowersList';
 import FollowingList from '../../components/FollowingList/FollowingList';
 import { notify } from '../../components/Notification/notify';
@@ -131,6 +132,16 @@ export default function UserPage() {
                 userId={profile.id}
                 isOwnProfile={isOwn}
                 onRecipeDeleted={() => changeStat('recipesCount', -1)}
+              />
+            )}
+
+            {activeTab === 'favorites' && isOwn && (
+              <FavoritesList
+                onFavoriteRemoved={() => {
+                  if (useProfileStore.getState().profile?.id === profile.id) {
+                    changeStat('favoritesCount', -1);
+                  }
+                }}
               />
             )}
 

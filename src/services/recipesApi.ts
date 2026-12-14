@@ -61,6 +61,12 @@ export async function fetchUserRecipes(
   return data;
 }
 
+// POST /api/recipes (BE-13)
+export async function createRecipe(formData: FormData): Promise<RecipeDetails> {
+  const { data } = await apiClient.post<RecipeDetails>('/recipes', formData);
+  return data;
+}
+
 // DELETE /api/recipes/:recipeId (BE-26)
 export async function deleteRecipe(recipeId: string): Promise<void> {
   await apiClient.delete(`/recipes/${recipeId}`);

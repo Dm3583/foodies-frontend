@@ -1,2 +1,29 @@
 .addRecipePage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 32px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .addRecipePage {
+    gap: 40px;
+    padding-bottom: 16px;
+  }
+
+  .heading {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .addRecipePage {
+    padding-bottom: 88px;
+  }
 }

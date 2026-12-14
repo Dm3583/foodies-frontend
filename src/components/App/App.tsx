@@ -28,7 +28,14 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path='category/:categoryName' element={<CategoryPage />} />
             <Route path='recipe/:recipeId' element={<RecipePage />} />
-            <Route path='recipe/add' element={<AddRecipePage />} />
+            <Route
+              path='recipe/add'
+              element={
+                <PrivateRoute>
+                  <AddRecipePage />
+                </PrivateRoute>
+              }
+            />
             <Route
               path='user/:userId'
               element={

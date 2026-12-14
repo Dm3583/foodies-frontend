@@ -14,6 +14,10 @@
 }
 
 .dropzone {
+  padding: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -42,8 +46,7 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  color: var(--color-white-20);
-  /* frame + icon colour */
+  color: var(--color-gray);
 }
 
 .frame::before {
@@ -80,6 +83,11 @@
 }
 
 .link {
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: none;
+  font-family: inherit;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: var(--fw-medium);
@@ -87,12 +95,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
-}
-
-.root:has(input:focus-visible) .dropzone,
-.root:has(input:focus-visible) .link {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
 }
 
 @media (min-width: 768px) {

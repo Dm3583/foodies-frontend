@@ -12,7 +12,7 @@
   --color-gray-light: #e8e8e8; /* UI Kit select border, dividers */
   --color-white: #ffffff; /* Figma "White" */
   --color-error: #ae0000; /* UI Kit "Error" state */
-  --color-white-20: rgba(5, 5, 5, 0.2); /* buttons on photos */
+  --color-white-20: rgba(255, 255, 255, 0.2); /* buttons on photos */
   --color-backdrop: rgba(5, 5, 5, 0.5); /* modal backdrop */
 
   /* Semantic aliases */
@@ -112,6 +112,6 @@
     --lh-h1: 90px;
 
     --container-width: 1440px;
-    --container-padding: 0px;
+    --container-padding: 80px;
   }
 }

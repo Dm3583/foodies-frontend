@@ -35,6 +35,7 @@ export const addRecipeSchema: Yup.ObjectSchema<AddRecipeValues> = Yup.object({
   thumb: Yup.mixed<File>()
     .nullable()
     .defined()
+    .test('required', 'Upload a photo of the dish', (file) => Boolean(file))
     .test(
       'fileType',
       'Only JPEG, PNG and WebP images are allowed',

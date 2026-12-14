@@ -107,6 +107,7 @@ export default function AddRecipeForm() {
         return (
           <Form className={css.form} noValidate>
             <RecipeImageUpload
+              key={resetKey}
               value={values.thumb}
               onChange={(file) => {
                 void setFieldValue('thumb', file);

@@ -26,6 +26,7 @@ export default function MobileMenu({ id, onClose }: MobileMenuProps) {
 
     const desktop = window.matchMedia('(min-width: 768px)');
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
 
     const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) onClose();
@@ -49,6 +50,10 @@ export default function MobileMenu({ id, onClose }: MobileMenuProps) {
       }
 
       document.body.style.overflow = previousOverflow;
+
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [onClose]);
 

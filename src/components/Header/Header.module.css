@@ -153,14 +153,12 @@
   color: var(--color-black);
 }
 
+/* Keep authenticated navigation centered at tablet and desktop widths. */
 @media (min-width: 768px) {
   .burger {
     display: none;
   }
-}
 
-/* Keep authenticated navigation centered at tablet and desktop widths. */
-@media (min-width: 768px) {
   .authed .inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

@@ -1,2 +1,176 @@
 .testimonials {
+  padding-bottom: 48px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  max-width: 822px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 16px;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-error);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.slider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.quote {
+  position: absolute;
+  top: -52px;
+  left: 8px;
+  width: 40px;
+  height: 32px;
+  fill: var(--color-gray-light);
+  pointer-events: none;
+}
+
+.slides {
+  display: grid;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+.author {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-round);
+  background-color: var(--color-gray-light);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.dot:hover {
+  background-color: var(--color-gray);
+}
+
+.dotActive,
+.dotActive:hover {
+  background-color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .testimonials {
+    padding-top: 20px;
+    padding-bottom: 68px;
+  }
+
+  .inner {
+    gap: 80px;
+  }
+
+  .quote {
+    top: -88px;
+    left: 40px;
+    width: 59px;
+    height: 48px;
+  }
+
+  .slide {
+    gap: 80px;
+  }
+
+  .text {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .author {
+    font-size: 20px;
+  }
+
+  .dots {
+    gap: 12px;
+  }
+
+  .dot {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .testimonials {
+    padding-bottom: 88px;
+  }
+
+  .author {
+    font-weight: var(--fw-bold);
+  }
 }

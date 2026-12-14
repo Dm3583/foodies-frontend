@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useId, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import { useAuthStore } from '../../store/authStore';
 import Logo from '../Logo/Logo';
 import Navigation from '../Navigation/Navigation';
+import MobileMenu from '../MobileMenu/MobileMenu';
 import UserBar from '../UserBar/UserBar';
 import Icon from '../Icon/Icon';
 import SignInModal from '../SignInModal/SignInModal';
@@ -47,10 +49,19 @@ export default function Header({ theme = 'light' }: HeaderProps) {
   ──────────────────────────────────────────────────────────────────────── */
 
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const menuId = useId();
+  const [menuLocation, setMenuLocation] = useState<string | null>(null);
+
+  const menuOpen = isLoggedIn && menuLocation === location.key;
+
+  // Clear stale menu state after navigation or logout.
+  if (menuLocation !== null && (!isLoggedIn || menuLocation !== location.key)) {
+    setMenuLocation(null);
+  }
 
   const closeModal = () => setActiveModal(null);
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = useCallback(() => setMenuLocation(null), []);
 
   const handleLogOut = async () => {
     closeMenu();
@@ -105,19 +116,17 @@ export default function Header({ theme = 'light' }: HeaderProps) {
               className={css.burger}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-haspopup='dialog'
+              aria-controls={menuOpen ? menuId : undefined}
+              onClick={() => setMenuLocation(menuOpen ? null : location.key)}
             >
-              <Icon name={menuOpen ? 'x' : 'menu'} size={28} />
+              <Icon name='menu' size={28} />
             </button>
           )}
         </div>
       </div>
 
-      {isLoggedIn && menuOpen && (
-        <div className={css.mobileMenu}>
-          <Navigation vertical onNavigate={closeMenu} />
-        </div>
-      )}
+      {menuOpen && <MobileMenu id={menuId} onClose={closeMenu} />}
 
       {activeModal === 'signin' && (
         <SignInModal

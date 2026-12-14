@@ -2,7 +2,6 @@ import { useState } from 'react';
 import placeholder from '../../assets/ingredient-placeholder.svg';
 import css from './RecipeIngredients.module.css';
 
-// Shape of an ingredient in GET /api/recipes/:id
 export interface RecipeIngredientItem {
   id: string;
   name: string;
@@ -31,7 +30,6 @@ function IngredientImage({ src }: { src: string | null }) {
   );
 }
 
-// Presentational: the recipe data comes from RecipePage, no API calls here
 export default function RecipeIngredients({
   ingredients,
 }: RecipeIngredientsProps) {

@@ -21,12 +21,12 @@
 /* ===== Themes ===== */
 .light {
   color: var(--color-text);
-  --header-active-border: rgba(5, 5, 5, 0.2);
+  --header-active-border: var(--color-gray);
 }
 
 .dark {
   color: var(--color-white);
-  --header-active-border: rgba(255, 255, 255, 0.2);
+  --header-active-border: var(--color-white);
 }
 
 /* ===== Layout ===== */
@@ -144,25 +144,6 @@
   border: none;
 }
 
-/* ===== Mobile menu panel (logged in) ===== */
-.mobileMenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: var(--z-header);
-  padding: 16px var(--container-padding) 24px;
-}
-
-.light .mobileMenu {
-  background: var(--color-white);
-  border-top: 1px solid var(--color-gray-light);
-}
-
-.dark .mobileMenu {
-  background: var(--color-black);
-}
-
 .dark .auth {
   background-color: var(--color-white);
   border-radius: var(--radius-pill);
@@ -172,9 +153,24 @@
   color: var(--color-black);
 }
 
+/* Keep authenticated navigation centered at tablet and desktop widths. */
 @media (min-width: 768px) {
-  .burger,
-  .mobileMenu {
+  .burger {
     display: none;
   }
+
+  .authed .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .navCell {
+    grid-column: 2;
+    justify-self: center;
+  }
+}
+
+.burger:focus-visible {
+  outline-color: currentColor;
 }

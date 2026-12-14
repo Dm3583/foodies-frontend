@@ -1,0 +1,8 @@
+.copyright {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--letter-spacing);
+  text-align: center;
+}

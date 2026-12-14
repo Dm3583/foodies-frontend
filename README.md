@@ -161,6 +161,53 @@ import AuthorInfo from '../AuthorInfo/AuthorInfo';
 <AuthorInfo author={recipe.owner} variant='details' />
 ```
 
+### Avatar, ImageUpload
+
+`Avatar` — a round user photo. With no photo (or a broken link) a default
+image is shown. Sizes follow the design: `small` 32/40px (author in a card),
+`medium` 32/50px (header, recipe details), `large` 80/120px (profile).
+
+| Prop        | Type                             | Description                      |
+| ----------- | -------------------------------- | -------------------------------- |
+| `src`       | `string \| null`                 | photo URL; empty → default image |
+| `size`      | `'small' \| 'medium' \| 'large'` | default `medium`                 |
+| `alt`       | `string`                         | empty by default (decorative)    |
+| `className` | `string`                         | extra class                      |
+
+`ImageUpload` — picks an image from the device. It checks the type (JPEG, PNG,
+WebP) and the size (up to 5 MB, limits from `src/constants/recipe.ts`, the
+same as on the backend), shows a preview of the picked file and frees its
+temporary URL after a replacement or unmount. It makes no API requests: the
+file goes to `onSelect`.
+
+| Prop              | Type                                        | Description                               |
+| ----------------- | ------------------------------------------- | ----------------------------------------- |
+| `onSelect`        | `(file: File) => void`                      | a valid file was picked                   |
+| `onError`         | `(message: string) => void`                 | the file was rejected, with the reason    |
+| `buttonLabel`     | `string`                                    | accessible name of the pick button        |
+| `buttonContent`   | `ReactNode`                                 | content of the pick button                |
+| `buttonClassName` | `string`                                    | class of the pick button                  |
+| `disabled`        | `boolean`                                   | blocks picking                            |
+| `busy`            | `boolean`                                   | `aria-busy` on the button while uploading |
+| `inputLabel`      | `string`                                    | accessible name of the file input         |
+| `children`        | `(previewUrl: string \| null) => ReactNode` | renders the preview of the picked file    |
+
+```tsx
+import Avatar from '../Avatar/Avatar';
+import ImageUpload from '../ImageUpload/ImageUpload';
+
+<Avatar src={user.avatar} size='large' />
+
+<ImageUpload
+  onSelect={uploadAvatar}
+  onError={notify.error}
+  buttonLabel='Change avatar'
+  buttonContent={<Icon name='plus' size={18} />}
+>
+  {(previewUrl) => <Avatar src={previewUrl ?? user.avatar} size='large' />}
+</ImageUpload>
+```
+
 ### Loader, Notification, EmptyState
 
 Shared UI states: loading, operation result and "no data".

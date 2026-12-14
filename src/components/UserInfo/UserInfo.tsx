@@ -1,7 +1,7 @@
-import { useRef } from 'react';
-import { IMAGE_UPLOAD_ACCEPT } from '../../services/fileUpload';
 import type { UserProfile } from '../../types/profile';
+import Avatar from '../Avatar/Avatar';
 import Icon from '../Icon/Icon';
+import ImageUpload from '../ImageUpload/ImageUpload';
 import Loader from '../Loader/Loader';
 import css from './UserInfo.module.css';
 
@@ -9,6 +9,7 @@ interface UserInfoProps {
   profile: UserProfile;
   isOwn: boolean;
   onAvatarChange?: (avatarFile: File) => void;
+  onAvatarError?: (message: string) => void;
   isAvatarPending?: boolean;
 }
 
@@ -20,9 +21,9 @@ export default function UserInfo({
   profile,
   isOwn,
   onAvatarChange,
+  onAvatarError,
   isAvatarPending = false,
 }: UserInfoProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const { name, email, avatar, recipesCount, followersCount } = profile;
 
   const stats = [
@@ -36,44 +37,35 @@ export default function UserInfo({
   return (
     <div className={css.card}>
       <div className={css.avatarWrapper}>
-        {avatar ? (
-          <img
-            className={css.avatar}
-            src={avatar}
-            alt=''
-            width={120}
-            height={120}
-          />
-        ) : (
-          <span className={css.avatar} aria-hidden='true' />
-        )}
-        {isOwn ? (
-          <>
-            <input
-              ref={fileInputRef}
-              type='file'
-              accept={IMAGE_UPLOAD_ACCEPT}
-              aria-label='Select avatar image'
-              hidden
-              disabled={isAvatarPending || !onAvatarChange}
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                if (file && !isAvatarPending) onAvatarChange?.(file);
-              }}
-            />
-            <button
-              type='button'
-              className={css.addAvatarButton}
-              aria-label={isAvatarPending ? 'Uploading avatar' : 'Add avatar'}
-              aria-busy={isAvatarPending}
-              disabled={isAvatarPending || !onAvatarChange}
-              onClick={() => fileInputRef.current?.click()}
-            >
+        {isOwn && onAvatarChange ? (
+          <ImageUpload
+            inputLabel='Select avatar image'
+            disabled={isAvatarPending}
+            busy={isAvatarPending}
+            onSelect={onAvatarChange}
+            onError={onAvatarError}
+            buttonClassName={css.addAvatarButton}
+            buttonLabel={
+              isAvatarPending
+                ? 'Uploading avatar'
+                : avatar
+                  ? 'Change avatar'
+                  : 'Add avatar'
+            }
+            buttonContent={
               <Icon name='plus' size={18} className={css.addAvatarIcon} />
-            </button>
-          </>
-        ) : null}
+            }
+          >
+            {(previewUrl) => (
+              <Avatar
+                src={(isAvatarPending && previewUrl) || avatar}
+                size='large'
+              />
+            )}
+          </ImageUpload>
+        ) : (
+          <Avatar src={avatar} size='large' />
+        )}
       </div>
 
       {isOwn && isAvatarPending && (

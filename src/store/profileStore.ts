@@ -114,8 +114,9 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
     try {
       const { avatar } = await updateAvatar(userId, file);
       // Do not apply an upload from a session that has ended or changed.
-      if (useAuthStore.getState().user !== authUser) return false;
-      useAuthStore.getState().setUser({ ...authUser, avatar });
+      const currentUser = useAuthStore.getState().user;
+      if (currentUser?.id !== authUser.id) return false;
+      useAuthStore.getState().setUser({ ...currentUser, avatar });
 
       if (requestId === lastRequestId) {
         set((state) =>

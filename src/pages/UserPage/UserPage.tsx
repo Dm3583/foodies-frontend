@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { useProfileStore } from '../../store/profileStore';
 import { getErrorMessage } from '../../services/getErrorMessage';
-import { getImageValidationError } from '../../services/fileUpload';
 import PathInfo from '../../components/PathInfo/PathInfo';
 import MainTitle from '../../components/MainTitle/MainTitle';
 import Subtitle from '../../components/Subtitle/Subtitle';
@@ -76,12 +75,6 @@ export default function UserPage() {
   const handleAvatarChange = async (file: File) => {
     if (!isOwn || isAvatarPending) return;
 
-    const validationError = getImageValidationError(file);
-    if (validationError) {
-      notify.error(validationError);
-      return;
-    }
-
     try {
       const isDone = await uploadAvatar(userId, file);
       if (isDone) notify.success('Avatar updated successfully.');
@@ -126,6 +119,7 @@ export default function UserPage() {
                 profile={profile}
                 isOwn={isOwn}
                 onAvatarChange={handleAvatarChange}
+                onAvatarError={notify.error}
                 isAvatarPending={isAvatarPending}
               />
 

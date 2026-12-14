@@ -1,0 +1,119 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: none;
+  color: var(--color-white);
+  background-color: var(--color-black);
+  --header-active-border: var(--color-gray);
+  --color-focus: var(--color-white);
+}
+
+.menu[open] {
+  animation: slideIn var(--transition);
+}
+
+.menu::backdrop {
+  background: var(--color-backdrop);
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  max-width: 327px;
+  margin-inline: auto;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navigation {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(72px, calc(31.77dvh - 62px), 196px);
+}
+
+.decorations {
+  position: relative;
+  width: 100%;
+  max-width: 327px;
+  height: 208px;
+  margin: 109px auto 0;
+  pointer-events: none;
+}
+
+.dishLarge {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 71.5px);
+  width: 222px;
+  height: 208px;
+  max-width: none;
+}
+
+.dishSmall {
+  position: absolute;
+  top: 92.5px;
+  left: calc(50% - 160.9px);
+  width: 89px;
+  height: 83px;
+  max-width: none;
+}
+
+@media (max-width: 374px) {
+  .dishLarge {
+    left: auto;
+    right: 0;
+    width: min(222px, 68%);
+    height: auto;
+  }
+
+  .dishSmall {
+    left: 0;
+    width: min(89px, 27%);
+    height: auto;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}

@@ -8,6 +8,7 @@ import Icon from '../Icon/Icon';
 import Loader from '../Loader/Loader';
 import { notify } from '../Notification/notify';
 import Pagination from '../Pagination/Pagination';
+import RecipeFilters from '../RecipeFilters/RecipeFilters';
 import RecipeList from '../RecipeList/RecipeList';
 import css from './Recipes.module.css';
 
@@ -140,8 +141,12 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
 
         <div className={css.layout}>
           <div className={css.filters}>
-            {/* FE-12: <RecipeFilters value={filters} onChange={(next) =>
-                setQuery({ categoryId, page: 1, filters: next })} /> */}
+            <RecipeFilters
+              value={filters}
+              onChange={(next) =>
+                setQuery({ categoryId, page: 1, filters: next })
+              }
+            />
           </div>
 
           <div className={css.results} ref={listRef}>

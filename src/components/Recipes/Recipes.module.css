@@ -32,15 +32,11 @@
   color: var(--color-text-secondary);
 }
 
-/* Filters (FE-12) above the list, on desktop — a column on the left */
+/* Filters above the list, on desktop — a column on the left */
 .layout {
   display: flex;
   flex-direction: column;
   gap: 32px;
-}
-
-.filters:empty {
-  display: none;
 }
 
 .results {
@@ -92,9 +88,5 @@
   .layout {
     display: grid;
     grid-template-columns: 330px minmax(0, 1fr);
-  }
-
-  .filters:empty {
-    display: block;
   }
 }

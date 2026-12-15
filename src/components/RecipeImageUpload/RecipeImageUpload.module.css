@@ -112,3 +112,33 @@
     height: 50px;
   }
 }
+
+/* OPT-01: Drag & Drop photo upload */
+
+.dropArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.dropArea .dropzone {
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.dragActive .dropzone {
+  border-color: var(--color-black);
+  background-color: var(--color-gray-light);
+}
+
+.dragActive .preview {
+  outline: 2px dashed var(--color-black);
+  outline-offset: 4px;
+}
+
+.dragActive .frame {
+  color: var(--color-black);
+}

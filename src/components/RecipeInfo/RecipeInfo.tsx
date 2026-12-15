@@ -1,4 +1,9 @@
+import { useEffect } from 'react';
 import type { RecipeDetails } from '../../types/recipe';
+import { useAuthStore } from '../../store/authStore';
+import { useFavoritesStore } from '../../store/favoritesStore';
+import { notify } from '../Notification/notify';
+import FavoriteButton from '../FavoriteButton/FavoriteButton';
 import RecipeIngredients from '../RecipeIngredients/RecipeIngredients';
 import RecipeMainInfo from '../RecipeMainInfo/RecipeMainInfo';
 import RecipePreparation from '../RecipePreparation/RecipePreparation';
@@ -10,6 +15,44 @@ interface RecipeInfoProps {
 
 // Desktop: photo on the left, all details on the right. Mobile/tablet: one column.
 export default function RecipeInfo({ recipe }: RecipeInfoProps) {
+  const recipeId = recipe.id;
+
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const userId = useAuthStore((state) => state.user?.id);
+
+  const isFavorite = useFavoritesStore(
+    (state) => state.statuses[recipeId] ?? false,
+  );
+  const isPending = useFavoritesStore(
+    (state) => state.pending[recipeId] ?? false,
+  );
+  const loadStatuses = useFavoritesStore((state) => state.loadStatuses);
+  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+
+  useEffect(() => {
+    if (!isLoggedIn || !userId) return;
+
+    void loadStatuses([recipeId]);
+  }, [isLoggedIn, userId, recipeId, loadStatuses]);
+
+  const handleFavoriteClick = async () => {
+    if (!isLoggedIn || !userId) return;
+
+    const success = await toggleFavorite(recipeId);
+
+    const auth = useAuthStore.getState();
+
+    if (auth.user?.id !== userId || !auth.isLoggedIn) return;
+
+    if (!success) {
+      const error = useFavoritesStore.getState().error;
+
+      if (error) {
+        notify.error(error);
+      }
+    }
+  };
+
   return (
     <div className={css.recipeInfo}>
       <RecipeMainInfo
@@ -20,9 +63,20 @@ export default function RecipeInfo({ recipe }: RecipeInfoProps) {
         category={recipe.category}
         owner={recipe.owner}
       />
+
       <RecipeIngredients ingredients={recipe.ingredients} />
-      {/* FE-27 passes the Add / Remove favorites button via favoriteButton */}
-      <RecipePreparation instructions={recipe.instructions} />
+
+      <RecipePreparation
+        instructions={recipe.instructions}
+        favoriteButton={
+          <FavoriteButton
+            variant='text'
+            isFavorite={isLoggedIn && isFavorite}
+            isLoading={isLoggedIn && isPending}
+            onClick={handleFavoriteClick}
+          />
+        }
+      />
     </div>
   );
 }

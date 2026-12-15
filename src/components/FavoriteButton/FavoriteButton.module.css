@@ -7,3 +7,7 @@
 .favoriteButton[aria-pressed='true']:hover:not(:disabled) {
   box-shadow: none;
 }
+
+button.textButton {
+  color: var(--color-dark);
+}

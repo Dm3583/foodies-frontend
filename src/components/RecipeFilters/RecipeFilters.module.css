@@ -1,0 +1,29 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .filters {
+    flex-direction: row;
+  }
+
+  .field {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1440px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .field {
+    flex: none;
+  }
+}

@@ -87,3 +87,10 @@ export async function fetchPopularRecipes(
 
   return data.data;
 }
+
+// GET /api/recipes/random: "What should I cook today?" (404 if nothing matches)
+export async function fetchRandomRecipe(): Promise<{ id: string }> {
+  const { data } = await apiClient.get<{ id: string }>('/recipes/random');
+
+  return data;
+}

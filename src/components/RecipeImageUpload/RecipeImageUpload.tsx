@@ -30,6 +30,9 @@ export default function RecipeImageUpload({
   return (
     <div className={clsx(css.root, className)}>
       <ImageUpload
+        enableDragAndDrop
+        dropzoneClassName={css.dropArea}
+        dragActiveClassName={css.dragActive}
         onSelect={handleSelect}
         onError={setFileError}
         inputLabel='Recipe photo'

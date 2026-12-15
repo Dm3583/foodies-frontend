@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { isCancel } from 'axios';
 import { useCategoriesStore } from '../../store/categoriesStore';
 import { fetchRecipes } from '../../services/recipesApi';
@@ -50,6 +51,16 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   });
   const [result, setResult] = useState<LoadResult | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+
+  // Opened from a recipe page (category tag): show the recipes block, not the hero
+  useEffect(() => {
+    const state = location.state as { scrollToRecipes?: boolean } | null;
+    if (state?.scrollToRecipes) {
+      sectionRef.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [location.state]);
 
   // Page and filters belong to the category: another category (also a
   // changed ?category= without remounting) starts from page 1 without filters
@@ -123,7 +134,11 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   }
 
   return (
-    <section className={css.recipes} aria-labelledby='recipes-title'>
+    <section
+      ref={sectionRef}
+      className={css.recipes}
+      aria-labelledby='recipes-title'
+    >
       <div className='container'>
         <button type='button' className={css.back} onClick={onBack}>
           <Icon name='arrow-left' size={16} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import SignInModal from '../SignInModal/SignInModal';
 import type { RecipeDetails } from '../../types/recipe';
@@ -51,7 +51,16 @@ export default function RecipeMainInfo({
         <h1 className={css.title}>{title}</h1>
 
         <ul className={css.tags}>
-          <li className={css.tag}>{category.name}</li>
+          <li>
+            <Link
+              to={`/?category=${category.id}`}
+              state={{ scrollToRecipes: true }}
+              className={`${css.tag} ${css.tagLink}`}
+              aria-label={`Show all ${category.name} recipes`}
+            >
+              {category.name}
+            </Link>
+          </li>
           {time > 0 && <li className={css.tag}>{time} min</li>}
         </ul>
 

@@ -136,3 +136,17 @@
     width: 551px;
   }
 }
+
+.tagLink {
+  display: inline-block;
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.tagLink:hover,
+.tagLink:focus-visible {
+  border-color: var(--color-black);
+  color: var(--color-black);
+}

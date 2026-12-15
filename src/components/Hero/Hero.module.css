@@ -230,3 +230,21 @@
     right: 60px;
   }
 }
+
+/* "Add recipe" + "What to cook?" side by side */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.actions .button {
+  margin-top: 0;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

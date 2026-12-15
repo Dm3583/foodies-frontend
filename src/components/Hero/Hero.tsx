@@ -11,6 +11,8 @@ import dishSmall2x from '../../assets/hero/hero-dish-small@2x.png';
 import line from '../../assets/hero/hero-line.svg';
 import lineEdge from '../../assets/hero/hero-line-edge.svg';
 import lineMobile from '../../assets/hero/hero-line-mobile.svg';
+import { fetchRandomRecipe } from '../../services/recipesApi';
+import { notify } from '../Notification/notify';
 import css from './Hero.module.css';
 
 interface HeroProps {
@@ -22,6 +24,20 @@ export default function Hero({ header }: HeroProps) {
   const navigate = useNavigate();
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const [isSignInOpen, setIsSignInOpen] = useState(false);
+
+  const [isPicking, setIsPicking] = useState(false);
+
+  // "What to cook today?": opens a random recipe from the whole catalog
+  const handleRandomRecipe = async () => {
+    setIsPicking(true);
+    try {
+      const { id } = await fetchRandomRecipe();
+      navigate(`/recipe/${id}`);
+    } catch {
+      notify.error('Could not pick a recipe. Please try again.');
+      setIsPicking(false);
+    }
+  };
 
   // Guests get the sign-in modal, logged-in users go to the add recipe page
   const handleAddRecipe = () => {
@@ -74,9 +90,23 @@ export default function Hero({ header }: HeroProps) {
           Amazing recipes for beginners in the world of cooking, enveloping you
           in the aromas and tastes of various cuisines.
         </p>
-        <button type='button' className={css.button} onClick={handleAddRecipe}>
-          Add recipe
-        </button>
+        <div className={css.actions}>
+          <button
+            type='button'
+            className={css.button}
+            onClick={handleAddRecipe}
+          >
+            Add recipe
+          </button>
+          <button
+            type='button'
+            className={css.button}
+            onClick={() => void handleRandomRecipe()}
+            disabled={isPicking}
+          >
+            {isPicking ? 'Picking…' : 'What to cook?'}
+          </button>
+        </div>
       </div>
 
       {/* Above the fold, so both images load with high priority */}

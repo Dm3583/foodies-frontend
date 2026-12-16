@@ -40,6 +40,7 @@ export default function HomePage() {
       ) : (
         <Hero header={<Header theme='dark' />} />
       )}
+
       {categoryParam ? (
         <Recipes
           categoryId={categoryParam === ALL_CATEGORIES ? null : categoryParam}

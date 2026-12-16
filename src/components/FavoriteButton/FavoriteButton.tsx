@@ -58,8 +58,9 @@ export default function FavoriteButton({
       ) : (
         <Button
           type='button'
-          variant='outline'
-          size='lg'
+          variant='outlineLight'
+          size='lgCompact'
+          className={css.textButton}
           aria-busy={isLoading}
           disabled={isDisabled}
           onClick={handleClick}

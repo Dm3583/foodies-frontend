@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { isCancel } from 'axios';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useCategoriesStore } from '../../store/categoriesStore';
@@ -52,11 +53,28 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   });
   const [result, setResult] = useState<LoadResult | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const [initialScrollDone, setInitialScrollDone] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+
+  // Opened from a recipe page (category tag): scroll to the recipes block.
+  // On that path the list itself must not auto-scroll too (avoid a double jump).
+  const openedFromRecipe = Boolean(
+    (location.state as { scrollToRecipes?: boolean } | null)?.scrollToRecipes,
+  );
+  const [initialScrollDone, setInitialScrollDone] = useState(openedFromRecipe);
 
   const markInitialScroll = useCallback(() => {
     setInitialScrollDone(true);
   }, []);
+
+  useEffect(() => {
+    if (openedFromRecipe) {
+      sectionRef.current?.scrollIntoView({
+        block: 'start',
+        behavior: 'smooth',
+      });
+    }
+  }, [openedFromRecipe]);
 
   if (query.categoryId !== categoryId) {
     setQuery({ categoryId, page: 1, filters: EMPTY_FILTERS });
@@ -131,7 +149,11 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   }
 
   return (
-    <section className={css.recipes} aria-label={title || 'Recipes'}>
+    <section
+      ref={sectionRef}
+      className={css.recipes}
+      aria-label={title || 'Recipes'}
+    >
       <div className='container'>
         <button type='button' className={css.back} onClick={onBack}>
           <Icon name='arrow-left' size={16} />

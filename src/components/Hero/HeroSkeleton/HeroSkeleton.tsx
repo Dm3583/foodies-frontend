@@ -28,7 +28,10 @@ export default function HeroSkeleton({ header }: HeroSkeletonProps) {
           <Skeleton containerClassName={clsx(css.bar, css.title2)} />
           <Skeleton containerClassName={clsx(css.bar, css.text1)} />
           <Skeleton containerClassName={clsx(css.bar, css.text2)} />
-          <Skeleton containerClassName={clsx(css.bar, css.button)} />
+          <div className={css['button-wrapper']}>
+            <Skeleton containerClassName={clsx(css.bar, css.button)} />
+            <Skeleton containerClassName={clsx(css.bar, css.button)} />
+          </div>
         </div>
 
         <Skeleton containerClassName={clsx(heroCss.dishLarge, css.dish)} />

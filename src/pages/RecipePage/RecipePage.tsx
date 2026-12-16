@@ -7,6 +7,8 @@ import PopularRecipes from '../../components/PopularRecipes/PopularRecipes';
 import RecipeInfo from '../../components/RecipeInfo/RecipeInfo';
 import NotFoundPage from '../NotFoundPage/NotFoundPage';
 import { fetchRecipeById } from '../../services/recipesApi';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { buildRecipeJsonLd } from './recipeJsonLd';
 import type { RecipeDetails } from '../../types/recipe';
 import css from './RecipePage.module.css';
 
@@ -38,6 +40,30 @@ export default function RecipePage() {
 
     return () => controller.abort();
   }, [recipeId]);
+
+  const current = result?.recipeId === recipeId ? result : null;
+  const recipe = current?.status === 'success' ? current.recipe : null;
+
+  usePageMeta(
+    recipe
+      ? {
+          title: recipe.title,
+          description:
+            recipe.description ||
+            `${recipe.title}: a ${recipe.area.name} ${recipe.category.name.toLowerCase()} recipe by ${recipe.owner.name} on Foodies.`,
+          image: recipe.thumb,
+          imageAlt: recipe.title,
+          type: 'article',
+          jsonLd: buildRecipeJsonLd(recipe),
+        }
+      : current
+        ? {
+            title:
+              current.status === 'not-found' ? 'Recipe not found' : 'Recipe',
+            noIndex: true,
+          }
+        : { title: 'Recipe' },
+  );
 
   // No result yet, or a result for the previous recipe: still loading
   if (!result || result.recipeId !== recipeId) return <Loader />;

@@ -4,12 +4,13 @@ import { Toaster } from 'react-hot-toast';
 import Layout from '../Layout/Layout';
 import Loader from '../Loader/Loader';
 import PrivateRoute from '../PrivateRoute/PrivateRoute';
+import UserPageSkeleton from '../../pages/UserPage/UserPageSkeleton/UserPageSkeleton';
+import AddRecipePageSkeleton from '../../pages/AddRecipePage/AddRecipePageSkeleton/AddRecipePageSkeleton';
+// HomePage is eager so the landing page renders its own skeletons on the
+// first paint — no lazy fallback frame, so the footer does not jump.
+import HomePage from '../../pages/HomePage/HomePage';
 
-// Routes are connected through lazy loading.
-const HomePage = lazy(() => import('../../pages/HomePage/HomePage'));
-const CategoryPage = lazy(
-  () => import('../../pages/CategoryPage/CategoryPage'),
-);
+// Other routes are connected through lazy loading.
 const RecipePage = lazy(() => import('../../pages/RecipePage/RecipePage'));
 const AddRecipePage = lazy(
   () => import('../../pages/AddRecipePage/AddRecipePage'),
@@ -26,22 +27,25 @@ export default function App() {
         <Routes>
           <Route path='/' element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path='category/:categoryName' element={<CategoryPage />} />
             <Route path='recipe/:recipeId' element={<RecipePage />} />
             <Route
               path='recipe/add'
               element={
-                <PrivateRoute>
-                  <AddRecipePage />
-                </PrivateRoute>
+                <Suspense fallback={<AddRecipePageSkeleton />}>
+                  <PrivateRoute fallback={<AddRecipePageSkeleton />}>
+                    <AddRecipePage />
+                  </PrivateRoute>
+                </Suspense>
               }
             />
             <Route
               path='user/:userId'
               element={
-                <PrivateRoute>
-                  <UserPage />
-                </PrivateRoute>
+                <Suspense fallback={<UserPageSkeleton />}>
+                  <PrivateRoute fallback={<UserPageSkeleton />}>
+                    <UserPage />
+                  </PrivateRoute>
+                </Suspense>
               }
             />
             <Route path='*' element={<NotFoundPage />} />

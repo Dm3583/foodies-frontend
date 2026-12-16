@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { isCancel } from 'axios';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useCategoriesStore } from '../../store/categoriesStore';
 import { fetchRecipes } from '../../services/recipesApi';
 import type { RecipeFiltersValue, RecipesResponse } from '../../types/recipe';
 import EmptyState from '../EmptyState/EmptyState';
 import Icon from '../Icon/Icon';
-import Loader from '../Loader/Loader';
 import { notify } from '../Notification/notify';
 import Pagination from '../Pagination/Pagination';
 import RecipeFilters from '../RecipeFilters/RecipeFilters';
 import RecipeList from '../RecipeList/RecipeList';
+import RecipesSkeleton from './RecipesSkeleton/RecipesSkeleton';
+import { MEDIA } from '../../constants/breakpoints';
 import css from './Recipes.module.css';
 
 interface RecipesProps {
@@ -34,7 +36,7 @@ const LOAD_ERROR = 'Failed to load recipes. Please try again later.';
 // Cards per page as in the design: 12 from tablet, 8 on mobile.
 // Taken once when the list opens.
 const getPageLimit = () =>
-  window.matchMedia('(min-width: 768px)').matches ? 12 : 8;
+  window.matchMedia(MEDIA.TABLET_UP).matches ? 12 : 8;
 
 export default function Recipes({ categoryId, onBack }: RecipesProps) {
   const categoryName = useCategoriesStore(
@@ -50,9 +52,12 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   });
   const [result, setResult] = useState<LoadResult | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const [initialScrollDone, setInitialScrollDone] = useState(false);
 
-  // Page and filters belong to the category: another category (also a
-  // changed ?category= without remounting) starts from page 1 without filters
+  const markInitialScroll = useCallback(() => {
+    setInitialScrollDone(true);
+  }, []);
+
   if (query.categoryId !== categoryId) {
     setQuery({ categoryId, page: 1, filters: EMPTY_FILTERS });
   }
@@ -89,8 +94,7 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
 
   const handlePageChange = (nextPage: number) => {
     setQuery({ categoryId, page: nextPage, filters });
-    // Instant: the list is replaced by the loader, a smooth scroll would miss
-    listRef.current?.scrollIntoView({ block: 'start' });
+    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
 
   const title = categoryId === null ? 'All categories' : (categoryName ?? '');
@@ -100,7 +104,7 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
 
   let content;
   if (isLoading) {
-    content = <Loader className={css.loader} />;
+    content = <RecipesSkeleton />;
   } else if (result.status === 'error') {
     content = <p className={css.error}>{LOAD_ERROR}</p>;
   } else if (result.data.data.length === 0) {
@@ -110,7 +114,11 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   } else {
     content = (
       <>
-        <RecipeList recipes={result.data.data} />
+        <RecipeList
+          recipes={result.data.data}
+          autoScroll={!initialScrollDone}
+          onAutoScroll={markInitialScroll}
+        />
         <div className={css.pagination}>
           <Pagination
             page={page}
@@ -123,21 +131,28 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
   }
 
   return (
-    <section className={css.recipes} aria-labelledby='recipes-title'>
+    <section className={css.recipes} aria-label={title || 'Recipes'}>
       <div className='container'>
         <button type='button' className={css.back} onClick={onBack}>
           <Icon name='arrow-left' size={16} />
           Back
         </button>
 
-        <h2 id='recipes-title' className={`text-h2 ${css.title}`}>
-          {title}
-        </h2>
-        <p className={`text-body ${css.text}`}>
-          Go on a taste journey, where every sip is a sophisticated creative
-          chord, and every dessert is an expression of the most refined
-          gastronomic desires.
-        </p>
+        {isLoading ? (
+          <SkeletonTheme baseColor='#e8e8e8' highlightColor='#f4f4f4'>
+            <Skeleton containerClassName={css.titleSkeleton} />
+            <Skeleton count={2} containerClassName={css.textSkeleton} />
+          </SkeletonTheme>
+        ) : (
+          <>
+            <h2 className={`text-h2 ${css.title}`}>{title}</h2>
+            <p className={`text-body ${css.text}`}>
+              Go on a taste journey, where every sip is a sophisticated creative
+              chord, and every dessert is an expression of the most refined
+              gastronomic desires.
+            </p>
+          </>
+        )}
 
         <div className={css.layout}>
           <div className={css.filters}>

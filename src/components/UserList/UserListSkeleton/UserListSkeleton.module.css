@@ -1,0 +1,77 @@
+.avatar {
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.avatar :global(.react-loading-skeleton) {
+  width: 60px;
+  height: 60px;
+}
+
+.name {
+  display: block;
+  width: 120px;
+}
+
+.name :global(.react-loading-skeleton) {
+  height: var(--lh-h4);
+  border-radius: var(--radius-pill);
+}
+
+.count {
+  display: block;
+  width: 90px;
+}
+
+.count :global(.react-loading-skeleton) {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+.button {
+  display: block;
+  width: 90px;
+}
+
+.button :global(.react-loading-skeleton) {
+  height: 36px;
+  border-radius: var(--radius-pill);
+}
+
+/* Recipe thumbnails row (tablet and up, matches UserCard .recipes) */
+.thumb {
+  line-height: 1;
+}
+
+.thumb :global(.react-loading-skeleton) {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-card);
+}
+
+.link {
+  flex-shrink: 0;
+  margin-left: auto;
+  line-height: 1;
+}
+
+.link :global(.react-loading-skeleton) {
+  width: 36px;
+  height: 36px;
+}
+
+@media (min-width: 768px) {
+  .avatar :global(.react-loading-skeleton) {
+    width: 85px;
+    height: 85px;
+  }
+
+  .button :global(.react-loading-skeleton) {
+    height: 44px;
+  }
+
+  .link :global(.react-loading-skeleton) {
+    width: 42px;
+    height: 42px;
+  }
+}

@@ -32,6 +32,28 @@
   color: var(--color-dark);
 }
 
+/* Loading placeholder: mirrors the sidebar (card + full-width button) */
+.sidebarSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.buttonSkeleton {
+  display: block;
+}
+
+.buttonSkeleton :global(.react-loading-skeleton) {
+  height: 48px;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .buttonSkeleton :global(.react-loading-skeleton) {
+    height: 56px;
+  }
+}
+
 .tabs {
   min-width: 0;
 }

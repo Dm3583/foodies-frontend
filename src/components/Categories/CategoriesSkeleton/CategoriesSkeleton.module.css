@@ -1,0 +1,104 @@
+/*
+  Uses react-loading-skeleton. Container classes set width/spacing on the
+  wrapper; the inner `.react-loading-skeleton` (targeted with :global for a
+  guaranteed override) carries height and radius. Heading/description widths
+  and margins mirror Categories.module.css; card heights mirror CategoryList.
+*/
+
+/* Heading — matches .title spacing and the h2 line-height */
+.title {
+  display: block;
+  width: min(60%, 200px);
+  margin-bottom: 16px;
+}
+
+.title :global(.react-loading-skeleton) {
+  height: var(--lh-h2);
+  border-radius: var(--radius-pill);
+}
+
+/* Description — two lines capped at the real .text max-width */
+.text {
+  display: block;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.text :global(.react-loading-skeleton) {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+/* Card grid */
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.item {
+  height: 250px;
+  display: none;
+}
+
+.item:nth-child(-n + 2) {
+  display: block;
+}
+
+.card {
+  display: block;
+  height: 100%;
+}
+
+.card :global(.react-loading-skeleton) {
+  height: 100%;
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 768px) {
+  .title {
+    width: min(50%, 240px);
+    margin-bottom: 20px;
+  }
+
+  .text {
+    margin-bottom: 40px;
+  }
+
+  .text :global(.react-loading-skeleton) {
+    height: 16px;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item {
+    height: 369px;
+  }
+
+  .item:nth-child(-n + 4) {
+    display: block;
+  }
+}
+
+@media (min-width: 1440px) {
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  /* Bases rounded down a touch; flex-grow absorbs the remainder */
+  .item {
+    flex: 1 1 calc((100% - 40px) * 0.262);
+  }
+
+  .item:nth-child(3),
+  .item:nth-child(4) {
+    flex-basis: calc((100% - 40px) * 0.475);
+  }
+
+  .item:nth-child(-n + 6) {
+    display: block;
+  }
+}

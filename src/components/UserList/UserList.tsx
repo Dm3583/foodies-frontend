@@ -9,8 +9,8 @@ import type {
   UserListType,
 } from '../../types/profile';
 import UserCard from '../UserCard/UserCard';
+import UserListSkeleton from './UserListSkeleton/UserListSkeleton';
 import Pagination from '../Pagination/Pagination';
-import Loader from '../Loader/Loader';
 import EmptyState from '../EmptyState/EmptyState';
 import Button from '../Button/Button';
 import { notify } from '../Notification/notify';
@@ -150,7 +150,7 @@ function UserListContent({
   };
 
   if (isLoading) {
-    return <Loader label='Loading users' />;
+    return <UserListSkeleton />;
   }
 
   if (error) {

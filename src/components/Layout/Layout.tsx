@@ -17,6 +17,8 @@ export default function Layout() {
 
       <main className={css.main}>
         {isHome ? (
+          // HomePage is eager, so this Suspense does not fall back for home;
+          // HomePage renders its own skeletons immediately.
           <Suspense fallback={<Loader />}>
             <Outlet />
           </Suspense>

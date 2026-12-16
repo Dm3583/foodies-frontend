@@ -4,8 +4,8 @@ import { fetchUserRecipes, deleteRecipe } from '../../services/recipesApi';
 import { getErrorMessage } from '../../services/getErrorMessage';
 import type { UserRecipesResponse } from '../../types/recipe';
 import RecipePreview from '../RecipePreview/RecipePreview';
+import RecipePreviewSkeleton from '../RecipePreview/RecipePreviewSkeleton/RecipePreviewSkeleton';
 import Pagination from '../Pagination/Pagination';
-import Loader from '../Loader/Loader';
 import EmptyState from '../EmptyState/EmptyState';
 import Button from '../Button/Button';
 import { notify } from '../Notification/notify';
@@ -113,7 +113,7 @@ function UserRecipesContent({
   };
 
   if (isLoading) {
-    return <Loader label='Loading recipes' />;
+    return <RecipePreviewSkeleton />;
   }
 
   if (error) {

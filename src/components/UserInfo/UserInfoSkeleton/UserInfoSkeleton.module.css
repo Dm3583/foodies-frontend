@@ -1,0 +1,39 @@
+.avatar {
+  line-height: 1;
+}
+
+.avatar :global(.react-loading-skeleton) {
+  width: 80px;
+  height: 80px;
+}
+
+.name {
+  display: block;
+  width: 140px;
+}
+
+.name :global(.react-loading-skeleton) {
+  height: 20px;
+  border-radius: var(--radius-pill);
+}
+
+.row {
+  display: block;
+  width: 100%;
+}
+
+.row :global(.react-loading-skeleton) {
+  height: 16px;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .avatar :global(.react-loading-skeleton) {
+    width: 120px;
+    height: 120px;
+  }
+
+  .name {
+    width: 160px;
+  }
+}

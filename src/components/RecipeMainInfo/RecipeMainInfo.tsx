@@ -42,6 +42,7 @@ export default function RecipeMainInfo({
           alt={title}
           width={551}
           height={400}
+          fetchPriority='high'
         />
       ) : (
         <div className={css.image} aria-hidden='true' />
@@ -79,6 +80,7 @@ export default function RecipeMainInfo({
                 alt=''
                 width={50}
                 height={50}
+                loading='lazy'
               />
             ) : (
               owner.name.charAt(0)

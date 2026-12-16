@@ -26,6 +26,7 @@ export default function Avatar({
       className={clsx(css.avatar, css[size], className)}
       src={imageSrc}
       alt={alt}
+      loading='lazy'
       decoding='async'
       onError={() => setFailedSrc(src ?? null)}
     />

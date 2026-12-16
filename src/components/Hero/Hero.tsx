@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import clsx from 'clsx';
+import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import ResponsiveImage from '../ResponsiveImage/ResponsiveImage';
@@ -32,7 +33,14 @@ export default function Hero({ header }: HeroProps) {
     setIsPicking(true);
     try {
       const { id } = await fetchRandomRecipe();
-      navigate(`/recipe/${id}`);
+      const openRecipe = () => navigate(`/recipe/${id}`);
+      // BrowserRouter ignores { viewTransition }, so the View Transitions API
+      // is called directly. Browsers without it just switch the page.
+      if ('startViewTransition' in document) {
+        document.startViewTransition(() => flushSync(openRecipe));
+      } else {
+        openRecipe();
+      }
     } catch {
       notify.error('Could not pick a recipe. Please try again.');
       setIsPicking(false);
@@ -103,8 +111,9 @@ export default function Hero({ header }: HeroProps) {
             className={css.button}
             onClick={() => void handleRandomRecipe()}
             disabled={isPicking}
+            aria-busy={isPicking}
           >
-            {isPicking ? 'Picking…' : 'What to cook?'}
+            What to cook?
           </button>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Hero from '../../components/Hero/Hero';
 import HeroSkeleton from '../../components/Hero/HeroSkeleton/HeroSkeleton';
 import Recipes from '../../components/Recipes/Recipes';
 import Testimonials from '../../components/Testimonials/Testimonials';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 // ?category=<id> shows recipes of that category, ?category=all shows all
 // recipes, no param shows the categories block. Hero always stays.
@@ -28,6 +29,25 @@ export default function HomePage() {
   const handleSelectCategory = (categoryId: string | null) => {
     setSearchParams({ [CATEGORY_PARAM]: categoryId ?? ALL_CATEGORIES });
   };
+
+  const isAllCategories = categoryParam === ALL_CATEGORIES;
+  const categoryName = categories.find(({ id }) => id === categoryParam)?.name;
+  const listTitle = isAllCategories
+    ? 'All recipes'
+    : categoryName
+      ? `${categoryName} recipes`
+      : 'Recipes';
+  usePageMeta(
+    categoryParam
+      ? {
+          title: listTitle,
+          description: isAllCategories
+            ? 'Browse all recipes on Foodies and filter them by ingredient and cuisine. Find your next favorite dish and share your own.'
+            : `Browse ${categoryName ?? 'delicious'} recipes on Foodies, filter them by ingredient and cuisine, and find your next favorite dish.`,
+          path: `/?${CATEGORY_PARAM}=${encodeURIComponent(categoryParam)}`,
+        }
+      : {},
+  );
 
   const handleBack = () => {
     setSearchParams({});

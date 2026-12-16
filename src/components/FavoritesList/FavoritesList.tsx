@@ -6,8 +6,8 @@ import { useFavoritesStore } from '../../store/favoritesStore';
 import { useAuthStore } from '../../store/authStore';
 import type { FavoritesListResponse } from '../../types/favorite';
 import RecipePreview from '../RecipePreview/RecipePreview';
+import RecipePreviewSkeleton from '../RecipePreview/RecipePreviewSkeleton/RecipePreviewSkeleton';
 import Pagination from '../Pagination/Pagination';
-import Loader from '../Loader/Loader';
 import EmptyState from '../EmptyState/EmptyState';
 import Button from '../Button/Button';
 import { notify } from '../Notification/notify';
@@ -150,7 +150,7 @@ function FavoritesListContent({ onFavoriteRemoved }: FavoritesListProps) {
   };
 
   if (isLoading) {
-    return <Loader label='Loading favorites' />;
+    return <RecipePreviewSkeleton />;
   }
 
   if (error) {

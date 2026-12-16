@@ -32,6 +32,30 @@
   color: var(--color-text-secondary);
 }
 
+/* Skeletons for the title and description while recipes load.
+   Mirror .title / .text spacing; height/radius on the inner element. */
+.titleSkeleton {
+  display: block;
+  width: min(60%, 200px);
+  margin-bottom: 16px;
+}
+
+.titleSkeleton :global(.react-loading-skeleton) {
+  height: var(--lh-h2);
+  border-radius: var(--radius-pill);
+}
+
+.textSkeleton {
+  display: block;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.textSkeleton :global(.react-loading-skeleton) {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
 /* Filters above the list, on desktop — a column on the left */
 .layout {
   display: flex;
@@ -42,10 +66,6 @@
 .results {
   min-width: 0;
   scroll-margin-top: 20px;
-}
-
-.loader {
-  padding-block: 40px;
 }
 
 .error {
@@ -69,6 +89,19 @@
 
   .text {
     margin-bottom: 40px;
+  }
+
+  .titleSkeleton {
+    width: min(50%, 240px);
+    margin-bottom: 20px;
+  }
+
+  .textSkeleton {
+    margin-bottom: 40px;
+  }
+
+  .textSkeleton :global(.react-loading-skeleton) {
+    height: 16px;
   }
 
   .layout {

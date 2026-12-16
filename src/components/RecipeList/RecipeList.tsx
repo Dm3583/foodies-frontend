@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import RecipeCard from '../RecipeCard/RecipeCard';
 import { notify } from '../Notification/notify';
 import { useAuthStore } from '../../store/authStore';
@@ -8,16 +8,32 @@ import css from './RecipeList.module.css';
 
 interface RecipeListProps {
   recipes: RecipeCardData[];
+  autoScroll?: boolean;
+  onAutoScroll?: () => void;
 }
 
-export default function RecipeList({ recipes }: RecipeListProps) {
+export default function RecipeList({
+  recipes,
+  autoScroll,
+  onAutoScroll,
+}: RecipeListProps) {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const userId = useAuthStore((state) => state.user?.id);
+  const recipeListRef = useRef<HTMLUListElement>(null);
 
   const statuses = useFavoritesStore((state) => state.statuses);
   const pending = useFavoritesStore((state) => state.pending);
   const loadStatuses = useFavoritesStore((state) => state.loadStatuses);
   const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+
+  useEffect(() => {
+    if (!autoScroll) return;
+    recipeListRef.current?.scrollIntoView({
+      block: 'start',
+      behavior: 'smooth',
+    });
+    onAutoScroll?.();
+  }, [autoScroll, onAutoScroll]);
 
   useEffect(() => {
     if (!isLoggedIn || !userId || recipes.length === 0) return;
@@ -44,7 +60,7 @@ export default function RecipeList({ recipes }: RecipeListProps) {
   };
 
   return (
-    <ul className={css.recipeList}>
+    <ul id='recipeList' className={css.recipeList} ref={recipeListRef}>
       {recipes.map((recipe) => (
         <li key={recipe.id}>
           <RecipeCard

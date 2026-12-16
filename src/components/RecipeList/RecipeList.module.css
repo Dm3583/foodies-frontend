@@ -2,17 +2,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 32px;
+  scroll-margin-top: 350px;
 }
 
 @media (min-width: 768px) {
   .recipeList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px 20px;
+    scroll-margin-top: 290px;
   }
 }
 
 @media (min-width: 1440px) {
   .recipeList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    scroll-margin-top: 190px;
   }
 }

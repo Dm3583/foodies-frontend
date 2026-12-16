@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useAuthStore } from '../../store/authStore';
 import { useProfileStore } from '../../store/profileStore';
 import { getErrorMessage } from '../../services/getErrorMessage';
@@ -7,8 +8,8 @@ import PathInfo from '../../components/PathInfo/PathInfo';
 import MainTitle from '../../components/MainTitle/MainTitle';
 import Subtitle from '../../components/Subtitle/Subtitle';
 import UserInfo from '../../components/UserInfo/UserInfo';
+import UserInfoSkeleton from '../../components/UserInfo/UserInfoSkeleton/UserInfoSkeleton';
 import Button from '../../components/Button/Button';
-import Loader from '../../components/Loader/Loader';
 import LogOutModal from '../../components/LogOutModal/LogOutModal';
 import ProfileTabs from '../../components/ProfileTabs/ProfileTabs';
 import UserRecipes from '../../components/UserRecipes/UserRecipes';
@@ -87,7 +88,6 @@ export default function UserPage() {
 
   const handleLogOut = async () => {
     setIsLogOutOpen(false);
-    // PrivateRoute sends the guest to the home page.
     await logout();
   };
 
@@ -106,7 +106,15 @@ export default function UserPage() {
 
       <div className={css.content}>
         <div className={css.sidebar}>
-          {(isLoading || (!profile && !error)) && <Loader />}
+          {(isLoading || (!profile && !error)) && (
+            <div className={css.sidebarSkeleton} role='status'>
+              <span className='visually-hidden'>Loading profile</span>
+              <SkeletonTheme baseColor='#e8e8e8' highlightColor='#f4f4f4'>
+                <UserInfoSkeleton isOwn={isOwn} />
+                <Skeleton containerClassName={css.buttonSkeleton} />
+              </SkeletonTheme>
+            </div>
+          )}
           {error && (
             <p className={css.error} role='alert'>
               {error}

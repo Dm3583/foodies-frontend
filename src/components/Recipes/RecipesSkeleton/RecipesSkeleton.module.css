@@ -1,0 +1,118 @@
+/* Grid mirrors RecipeList: 1 / 2 / 3 columns. */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+/* Card mirrors RecipeCard layout. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.image {
+  display: block;
+}
+
+.image :global(.react-loading-skeleton) {
+  height: 230px;
+  border-radius: 20px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  display: block;
+  width: 70%;
+}
+
+.title :global(.react-loading-skeleton) {
+  height: 24px;
+  border-radius: var(--radius-pill);
+}
+
+.text :global(.react-loading-skeleton) {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.avatar :global(.react-loading-skeleton) {
+  width: 32px;
+  height: 32px;
+}
+
+.name {
+  display: block;
+  width: 90px;
+}
+
+.name :global(.react-loading-skeleton) {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.action {
+  display: block;
+  line-height: 1;
+}
+
+.action :global(.react-loading-skeleton) {
+  width: 36px;
+  height: 36px;
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .image :global(.react-loading-skeleton) {
+    height: 275px;
+    border-radius: var(--radius-pill);
+  }
+
+  .action :global(.react-loading-skeleton) {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

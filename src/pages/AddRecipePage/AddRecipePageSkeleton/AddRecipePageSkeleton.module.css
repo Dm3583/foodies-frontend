@@ -1,0 +1,174 @@
+/*
+  Every skeleton container is display:block so react-loading-skeleton's
+  wrapper span does not collapse to inline width. Heights/structure mirror
+  the empty AddRecipeForm (labels above pill controls, underline textareas,
+  cooking-time group, ingredients section).
+*/
+
+/* Photo upload area (RecipeImageUpload: 318 / 400, pill, full width) */
+.photo {
+  display: block;
+  width: 100%;
+}
+
+.photo :global(.react-loading-skeleton) {
+  height: 318px;
+  border-radius: var(--radius-pill);
+}
+
+/* Recipe name — borderless h3 input */
+.recipeName {
+  display: block;
+  width: 70%;
+}
+
+.recipeName :global(.react-loading-skeleton) {
+  height: var(--lh-h3);
+  border-radius: var(--radius-pill);
+}
+
+/* Underline textarea (one line when empty) */
+.textarea {
+  display: block;
+  width: 100%;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-gray);
+}
+
+.textarea :global(.react-loading-skeleton) {
+  width: 60%;
+  height: var(--lh-body);
+  border-radius: var(--radius-pill);
+}
+
+/* Field label (h4) above a control */
+.label {
+  display: block;
+  width: 110px;
+  margin-bottom: 8px;
+}
+
+.label :global(.react-loading-skeleton) {
+  height: var(--lh-h4);
+  border-radius: var(--radius-pill);
+}
+
+/* Pill control (select / input) */
+.control {
+  display: block;
+  width: 100%;
+}
+
+.control :global(.react-loading-skeleton) {
+  height: 48px;
+  border-radius: var(--radius-pill);
+}
+
+/* Cooking time group */
+.time {
+  display: block;
+}
+
+.timeControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBtn {
+  display: block;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.iconBtn :global(.react-loading-skeleton) {
+  width: 48px;
+  height: 48px;
+}
+
+.timeValue {
+  display: block;
+  width: 60px;
+}
+
+.timeValue :global(.react-loading-skeleton) {
+  height: var(--lh-body);
+  border-radius: var(--radius-pill);
+}
+
+/* Ingredients section */
+.ingredients {
+  display: flex;
+  flex-direction: column;
+}
+
+.ingredientsTitle {
+  display: block;
+  width: 140px;
+  margin-bottom: 8px;
+}
+
+.ingredientsTitle :global(.react-loading-skeleton) {
+  height: var(--lh-h4);
+  border-radius: var(--radius-pill);
+}
+
+.ingredientsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ingredientField {
+  min-width: 0;
+}
+
+.addButton {
+  display: block;
+  width: 200px;
+  align-self: flex-start;
+  margin-top: 24px;
+}
+
+.addButton :global(.react-loading-skeleton) {
+  height: 48px;
+  border-radius: var(--radius-pill);
+}
+
+/* Publish button */
+.publish {
+  display: block;
+  width: 150px;
+}
+
+.publish :global(.react-loading-skeleton) {
+  height: 48px;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .photo :global(.react-loading-skeleton) {
+    height: 400px;
+  }
+
+  .control :global(.react-loading-skeleton) {
+    height: 56px;
+  }
+
+  .timeControls {
+    gap: 16px;
+  }
+
+  .ingredientsRow {
+    flex-direction: row;
+  }
+
+  .ingredientField {
+    flex: 1;
+  }
+
+  .addButton :global(.react-loading-skeleton),
+  .publish :global(.react-loading-skeleton) {
+    height: 56px;
+  }
+}

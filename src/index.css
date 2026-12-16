@@ -181,3 +181,25 @@ button:disabled {
   letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
 }
+
+/* Soft cross-fade for navigations that opt in with { viewTransition: true }
+   ("What to cook?" → recipe page). Without browser support the page just switches */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Touch devices: no square blue tap highlight; buttons and links have their own
+   hover / active states. Keyboard focus outlines are not affected */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}

@@ -17,6 +17,7 @@ import FavoritesList from '../../components/FavoritesList/FavoritesList';
 import FollowersList from '../../components/FollowersList/FollowersList';
 import FollowingList from '../../components/FollowingList/FollowingList';
 import { notify } from '../../components/Notification/notify';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import css from './UserPage.module.css';
 
 const DEFAULT_TAB = 'recipes';
@@ -46,6 +47,11 @@ export default function UserPage() {
   const activeTab = tabState.userId === userId ? tabState.tab : DEFAULT_TAB;
   // Do not show the previous profile while the new one is loading.
   const profile = storedProfile?.id === userId ? storedProfile : null;
+
+  usePageMeta({
+    title: isOwn ? 'My profile' : profile ? profile.name : 'Profile',
+    noIndex: true,
+  });
 
   useEffect(() => {
     void fetchProfile(userId, isOwn);

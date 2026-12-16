@@ -47,6 +47,32 @@
   content: '';
 }
 
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 8px;
+  vertical-align: top;
+  background-color: var(--color-gray-light);
+
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-dark);
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.active .count {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
 .tab:focus-visible {
   outline-offset: -2px;
 }

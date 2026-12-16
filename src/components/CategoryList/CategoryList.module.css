@@ -1,8 +1,11 @@
 /*
+  As in the design, only the first categories are shown, the rest are
+  reachable through "All categories":
   Mobile: one column, the first 8 categories + "All categories".
-  Tablet: two columns, the 3rd and 8th cards span both columns.
-  Desktop: rows of 3 cards (small 325 / wide 590 of 1280),
-  wide cards are the 3rd, 4th, 8th and 10th.
+  Tablet: two columns, the first 11 + "All categories",
+  the 3rd and 8th cards span both columns.
+  Desktop: the first 11 + "All categories" in rows of 3 cards
+  (small 325 / wide 590 of 1280), wide cards are the 3rd, 4th, 8th and 10th.
 */
 .list {
   display: grid;
@@ -55,6 +58,10 @@
 
   .item:nth-child(n + 9):not(.allItem) {
     display: block;
+  }
+
+  .item:nth-child(n + 12):not(.allItem) {
+    display: none;
   }
 
   .item:nth-child(3),

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import SignInModal from '../SignInModal/SignInModal';
+import AuthModals from '../AuthModals/AuthModals';
 import type { RecipeDetails } from '../../types/recipe';
 import css from './RecipeMainInfo.module.css';
 
@@ -95,7 +95,7 @@ export default function RecipeMainInfo({
         </button>
       </div>
 
-      {isSignInOpen && <SignInModal onClose={() => setIsSignInOpen(false)} />}
+      {isSignInOpen && <AuthModals onClose={() => setIsSignInOpen(false)} />}
     </>
   );
 }

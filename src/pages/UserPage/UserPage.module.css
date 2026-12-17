@@ -56,6 +56,7 @@
 
 .tabs {
   min-width: 0;
+  --tabs-bleed: var(--container-padding);
 }
 
 @media (min-width: 768px) {
@@ -92,5 +93,6 @@
 
   .tabs {
     flex: 1;
+    --tabs-bleed: 0px;
   }
 }

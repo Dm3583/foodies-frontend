@@ -1,10 +1,10 @@
 .tabsList {
   display: flex;
   gap: 30px;
-  width: 100%;
   min-width: 0;
+  margin-inline: calc(-1 * var(--tabs-bleed, 0px));
+  padding-inline: var(--tabs-bleed, 0px);
   overflow-x: auto;
-  border-bottom: 1px solid var(--color-gray-light);
   scrollbar-width: none;
 }
 

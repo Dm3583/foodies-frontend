@@ -158,6 +158,12 @@ export default function UserPage() {
           <div className={css.tabs}>
             <ProfileTabs
               isOwnProfile={isOwn}
+              counts={{
+                recipes: profile.recipesCount,
+                favorites: profile.favoritesCount,
+                followers: profile.followersCount,
+                following: profile.followingCount,
+              }}
               activeTab={activeTab}
               onTabChange={handleTabChange}
             />

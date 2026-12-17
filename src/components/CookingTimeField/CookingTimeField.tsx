@@ -31,7 +31,7 @@ export default function CookingTimeField({
       <div className={css.controls}>
         <IconButton
           icon='minus'
-          aria-label={`Decrease cooking time by ${TIME_STEP} minutes`}
+          aria-label={`Decrease cooking time by ${TIME_STEP} minute${TIME_STEP === 1 ? '' : 's'}`}
           disabled={value <= TIME_MIN}
           onClick={() => onChange(Math.max(TIME_MIN, value - TIME_STEP))}
         />
@@ -40,7 +40,7 @@ export default function CookingTimeField({
         </span>
         <IconButton
           icon='plus'
-          aria-label={`Increase cooking time by ${TIME_STEP} minutes`}
+          aria-label={`Increase cooking time by ${TIME_STEP} minute${TIME_STEP === 1 ? '' : 's'}`}
           disabled={value >= TIME_MAX}
           onClick={() => onChange(Math.min(TIME_MAX, value + TIME_STEP))}
         />

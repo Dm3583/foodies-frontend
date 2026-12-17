@@ -90,6 +90,7 @@ export default function IngredientsField({
         <SelectField
           className={css.select}
           label='Ingredient'
+          searchable
           options={selectOptions}
           value={ingredientId}
           onChange={(id) => {

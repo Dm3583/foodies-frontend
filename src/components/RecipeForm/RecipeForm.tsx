@@ -186,6 +186,7 @@ export default function RecipeForm({ recipe }: RecipeFormProps) {
                   <SelectField
                     label='Category'
                     showLabel
+                    searchable
                     options={categoryOptions}
                     value={values.category}
                     onChange={(id) => void setFieldValue('category', id)}
@@ -207,6 +208,7 @@ export default function RecipeForm({ recipe }: RecipeFormProps) {
                 <SelectField
                   label='Area'
                   showLabel
+                  searchable
                   options={areaOptions}
                   value={values.area}
                   onChange={(id) => void setFieldValue('area', id)}

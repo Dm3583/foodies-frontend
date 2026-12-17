@@ -50,6 +50,7 @@ export default function RecipeFilters({ value, onChange }: RecipeFiltersProps) {
     <div className={css.filters}>
       <SelectField
         label='Filter by ingredient'
+        searchable
         options={ingredientOptions}
         value={value.ingredient ?? ALL}
         onChange={(id) => change('ingredient', id)}
@@ -58,6 +59,7 @@ export default function RecipeFilters({ value, onChange }: RecipeFiltersProps) {
       />
       <SelectField
         label='Filter by area'
+        searchable
         options={areaOptions}
         value={value.area ?? ALL}
         onChange={(id) => change('area', id)}

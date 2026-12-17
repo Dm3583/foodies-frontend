@@ -55,12 +55,19 @@ export default function SelectField({
 
   const selected = options.find((option) => option.value === value);
 
-  // Client-side filter over the already loaded list (no backend request)
-  const filtered = searchable
-    ? options.filter((option) =>
-        option.label.toLowerCase().includes(query.trim().toLowerCase()),
-      )
-    : options;
+  // Client-side filter over the already loaded list (no backend request):
+  // narrowing prefix search — the query must start a word (or the whole label)
+  const q = query.trim().toLowerCase();
+  const filtered =
+    searchable && q
+      ? options.filter((option) => {
+          const label = option.label.toLowerCase();
+          return (
+            label.startsWith(q) ||
+            label.split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(q))
+          );
+        })
+      : options;
 
   const open = () => {
     setQuery('');

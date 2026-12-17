@@ -35,6 +35,7 @@ export default function UserCard({
             width={85}
             height={85}
             loading='lazy'
+            decoding='async'
           />
         ) : (
           <span className={css.avatar} aria-hidden='true' />
@@ -70,6 +71,7 @@ export default function UserCard({
                 width={100}
                 height={100}
                 loading='lazy'
+                decoding='async'
               />
             </li>
           ))}

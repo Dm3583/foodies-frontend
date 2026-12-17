@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import ResponsiveImage from '../ResponsiveImage/ResponsiveImage';
-import SignInModal from '../SignInModal/SignInModal';
+import AuthModals from '../AuthModals/AuthModals';
 import dishLarge from '../../assets/hero/hero-dish-large.png';
 import dishLarge2x from '../../assets/hero/hero-dish-large@2x.png';
 import dishSmall from '../../assets/hero/hero-dish-small.png';
@@ -136,7 +136,7 @@ export default function Hero({ header }: HeroProps) {
         priority
       />
 
-      {isSignInOpen && <SignInModal onClose={() => setIsSignInOpen(false)} />}
+      {isSignInOpen && <AuthModals onClose={() => setIsSignInOpen(false)} />}
     </section>
   );
 }

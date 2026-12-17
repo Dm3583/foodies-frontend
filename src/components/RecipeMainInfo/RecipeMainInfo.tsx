@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import SignInModal from '../SignInModal/SignInModal';
+import AuthModals from '../AuthModals/AuthModals';
 import type { RecipeDetails } from '../../types/recipe';
 import css from './RecipeMainInfo.module.css';
 
@@ -42,6 +42,8 @@ export default function RecipeMainInfo({
           alt={title}
           width={551}
           height={400}
+          fetchPriority='high'
+          decoding='async'
         />
       ) : (
         <div className={css.image} aria-hidden='true' />
@@ -79,6 +81,8 @@ export default function RecipeMainInfo({
                 alt=''
                 width={50}
                 height={50}
+                loading='lazy'
+                decoding='async'
               />
             ) : (
               owner.name.charAt(0)
@@ -91,7 +95,7 @@ export default function RecipeMainInfo({
         </button>
       </div>
 
-      {isSignInOpen && <SignInModal onClose={() => setIsSignInOpen(false)} />}
+      {isSignInOpen && <AuthModals onClose={() => setIsSignInOpen(false)} />}
     </>
   );
 }

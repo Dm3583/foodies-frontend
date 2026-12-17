@@ -11,4 +11,9 @@ const apiClient: AxiosInstance = axios.create({
   timeout: 10000,
 });
 
+// Requests that upload a photo (recipe, avatar) can take longer than the
+// default timeout: cold start on Render + upload to Cloudinary. If the
+// client gave up earlier, the backend would still finish the request.
+export const UPLOAD_TIMEOUT = 60_000;
+
 export default apiClient;

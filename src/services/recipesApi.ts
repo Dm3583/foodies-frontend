@@ -1,4 +1,4 @@
-import apiClient from './httpClient';
+import apiClient, { UPLOAD_TIMEOUT } from './httpClient';
 import type {
   RecipeDetails,
   RecipeCardData,
@@ -63,7 +63,9 @@ export async function fetchUserRecipes(
 
 // POST /api/recipes (BE-13)
 export async function createRecipe(formData: FormData): Promise<RecipeDetails> {
-  const { data } = await apiClient.post<RecipeDetails>('/recipes', formData);
+  const { data } = await apiClient.post<RecipeDetails>('/recipes', formData, {
+    timeout: UPLOAD_TIMEOUT,
+  });
   return data;
 }
 

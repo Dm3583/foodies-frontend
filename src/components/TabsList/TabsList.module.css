@@ -12,6 +12,11 @@
   display: none;
 }
 
+.tabsWrapper {
+  display: flex;
+  gap: 30px;
+}
+
 .tab {
   flex-shrink: 0;
   position: relative;

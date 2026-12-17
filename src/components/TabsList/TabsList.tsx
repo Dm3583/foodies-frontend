@@ -20,23 +20,25 @@ export default function TabsList({
 }: TabsListProps) {
   return (
     <nav className={css.tabsList} aria-label='Profile sections'>
-      {tabs.map(({ id, label, count }) => (
-        <button
-          key={id}
-          type='button'
-          className={clsx(css.tab, activeTab === id && css.active)}
-          aria-pressed={activeTab === id}
-          onClick={() => onTabChange(id)}
-        >
-          {label}
-          {count !== undefined && (
-            <>
-              {' '}
-              <span className={css.count}>{count}</span>
-            </>
-          )}
-        </button>
-      ))}
+      <div className={css.tabsWrapper}>
+        {tabs.map(({ id, label, count }) => (
+          <button
+            key={id}
+            type='button'
+            className={clsx(css.tab, activeTab === id && css.active)}
+            aria-pressed={activeTab === id}
+            onClick={() => onTabChange(id)}
+          >
+            {label}
+            {count !== undefined && (
+              <>
+                {' '}
+                <span className={css.count}>{count}</span>
+              </>
+            )}
+          </button>
+        ))}
+      </div>
     </nav>
   );
 }

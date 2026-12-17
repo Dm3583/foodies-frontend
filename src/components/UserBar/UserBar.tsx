@@ -47,7 +47,12 @@ export default function UserBar({ user, onLogOut }: UserBarProps) {
       >
         <span className={css.avatar}>
           {user.avatar ? (
-            <img src={user.avatar} alt='' className={css.avatarImage} />
+            <img
+              src={user.avatar}
+              alt=''
+              className={css.avatarImage}
+              decoding='async'
+            />
           ) : (
             <span className={css.avatarInitial}>{initial}</span>
           )}

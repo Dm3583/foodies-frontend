@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import { useAuthStore } from '../../store/authStore';
-import SignInModal from '../SignInModal/SignInModal';
+import AuthModals from '../AuthModals/AuthModals';
 import css from './AuthorInfo.module.css';
 
 export interface Author {
@@ -82,7 +82,7 @@ export default function AuthorInfo({
       >
         {content}
       </button>
-      {isSignInOpen && <SignInModal onClose={handleSignInClose} />}
+      {isSignInOpen && <AuthModals onClose={handleSignInClose} />}
     </>
   );
 }

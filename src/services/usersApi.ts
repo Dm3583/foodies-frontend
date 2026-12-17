@@ -1,4 +1,4 @@
-import apiClient from './httpClient';
+import apiClient, { UPLOAD_TIMEOUT } from './httpClient';
 import type {
   UserListResponse,
   UserListType,
@@ -63,6 +63,7 @@ export async function updateAvatar(
   const { data } = await apiClient.patch<{ avatar: string }>(
     `${userPath(userId)}/avatar`,
     body,
+    { timeout: UPLOAD_TIMEOUT },
   );
   return data;
 }

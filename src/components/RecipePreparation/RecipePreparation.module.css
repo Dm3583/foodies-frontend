@@ -33,6 +33,9 @@
 
 /* Favorites button slot: 32px from the text on mobile, 40px on tablet/desktop */
 .action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 12px;
 }
 

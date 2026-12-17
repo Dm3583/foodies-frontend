@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { RecipeDetails } from '../../types/recipe';
 import { useAuthStore } from '../../store/authStore';
 import { useFavoritesStore } from '../../store/favoritesStore';
 import { notify } from '../Notification/notify';
+import Button from '../Button/Button';
 import FavoriteButton from '../FavoriteButton/FavoriteButton';
+import Icon from '../Icon/Icon';
 import RecipeIngredients from '../RecipeIngredients/RecipeIngredients';
 import RecipeMainInfo from '../RecipeMainInfo/RecipeMainInfo';
 import RecipePreparation from '../RecipePreparation/RecipePreparation';
@@ -17,8 +20,11 @@ interface RecipeInfoProps {
 export default function RecipeInfo({ recipe }: RecipeInfoProps) {
   const recipeId = recipe.id;
 
+  const navigate = useNavigate();
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const userId = useAuthStore((state) => state.user?.id);
+
+  const canEdit = isLoggedIn && userId === recipe.owner.id;
 
   const isFavorite = useFavoritesStore(
     (state) => state.statuses[recipeId] ?? false,
@@ -69,12 +75,25 @@ export default function RecipeInfo({ recipe }: RecipeInfoProps) {
       <RecipePreparation
         instructions={recipe.instructions}
         favoriteButton={
-          <FavoriteButton
-            variant='text'
-            isFavorite={isLoggedIn && isFavorite}
-            isLoading={isLoggedIn && isPending}
-            onClick={handleFavoriteClick}
-          />
+          <>
+            {canEdit && (
+              <Button
+                variant='outlineLight'
+                size='lgCompact'
+                className={css.editButton}
+                onClick={() => navigate(`/recipe/${recipeId}/edit`)}
+              >
+                <Icon name='edit' size={18} />
+                Edit
+              </Button>
+            )}
+            <FavoriteButton
+              variant='text'
+              isFavorite={isLoggedIn && isFavorite}
+              isLoading={isLoggedIn && isPending}
+              onClick={handleFavoriteClick}
+            />
+          </>
         }
       />
     </div>

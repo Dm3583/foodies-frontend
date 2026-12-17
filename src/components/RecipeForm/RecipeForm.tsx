@@ -11,8 +11,9 @@ import IconButton from '../IconButton/IconButton';
 import IngredientsField from '../IngredientsField/IngredientsField';
 import RecipeImageUpload from '../RecipeImageUpload/RecipeImageUpload';
 import SelectField from '../SelectField/SelectField';
-import { createRecipe } from '../../services/recipesApi';
+import { createRecipe, updateRecipe } from '../../services/recipesApi';
 import { getErrorMessage } from '../../services/getErrorMessage';
+import type { RecipeDetails } from '../../types/recipe';
 import { useAreasStore } from '../../store/areasStore';
 import { useAuthStore } from '../../store/authStore';
 import { useCategoriesStore } from '../../store/categoriesStore';
@@ -20,14 +21,21 @@ import { useIngredientsStore } from '../../store/ingredientsStore';
 import { DESCRIPTION_MAX, INSTRUCTIONS_MAX } from '../../constants/recipe';
 import {
   addRecipeSchema,
+  editRecipeSchema,
   initialValues,
+  recipeToFormValues,
   toRecipeFormData,
   type AddRecipeValues,
 } from './addRecipeSchema';
-import css from './AddRecipeForm.module.css';
+import css from './RecipeForm.module.css';
 
-export default function AddRecipeForm() {
+interface RecipeFormProps {
+  recipe?: RecipeDetails;
+}
+
+export default function RecipeForm({ recipe }: RecipeFormProps) {
   const navigate = useNavigate();
+  const isEdit = Boolean(recipe);
   const clearAuth = useAuthStore((state) => state.clearAuth);
 
   const { categories, loadCategories } = useCategoriesStore();
@@ -62,9 +70,12 @@ export default function AddRecipeForm() {
     isSendingRef.current = true;
 
     try {
-      const recipe = await createRecipe(toRecipeFormData(values));
-      toast.success('Recipe published!');
-      navigate(`/recipe/${recipe.id}`);
+      const formData = toRecipeFormData(values);
+      const saved = recipe
+        ? await updateRecipe(recipe.id, formData)
+        : await createRecipe(formData);
+      toast.success(isEdit ? 'Recipe updated!' : 'Recipe published!');
+      navigate(`/recipe/${saved.id}`);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
         clearAuth();
@@ -72,7 +83,14 @@ export default function AddRecipeForm() {
         navigate('/');
         return;
       }
-      toast.error(getErrorMessage(error, 'Failed to publish the recipe.'));
+      toast.error(
+        getErrorMessage(
+          error,
+          isEdit
+            ? 'Failed to update the recipe.'
+            : 'Failed to publish the recipe.',
+        ),
+      );
       setSubmitting(false);
     } finally {
       isSendingRef.current = false;
@@ -81,8 +99,8 @@ export default function AddRecipeForm() {
 
   return (
     <Formik<AddRecipeValues>
-      initialValues={initialValues}
-      validationSchema={addRecipeSchema}
+      initialValues={recipe ? recipeToFormValues(recipe) : initialValues}
+      validationSchema={isEdit ? editRecipeSchema : addRecipeSchema}
       onSubmit={handleSubmit}
     >
       {({
@@ -122,6 +140,7 @@ export default function AddRecipeForm() {
               }}
               error={errorOf('thumb')}
               className={css.photo}
+              initialPreviewUrl={recipe?.thumb}
             />
 
             <div className={css.fields}>
@@ -233,7 +252,13 @@ export default function AddRecipeForm() {
                   disabled={!dirty || isSubmitting}
                 />
                 <Button type='submit' disabled={isSubmitting}>
-                  {isSubmitting ? 'Publishing…' : 'Publish'}
+                  {isEdit
+                    ? isSubmitting
+                      ? 'Saving…'
+                      : 'Save changes'
+                    : isSubmitting
+                      ? 'Publishing…'
+                      : 'Publish'}
                 </Button>
               </div>
             </div>

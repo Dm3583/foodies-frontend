@@ -6,7 +6,7 @@ import Subtitle from '../../../components/Subtitle/Subtitle';
 // Reuse the page and form layout so the skeleton matches AddRecipePage while
 // the session is restored and the lazy page chunk loads (no spinner).
 import pageCss from '../AddRecipePage.module.css';
-import formCss from '../../../components/AddRecipeForm/AddRecipeForm.module.css';
+import formCss from '../../../components/RecipeForm/RecipeForm.module.css';
 import css from './AddRecipePageSkeleton.module.css';
 
 // A labelled field: label bar above a pill control (Category / Area / select)

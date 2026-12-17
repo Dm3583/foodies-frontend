@@ -1,4 +1,4 @@
-import AddRecipeForm from '../../components/AddRecipeForm/AddRecipeForm';
+import RecipeForm from '../../components/RecipeForm/RecipeForm';
 import MainTitle from '../../components/MainTitle/MainTitle';
 import PathInfo from '../../components/PathInfo/PathInfo';
 import Subtitle from '../../components/Subtitle/Subtitle';
@@ -18,7 +18,7 @@ export default function AddRecipePage() {
           gastronomic masterpieces with us.
         </Subtitle>
       </div>
-      <AddRecipeForm />
+      <RecipeForm />
     </section>
   );
 }

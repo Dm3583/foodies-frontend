@@ -1,5 +1,6 @@
 import * as Yup from 'yup';
 import type { RecipeIngredient } from '../../types/ingredient';
+import type { RecipeDetails } from '../../types/recipe';
 import {
   ACCEPTED_IMAGE_TYPES,
   DESCRIPTION_MAX,
@@ -78,6 +79,41 @@ export const addRecipeSchema: Yup.ObjectSchema<AddRecipeValues> = Yup.object({
     .max(INSTRUCTIONS_MAX, `Maximum ${INSTRUCTIONS_MAX} characters`)
     .required('Enter the recipe preparation'),
 });
+
+export const editRecipeSchema: Yup.ObjectSchema<AddRecipeValues> =
+  addRecipeSchema.shape({
+    thumb: Yup.mixed<File>()
+      .nullable()
+      .defined()
+      .test(
+        'fileType',
+        'Only JPEG, PNG and WebP images are allowed',
+        (file) => !file || ACCEPTED_IMAGE_TYPES.includes(file.type),
+      )
+      .test(
+        'fileSize',
+        `The photo must be smaller than ${MAX_IMAGE_SIZE_MB} MB`,
+        (file) => !file || file.size <= MAX_IMAGE_SIZE_MB * 1024 * 1024,
+      ),
+  });
+
+export function recipeToFormValues(recipe: RecipeDetails): AddRecipeValues {
+  return {
+    thumb: null,
+    title: recipe.title,
+    description: recipe.description,
+    category: recipe.category.id,
+    area: recipe.area.id,
+    time: recipe.time,
+    ingredients: recipe.ingredients.map(({ id, name, img, measure }) => ({
+      id,
+      name,
+      img,
+      measure,
+    })),
+    instructions: recipe.instructions,
+  };
+}
 
 export function toRecipeFormData(values: AddRecipeValues): FormData {
   const formData = new FormData();

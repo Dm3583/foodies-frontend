@@ -11,6 +11,10 @@
   gap: 16px;
 }
 
+.error {
+  color: var(--color-error);
+}
+
 @media (min-width: 768px) {
   .addRecipePage {
     gap: 40px;

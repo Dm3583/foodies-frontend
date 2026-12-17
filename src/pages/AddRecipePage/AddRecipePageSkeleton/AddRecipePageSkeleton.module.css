@@ -1,7 +1,7 @@
 /*
   Every skeleton container is display:block so react-loading-skeleton's
   wrapper span does not collapse to inline width. Heights/structure mirror
-  the empty AddRecipeForm (labels above pill controls, underline textareas,
+  the empty RecipeForm (labels above pill controls, underline textareas,
   cooking-time group, ingredients section).
 */
 

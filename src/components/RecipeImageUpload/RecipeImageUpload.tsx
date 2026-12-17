@@ -10,6 +10,8 @@ interface RecipeImageUploadProps {
   onChange: (file: File | null) => void;
   error?: string;
   className?: string;
+  // Edit mode: the recipe's current photo, shown until a new file is chosen
+  initialPreviewUrl?: string | null;
 }
 
 export default function RecipeImageUpload({
@@ -17,10 +19,14 @@ export default function RecipeImageUpload({
   onChange,
   error,
   className,
+  initialPreviewUrl,
 }: RecipeImageUploadProps) {
   const errorId = useId();
   const [fileError, setFileError] = useState<string | null>(null);
   const message = fileError ?? error;
+
+  // A photo is present when a new file is chosen or the recipe already has one
+  const hasImage = Boolean(value || initialPreviewUrl);
 
   const handleSelect = (file: File) => {
     setFileError(null);
@@ -36,12 +42,12 @@ export default function RecipeImageUpload({
         onSelect={handleSelect}
         onError={setFileError}
         inputLabel='Recipe photo'
-        buttonLabel={value ? 'Upload another photo' : 'Upload a photo'}
+        buttonLabel={hasImage ? 'Upload another photo' : 'Upload a photo'}
         buttonClassName={
-          value ? css.link : clsx(css.dropzone, message && css.invalid)
+          hasImage ? css.link : clsx(css.dropzone, message && css.invalid)
         }
         buttonContent={
-          value ? (
+          hasImage ? (
             'Upload another photo'
           ) : (
             <>
@@ -53,16 +59,14 @@ export default function RecipeImageUpload({
           )
         }
       >
-        {(previewUrl) =>
-          value &&
-          previewUrl && (
-            <img
-              src={previewUrl}
-              alt='Recipe preview'
-              className={css.preview}
-            />
-          )
-        }
+        {(previewUrl) => {
+          const src = (value && previewUrl) || initialPreviewUrl;
+          return (
+            src && (
+              <img src={src} alt='Recipe preview' className={css.preview} />
+            )
+          );
+        }}
       </ImageUpload>
 
       <FieldError id={errorId} message={message} />

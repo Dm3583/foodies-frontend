@@ -4,6 +4,12 @@
   gap: 32px;
 }
 
+.editButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (min-width: 768px) {
   .recipeInfo {
     gap: 40px;

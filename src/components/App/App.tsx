@@ -15,6 +15,9 @@ const RecipePage = lazy(() => import('../../pages/RecipePage/RecipePage'));
 const AddRecipePage = lazy(
   () => import('../../pages/AddRecipePage/AddRecipePage'),
 );
+const EditRecipePage = lazy(
+  () => import('../../pages/EditRecipePage/EditRecipePage'),
+);
 const UserPage = lazy(() => import('../../pages/UserPage/UserPage'));
 const NotFoundPage = lazy(
   () => import('../../pages/NotFoundPage/NotFoundPage'),
@@ -28,6 +31,16 @@ export default function App() {
           <Route path='/' element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path='recipe/:recipeId' element={<RecipePage />} />
+            <Route
+              path='recipe/:recipeId/edit'
+              element={
+                <Suspense fallback={<AddRecipePageSkeleton />}>
+                  <PrivateRoute fallback={<AddRecipePageSkeleton />}>
+                    <EditRecipePage />
+                  </PrivateRoute>
+                </Suspense>
+              }
+            />
             <Route
               path='recipe/add'
               element={

@@ -69,6 +69,19 @@ export async function createRecipe(formData: FormData): Promise<RecipeDetails> {
   return data;
 }
 
+// PATCH /api/recipes/:id
+export async function updateRecipe(
+  id: string,
+  formData: FormData,
+): Promise<RecipeDetails> {
+  const { data } = await apiClient.patch<RecipeDetails>(
+    `/recipes/${id}`,
+    formData,
+    { timeout: UPLOAD_TIMEOUT },
+  );
+  return data;
+}
+
 // DELETE /api/recipes/:recipeId (BE-26)
 export async function deleteRecipe(recipeId: string): Promise<void> {
   await apiClient.delete(`/recipes/${recipeId}`);

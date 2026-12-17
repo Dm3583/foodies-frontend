@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Form, Formik, type FormikHelpers } from 'formik';
 import axios from 'axios';
 import toast from 'react-hot-toast';
@@ -39,6 +39,8 @@ export default function AddRecipeForm() {
   } = useIngredientsStore();
 
   const [resetKey, setResetKey] = useState(0);
+  // Blocks a second submit (double click / Enter) while the request is running.
+  const isSendingRef = useRef(false);
 
   useEffect(() => {
     void loadCategories();
@@ -56,6 +58,9 @@ export default function AddRecipeForm() {
     values: AddRecipeValues,
     { setSubmitting }: FormikHelpers<AddRecipeValues>,
   ) => {
+    if (isSendingRef.current) return;
+    isSendingRef.current = true;
+
     try {
       const recipe = await createRecipe(toRecipeFormData(values));
       toast.success('Recipe published!');
@@ -69,6 +74,8 @@ export default function AddRecipeForm() {
       }
       toast.error(getErrorMessage(error, 'Failed to publish the recipe.'));
       setSubmitting(false);
+    } finally {
+      isSendingRef.current = false;
     }
   };
 

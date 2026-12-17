@@ -3,7 +3,6 @@ import { useCategoriesStore } from '../../store/categoriesStore';
 import Categories from '../../components/Categories/Categories';
 import Header from '../../components/Header/Header';
 import Hero from '../../components/Hero/Hero';
-import HeroSkeleton from '../../components/Hero/HeroSkeleton/HeroSkeleton';
 import Recipes from '../../components/Recipes/Recipes';
 import Testimonials from '../../components/Testimonials/Testimonials';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -18,13 +17,6 @@ export default function HomePage() {
   const categoryParam = searchParams.get(CATEGORY_PARAM);
 
   const categories = useCategoriesStore((state) => state.categories);
-  const isLoading = useCategoriesStore((state) => state.isLoading);
-  const error = useCategoriesStore((state) => state.error);
-
-  // On the categories view, the hero shows a skeleton while the first
-  // categories request is in flight (no data yet and no error).
-  const isInitialLoading =
-    !categoryParam && (isLoading || (categories.length === 0 && !error));
 
   const handleSelectCategory = (categoryId: string | null) => {
     setSearchParams({ [CATEGORY_PARAM]: categoryId ?? ALL_CATEGORIES });
@@ -55,11 +47,7 @@ export default function HomePage() {
 
   return (
     <>
-      {isInitialLoading ? (
-        <HeroSkeleton header={<Header theme='dark' />} />
-      ) : (
-        <Hero header={<Header theme='dark' />} />
-      )}
+      <Hero header={<Header theme='dark' />} />
 
       {categoryParam ? (
         <Recipes

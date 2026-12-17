@@ -23,7 +23,13 @@ export default function RecipePreview({
     <article className={css.recipePreview}>
       <div className={css.imageWrapper}>
         {thumb && (
-          <img className={css.image} src={thumb} alt={title} loading='lazy' />
+          <img
+            className={css.image}
+            src={thumb}
+            alt={title}
+            loading='lazy'
+            decoding='async'
+          />
         )}
       </div>
 

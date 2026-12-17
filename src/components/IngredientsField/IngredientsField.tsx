@@ -6,9 +6,8 @@ import IngredientsList from '../IngredientsList/IngredientsList';
 import SelectField, { type SelectOption } from '../SelectField/SelectField';
 import UnderlineInput from '../UnderlineInput/UnderlineInput';
 import type { Ingredient, RecipeIngredient } from '../../types/ingredient';
+import { MEASURE_MAX } from '../../constants/recipe';
 import css from './IngredientsField.module.css';
-
-const MEASURE_MAX = 50;
 
 interface IngredientsFieldProps {
   options: Ingredient[];

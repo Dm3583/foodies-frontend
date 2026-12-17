@@ -6,6 +6,8 @@ import {
   DESCRIPTION_MAX,
   INSTRUCTIONS_MAX,
   MAX_IMAGE_SIZE_MB,
+  MEASURE_MAX,
+  TIME_DEFAULT,
   TIME_MAX,
   TIME_MIN,
 } from '../../constants/recipe';
@@ -27,7 +29,7 @@ export const initialValues: AddRecipeValues = {
   description: '',
   category: '',
   area: '',
-  time: TIME_MIN,
+  time: TIME_DEFAULT,
   ingredients: [],
   instructions: '',
 };
@@ -60,7 +62,7 @@ export const addRecipeSchema: Yup.ObjectSchema<AddRecipeValues> = Yup.object({
   area: Yup.string().required('Select an area'),
   time: Yup.number()
     .integer()
-    .min(TIME_MIN, `At least ${TIME_MIN} minutes`)
+    .min(TIME_MIN, `At least ${TIME_MIN} minute${TIME_MIN === 1 ? '' : 's'}`)
     .max(TIME_MAX, 'Too long')
     .required(),
   ingredients: Yup.array()
@@ -69,7 +71,11 @@ export const addRecipeSchema: Yup.ObjectSchema<AddRecipeValues> = Yup.object({
         id: Yup.string().required(),
         name: Yup.string().required(),
         img: Yup.string().nullable().defined(),
-        measure: Yup.string().required(),
+        measure: Yup.string()
+          .trim()
+          .min(1, 'Enter the quantity')
+          .max(MEASURE_MAX, `Maximum ${MEASURE_MAX} characters`)
+          .required('Enter the quantity'),
       }),
     )
     .min(1, 'Add at least one ingredient')

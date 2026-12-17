@@ -4,6 +4,7 @@ import css from './TabsList.module.css';
 interface Tab {
   id: string;
   label: string;
+  count?: number;
 }
 
 interface TabsListProps {
@@ -19,7 +20,7 @@ export default function TabsList({
 }: TabsListProps) {
   return (
     <nav className={css.tabsList} aria-label='Profile sections'>
-      {tabs.map(({ id, label }) => (
+      {tabs.map(({ id, label, count }) => (
         <button
           key={id}
           type='button'
@@ -28,6 +29,12 @@ export default function TabsList({
           onClick={() => onTabChange(id)}
         >
           {label}
+          {count !== undefined && (
+            <>
+              {' '}
+              <span className={css.count}>{count}</span>
+            </>
+          )}
         </button>
       ))}
     </nav>

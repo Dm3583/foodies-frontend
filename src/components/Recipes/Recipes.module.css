@@ -80,7 +80,7 @@
 
 @media (min-width: 768px) {
   .recipes {
-    padding-block: 80px;
+    padding-block: 100px 80px;
   }
 
   .title {
@@ -115,7 +115,7 @@
 
 @media (min-width: 1440px) {
   .recipes {
-    padding-block: 100px;
+    padding-block: 120px 100px;
   }
 
   .layout {

@@ -12,6 +12,7 @@ interface UserBarProps {
 
 export default function UserBar({ user, onLogOut }: UserBarProps) {
   const [open, setOpen] = useState(false);
+  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,12 +47,13 @@ export default function UserBar({ user, onLogOut }: UserBarProps) {
         onClick={() => setOpen((prev) => !prev)}
       >
         <span className={css.avatar}>
-          {user.avatar ? (
+          {user.avatar && user.avatar !== failedAvatar ? (
             <img
               src={user.avatar}
               alt=''
               className={css.avatarImage}
               decoding='async'
+              onError={() => setFailedAvatar(user.avatar ?? null)}
             />
           ) : (
             <span className={css.avatarInitial}>{initial}</span>

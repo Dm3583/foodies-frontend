@@ -27,6 +27,7 @@ export default function Header({ theme = 'light' }: HeaderProps) {
   const user = useAuthStore((state) => state.user);
   const isAuthChecking = useAuthStore((state) => state.isAuthChecking);
   const logout = useAuthStore((state) => state.logout);
+  const isAuthedLayout = isLoggedIn || isAuthChecking;
 
   /* ─── Preview helper: see the logged-in header without signing in ─────────
      To use it, comment out the isLoggedIn / user lines above, add
@@ -74,7 +75,7 @@ export default function Header({ theme = 'light' }: HeaderProps) {
       className={clsx(
         css.header,
         css[theme],
-        isLoggedIn ? css.authed : css.guest,
+        isAuthedLayout ? css.authed : css.guest,
       )}
     >
       <div className={clsx(css.inner)}>
@@ -82,7 +83,7 @@ export default function Header({ theme = 'light' }: HeaderProps) {
           <Logo onNavigate={closeMenu} />
         </div>
 
-        {isLoggedIn && (
+        {isAuthedLayout && (
           <div className={css.navCell}>
             <Navigation />
           </div>
@@ -110,7 +111,7 @@ export default function Header({ theme = 'light' }: HeaderProps) {
             </div>
           )}
 
-          {isLoggedIn && (
+          {isAuthedLayout && (
             <button
               type='button'
               className={css.burger}

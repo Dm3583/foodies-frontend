@@ -1,8 +1,9 @@
 .header {
   position: relative;
   width: 100%;
-  max-width: 343px;
+  max-width: calc(var(--container-max) + 2 * var(--container-padding));
   margin-inline: auto;
+  padding-inline: var(--container-padding);
   background: transparent;
 }
 
@@ -25,6 +26,8 @@
 }
 
 .dark {
+  max-width: none;
+  padding-inline: 0;
   color: var(--color-white);
   --header-active-border: var(--color-white);
 }
@@ -175,4 +178,20 @@
 
 .burger:focus-visible {
   outline-color: currentColor;
+}
+
+/* Same size as the UserBar pill while the session is restoring */
+.userBarPlaceholder {
+  display: block;
+  width: 120px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-dark);
+}
+
+@media (min-width: 768px) {
+  .userBarPlaceholder {
+    width: 160px;
+    height: 50px;
+  }
 }

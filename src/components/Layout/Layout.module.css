@@ -33,13 +33,26 @@
 
 .main {
   flex: 1 1 auto;
-  padding: 32px 0;
+  padding-block: 64px;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding-bottom: 100px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .main {
+    padding-block: 80px 120px;
+  }
 }
 
 /* Home: Hero sits at the very top, offset per breakpoint (Figma: 8 / 16 / 20).
    Uses main's padding (not a hero margin) so nothing margin-collapses. */
 .home .main {
   padding-top: 8px;
+  padding-bottom: 32px;
 }
 
 @media (min-width: 768px) {

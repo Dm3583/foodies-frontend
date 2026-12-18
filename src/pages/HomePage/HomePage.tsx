@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCategoriesStore } from '../../store/categoriesStore';
 import Categories from '../../components/Categories/Categories';
@@ -24,6 +25,13 @@ export default function HomePage() {
 
   const isAllCategories = categoryParam === ALL_CATEGORIES;
   const categoryName = categories.find(({ id }) => id === categoryParam)?.name;
+  const showRecipes = isAllCategories || Boolean(categoryName);
+  const isUnknownCategory =
+    Boolean(categoryParam) && categories.length > 0 && !showRecipes;
+
+  useEffect(() => {
+    if (isUnknownCategory) setSearchParams({}, { replace: true });
+  }, [isUnknownCategory, setSearchParams]);
   const listTitle = isAllCategories
     ? 'All recipes'
     : categoryName
@@ -49,7 +57,7 @@ export default function HomePage() {
     <>
       <Hero header={<Header theme='dark' />} />
 
-      {categoryParam ? (
+      {showRecipes ? (
         <Recipes
           categoryId={categoryParam === ALL_CATEGORIES ? null : categoryParam}
           onBack={handleBack}

@@ -52,9 +52,11 @@ export default function RecipeCard({
 
       <div className={css.content}>
         <div className={css.text}>
-          <Link to={recipePath} className={css.title}>
-            {title}
-          </Link>
+          <h3>
+            <Link to={recipePath} className={css.title}>
+              {title}
+            </Link>
+          </h3>
           <p className={css.description}>{description}</p>
         </div>
 

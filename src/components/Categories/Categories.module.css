@@ -22,7 +22,7 @@
 
 @media (min-width: 768px) {
   .categories {
-    padding-block: 80px;
+    padding-block: 100px 80px;
   }
 
   .title {
@@ -36,6 +36,6 @@
 
 @media (min-width: 1440px) {
   .categories {
-    padding-block: 100px;
+    padding-block: 120px 100px;
   }
 }

@@ -18,6 +18,7 @@ import FollowersList from '../../components/FollowersList/FollowersList';
 import FollowingList from '../../components/FollowingList/FollowingList';
 import { notify } from '../../components/Notification/notify';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import NotFoundPage from '../NotFoundPage/NotFoundPage';
 import css from './UserPage.module.css';
 
 const DEFAULT_TAB = 'recipes';
@@ -32,6 +33,7 @@ export default function UserPage() {
   const storedProfile = useProfileStore((state) => state.profile);
   const isLoading = useProfileStore((state) => state.isLoading);
   const error = useProfileStore((state) => state.error);
+  const isNotFound = useProfileStore((state) => state.isNotFound);
   const isFollowPending = useProfileStore((state) => state.isFollowPending);
   const isAvatarPending = useProfileStore((state) => state.isAvatarPending);
   const fetchProfile = useProfileStore((state) => state.fetchProfile);
@@ -96,6 +98,8 @@ export default function UserPage() {
     setIsLogOutOpen(false);
     await logout();
   };
+
+  if (isNotFound) return <NotFoundPage />;
 
   return (
     <section>

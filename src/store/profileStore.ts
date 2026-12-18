@@ -14,6 +14,7 @@ interface ProfileStore {
   profile: UserProfile | null;
   isLoading: boolean;
   error: string | null;
+  isNotFound: boolean;
   isFollowPending: boolean;
   isAvatarPending: boolean;
   pendingIds: string[];
@@ -34,6 +35,7 @@ const initialState = {
   profile: null,
   isLoading: false,
   error: null,
+  isNotFound: false,
   isFollowPending: false,
   isAvatarPending: false,
   pendingIds: [] as string[],
@@ -68,6 +70,7 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
       profile: null,
       isLoading: true,
       error: null,
+      isNotFound: false,
       isFollowPending: false,
     });
 
@@ -84,12 +87,13 @@ export const useProfileStore = create<ProfileStore>()((set, get) => ({
     } catch (error) {
       if (requestId !== lastRequestId) return;
       const status = getErrorStatus(error);
+      const isNotFound = status === 404 || status === 400;
       set({
         isLoading: false,
-        error:
-          status === 404 || status === 400
-            ? 'User not found'
-            : 'Failed to load profile. Please try again.',
+        isNotFound,
+        error: isNotFound
+          ? 'User not found'
+          : 'Failed to load profile. Please try again.',
       });
     }
   },

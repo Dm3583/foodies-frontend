@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 7px 6px;
+  padding: 0 6px;
 }
 
 /* Tablet & desktop: 50px tall pill (UI Kit header, node 108:4572). */
@@ -44,7 +44,7 @@
   }
 
   .nameBox {
-    padding: 16px 14px 16px 6px;
+    padding: 0 14px 0 6px;
   }
 }
 

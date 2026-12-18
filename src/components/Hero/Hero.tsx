@@ -115,26 +115,28 @@ export default function Hero({ header }: HeroProps) {
           >
             What to cook?
           </button>
+
+          {/* Above the fold, so both images load with high priority */}
+        </div>
+        <div className={css.dishes}>
+          <ResponsiveImage
+            className={css.dishLarge}
+            sources={{ src: dishLarge, src2x: dishLarge2x }}
+            width={352}
+            height={330}
+            alt='Beef Wellington on a wooden board'
+            priority
+          />
+          <ResponsiveImage
+            className={css.dishSmall}
+            sources={{ src: dishSmall, src2x: dishSmall2x }}
+            width={148}
+            height={138}
+            alt='Plated dessert'
+            priority
+          />
         </div>
       </div>
-
-      {/* Above the fold, so both images load with high priority */}
-      <ResponsiveImage
-        className={css.dishLarge}
-        sources={{ src: dishLarge, src2x: dishLarge2x }}
-        width={352}
-        height={330}
-        alt='Beef Wellington on a wooden board'
-        priority
-      />
-      <ResponsiveImage
-        className={css.dishSmall}
-        sources={{ src: dishSmall, src2x: dishSmall2x }}
-        width={148}
-        height={138}
-        alt='Plated dessert'
-        priority
-      />
 
       {isSignInOpen && <AuthModals onClose={() => setIsSignInOpen(false)} />}
     </section>

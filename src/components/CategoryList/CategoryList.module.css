@@ -75,6 +75,6 @@
   }
 
   .item.allItem {
-    flex-grow: 0;
+    flex: 1 1 100%;
   }
 }

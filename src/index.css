@@ -121,7 +121,8 @@ button:disabled {
    320–374 rubber, then fixed 375 / 768 / 1440 with padding 16 / 32 / 80 */
 .container {
   width: 100%;
-  max-width: var(--container-width);
+  /* max-width: var(--container-width); */
+  max-width: calc(var(--container-max) + 2 * var(--container-padding));
   margin: 0 auto;
   padding-inline: var(--container-padding);
 }
@@ -203,4 +204,17 @@ button:disabled {
 a,
 button {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS Safari zooms in on focus when an input's font-size is < 16px,
+   and the zoom stays across SPA pages (page looks shifted/cut on the right).
+   Only iOS (-webkit-touch-callout) and only mobile, so the design elsewhere is unchanged. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
 }

@@ -24,7 +24,7 @@
   --color-focus: var(--color-black);
 
   /* ===== Typography ===== */
-  --font-family: 'Mulish', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Mulish', 'Mulish Fallback', sans-serif;
 
   --fw-regular: 400; /* pagination numbers only */
   --fw-medium: 500;

@@ -1,0 +1,17 @@
+/* Self-hosted Mulish (variable, weights 200–1000) */
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/mulish-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mulish Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 104.08%;
+  ascent-override: 96.56%;
+  descent-override: 24.02%;
+  line-gap-override: 0%;
+}

@@ -14,7 +14,7 @@ React + TypeScript + Vite boilerplate for the Foodies final project.
 - **formik** + **yup** — forms and validation
 - **react-hot-toast** — notifications
 - **modern-normalize** — CSS reset
-- **Mulish** — web font (loaded in `index.html`)
+- **Mulish** — web font (self-hosted, see `src/styles/fonts.css`)
 
 ## Getting started
 
@@ -53,7 +53,7 @@ src/
 ├─ store/             # zustand stores
 ├─ services/          # axios client and API calls
 ├─ constants/         # app-wide constants (breakpoints, ...)
-├─ styles/            # global CSS: design tokens (variables.css)
+├─ styles/            # global CSS: design tokens (variables.css), fonts (fonts.css)
 ├─ types/             # shared TypeScript types
 ├─ index.css          # global styles + token imports
 └─ main.tsx           # entry point
@@ -284,7 +284,9 @@ Semantic aliases: `--color-text`, `--color-text-secondary`,
 
 ### Typography
 
-Font family: **Mulish** (loaded in `index.html`), via `--font-family`.
+Font family: **Mulish**, via `--font-family`. The font is self-hosted: the file is in
+`public/fonts/` (keep the `Mulish-OFL.txt` license next to it) and is declared in
+[`src/styles/fonts.css`](src/styles/fonts.css).
 Weights: `--fw-regular` (400), `--fw-medium` (500), `--fw-bold` (700),
 `--fw-extrabold` (800). The design uses 500 / 700 / 800 everywhere except the
 pagination page numbers, which use 400. Letter-spacing is `-0.02em` on all text

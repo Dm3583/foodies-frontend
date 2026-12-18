@@ -14,7 +14,7 @@ React + TypeScript + Vite boilerplate для фінального проєкту
 - **formik** + **yup** — форми та валідація
 - **react-hot-toast** — сповіщення
 - **modern-normalize** — скидання CSS
-- **Mulish** — вебшрифт (підключений в `index.html`)
+- **Mulish** — вебшрифт (зберігається в проєкті, див. `src/styles/fonts.css`)
 
 ## Початок роботи
 
@@ -53,7 +53,7 @@ src/
 ├─ store/             # стори zustand
 ├─ services/          # axios-клієнт і виклики API
 ├─ constants/         # загальні константи (breakpoints, ...)
-├─ styles/            # глобальний CSS: дизайн-токени (variables.css)
+├─ styles/            # глобальний CSS: дизайн-токени (variables.css), шрифти (fonts.css)
 ├─ types/             # спільні типи TypeScript
 ├─ index.css          # глобальні стилі + імпорт токенів
 └─ main.tsx           # точка входу
@@ -285,8 +285,11 @@ import EmptyState from '../EmptyState/EmptyState';
 
 ### Типографіка
 
-Сімейство шрифтів: **Mulish** (підключений в `index.html`), через
-`--font-family`. Насиченості: `--fw-regular` (400), `--fw-medium` (500),
+Сімейство шрифтів: **Mulish**, через `--font-family`. Шрифт зберігається в
+проєкті: файл лежить у `public/fonts/` (поруч має лишатися ліцензія
+`Mulish-OFL.txt`), а підключений він у
+[`src/styles/fonts.css`](src/styles/fonts.css).
+Насиченості: `--fw-regular` (400), `--fw-medium` (500),
 `--fw-bold` (700), `--fw-extrabold` (800). Дизайн використовує 500 / 700 / 800
 всюди, окрім номерів сторінок пагінації, де 400. Міжлітерний інтервал `-0.02em`
 на всьому тексті (`--letter-spacing`).

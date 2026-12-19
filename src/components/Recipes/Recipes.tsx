@@ -34,14 +34,17 @@ type LoadResult =
 const EMPTY_FILTERS: RecipeFiltersValue = { ingredient: null, area: null };
 const LOAD_ERROR = 'Failed to load recipes. Please try again later.';
 
+const ALL_CATEGORIES_DESCRIPTION =
+  'Explore recipes from every category: hearty mains, light starters, comforting soups and sweet treats, all shared by home cooks from around the world.';
+
 // Cards per page as in the design: 12 from tablet, 8 on mobile.
 // Taken once when the list opens.
 const getPageLimit = () =>
   window.matchMedia(MEDIA.TABLET_UP).matches ? 12 : 8;
 
 export default function Recipes({ categoryId, onBack }: RecipesProps) {
-  const categoryName = useCategoriesStore(
-    (state) => state.categories.find(({ id }) => id === categoryId)?.name,
+  const category = useCategoriesStore((state) =>
+    state.categories.find(({ id }) => id === categoryId),
   );
   const loadCategories = useCategoriesStore((state) => state.loadCategories);
 
@@ -115,8 +118,12 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
     listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
 
-  const title = categoryId === null ? 'All categories' : (categoryName ?? '');
+  const title = categoryId === null ? 'All categories' : (category?.name ?? '');
 
+  const description =
+    categoryId === null
+      ? ALL_CATEGORIES_DESCRIPTION
+      : (category?.description ?? '');
   // No result yet, or a result for the previous query: still loading
   const isLoading = !result || result.key !== key;
 
@@ -168,11 +175,9 @@ export default function Recipes({ categoryId, onBack }: RecipesProps) {
         ) : (
           <>
             <h2 className={`text-h2 ${css.title}`}>{title}</h2>
-            <p className={`text-body ${css.text}`}>
-              Go on a taste journey, where every sip is a sophisticated creative
-              chord, and every dessert is an expression of the most refined
-              gastronomic desires.
-            </p>
+            {description && (
+              <p className={`text-body ${css.text}`}>{description}</p>
+            )}
           </>
         )}
 

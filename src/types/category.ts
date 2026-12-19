@@ -3,4 +3,5 @@ export interface Category {
   id: string;
   name: string;
   thumb: string | null;
+  description: string | null;
 }

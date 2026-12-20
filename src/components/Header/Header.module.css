@@ -7,18 +7,6 @@
   background: transparent;
 }
 
-@media (min-width: 768px) {
-  .header {
-    max-width: 704px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .header {
-    max-width: 1280px;
-  }
-}
-
 /* ===== Themes ===== */
 .light {
   color: var(--color-text);
@@ -37,10 +25,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* 8px gutter so the header never touches the screen edges on narrow phones.
-     No width:100% here: with auto width the margins just shrink the content,
-     whereas width:100% + side margins would overflow by 16px. */
-  margin-inline: 8px;
   min-height: 38px;
 }
 

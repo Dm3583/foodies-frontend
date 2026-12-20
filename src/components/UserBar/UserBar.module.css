@@ -1,6 +1,7 @@
 .userBar {
   position: relative;
   flex-shrink: 0;
+  display: flex;
 }
 
 /* Dark pill: [avatar][name chevron] — matches UI Kit Header (node 108:4572). */

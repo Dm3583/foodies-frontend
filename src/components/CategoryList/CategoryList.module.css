@@ -74,7 +74,9 @@
     flex-basis: calc((100% - 40px) * 0.475);
   }
 
+  /* Fits the width pattern like the other small tiles instead of stretching
+     across the whole row (flex-grow:0 keeps the .item flex-basis). */
   .item.allItem {
-    flex: 1 1 100%;
+    flex-grow: 0;
   }
 }

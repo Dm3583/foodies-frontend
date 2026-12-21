@@ -2,7 +2,17 @@
 
 > 🇬🇧 English version: [README.md](README.md)
 
-React + TypeScript + Vite boilerplate для фінального проєкту Foodies.
+## Про проєкт
+
+**Foodies** — вебзастосунок для обміну рецептами. Будь-хто може переглядати й
+шукати рецепти за категорією, регіоном та інгредієнтом, відкривати рецепт з його
+інгредієнтами та покроковими інструкціями, а також знаходити популярні рецепти й
+інших кулінарів. Зареєстровані користувачі можуть публікувати власні рецепти з
+фото, редагувати та видаляти їх, зберігати рецепти в обрані, підписуватися на
+інших користувачів і керувати профілем.
+
+Цей репозиторій містить **фронтенд** — односторінковий React-застосунок (Vite),
+що працює з REST API бекенду Foodies.
 
 ## Технологічний стек
 
@@ -29,6 +39,17 @@ cp .env.template .env   # далі заповнити значення
 npm run dev
 ```
 
+## Розгортання
+
+- **Живий застосунок:** https://foodies-frontend-9avf.vercel.app/
+- Хостинг — **Vercel**. Пуші у продакшн-гілку збираються й деплояться
+  автоматично; SPA-фолбек для маршрутизації описано у `vercel.json`.
+- Продакшн-збірка: `npm run build` (статика в `dist/`, роздається будь-яким
+  статик-хостингом).
+- Встанови `VITE_API_URL` на задеплоєний бекенд — див.
+  [Змінні оточення](#змінні-оточення). Живий застосунок звертається до
+  `https://foodies-backend-rmrl.onrender.com/api`.
+
 ## Скрипти
 
 | Команда           | Опис                          |
@@ -48,8 +69,9 @@ src/
 │  ├─ Layout/         # спільний layout з <Outlet />
 │  ├─ Modal/          # модалка через портал (див. нижче)
 │  ├─ Loader/
-│  └─ ...             # Header, Footer, RecipeCard, ... (заготовки)
-├─ pages/             # сторінки маршрутів (HomePage, RecipePage, ... — заготовки)
+│  └─ ...             # Header, Footer, RecipeCard та решта UI
+├─ pages/             # сторінки маршрутів (Home, Recipe, AddRecipe, EditRecipe, User, NotFound)
+├─ hooks/             # перевикористовувані React-хуки
 ├─ store/             # стори zustand
 ├─ services/          # axios-клієнт і виклики API
 ├─ constants/         # загальні константи (breakpoints, ...)
@@ -60,8 +82,8 @@ src/
 ```
 
 Кожен компонент і сторінка живуть у власній теці як `Name/Name.tsx` +
-`Name/Name.module.css`. Перелічені компоненти та сторінки, окрім `App`,
-`Layout`, `Loader` і `Modal`, — це **заготовки**, готові до заповнення.
+`Name/Name.module.css`. Компоненти зі станом завантаження тримають свій скелетон
+у вкладеній теці `Name/NameSkeleton/`.
 
 ### Modal (портал)
 
@@ -335,9 +357,10 @@ import EmptyState from '../EmptyState/EmptyState';
 | tablet     | 768px     | 32px               |
 | desktop    | 1440px    | 80px               |
 
-Контейнер контенту має `max-width: 1280px`, центрований. Клас-хелпер
-`.container` (в `index.css`) застосовує max-width і адаптивний відступ
-(`--container-padding`):
+Контент обмежує клас-хелпер `.container` (в `index.css`), центрований через
+`margin: 0 auto`, з адаптивним відступом (`--container-padding`). Його max-width —
+`calc(var(--container-max) + 2 * var(--container-padding))`, тож область контенту
+не ширша за `--container-max` (1280px):
 
 ```tsx
 <div className='container'>…</div>

@@ -2,7 +2,16 @@
 
 > 🇺🇦 Українська версія: [README.uk.md](README.uk.md)
 
-React + TypeScript + Vite boilerplate for the Foodies final project.
+## About
+
+**Foodies** is a recipe-sharing web app. Anyone can browse and search recipes
+by category, region and ingredient, open a recipe for its ingredients and
+step-by-step instructions, and discover popular recipes and other cooks.
+Registered users can publish their own recipes with a photo, edit and delete
+them, save recipes to favorites, follow other users and manage their profile.
+
+This repository holds the **frontend** — a single-page React (Vite) application
+that consumes the Foodies backend REST API.
 
 ## Tech stack
 
@@ -29,6 +38,17 @@ cp .env.template .env   # then fill in the values
 npm run dev
 ```
 
+## Deployment
+
+- **Live app:** https://foodies-frontend-9avf.vercel.app/
+- Hosted on **Vercel**. Pushes to the production branch are built and deployed
+  automatically; the SPA routing fallback lives in `vercel.json`.
+- Production build: `npm run build` (static output in `dist/`, servable by any
+  static host).
+- Set `VITE_API_URL` to the deployed backend — see
+  [Environment variables](#environment-variables). The live app talks to
+  `https://foodies-backend-rmrl.onrender.com/api`.
+
 ## Scripts
 
 | Command           | Description                   |
@@ -48,8 +68,9 @@ src/
 │  ├─ Layout/         # shared layout with <Outlet />
 │  ├─ Modal/          # portal-based modal (see below)
 │  ├─ Loader/
-│  └─ ...             # Header, Footer, RecipeCard, ... (stubs)
-├─ pages/             # route pages (HomePage, RecipePage, ... — stubs)
+│  └─ ...             # Header, Footer, RecipeCard, and the rest of the UI
+├─ pages/             # route pages (Home, Recipe, AddRecipe, EditRecipe, User, NotFound)
+├─ hooks/             # reusable React hooks
 ├─ store/             # zustand stores
 ├─ services/          # axios client and API calls
 ├─ constants/         # app-wide constants (breakpoints, ...)
@@ -60,8 +81,8 @@ src/
 ```
 
 Every component and page lives in its own folder as `Name/Name.tsx` +
-`Name/Name.module.css`. The listed components and pages beyond `App`,
-`Layout`, `Loader` and `Modal` are **stubs** — ready to fill in.
+`Name/Name.module.css`. Components with a loading state keep their skeleton in a
+nested `Name/NameSkeleton/` folder.
 
 ### Modal (portal)
 
@@ -334,9 +355,10 @@ Styling is mobile-first; bump up at these min-widths:
 | tablet     | 768px     | 32px              |
 | desktop    | 1440px    | 80px              |
 
-The content container is `max-width: 1280px`, centered. A `.container` helper
-class (in `index.css`) applies the max-width and the responsive padding
-(`--container-padding`):
+Content is capped by a `.container` helper class (in `index.css`), centered with
+`margin: 0 auto` and the responsive padding (`--container-padding`). Its
+max-width is `calc(var(--container-max) + 2 * var(--container-padding))`, so the
+content area maxes out at `--container-max` (1280px):
 
 ```tsx
 <div className='container'>…</div>
